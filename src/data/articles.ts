@@ -403,11 +403,64 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: "Una matriz para repartir decisiones",
+        paragraphs: [
+          "Esta matriz sirve para empezar una conversación entre equipos. Las responsabilidades son orientativas: en cada organización conviene acordar quién decide, quién implementa y quién mantiene la documentación.",
+        ],
+        comparison: [
+          {
+            eyebrow: "Color",
+            title: "De la personalidad al estado",
+            description:
+              "Marca define la paleta y su intención. Producto decide cómo se aplica a superficies, acciones y estados, con contraste suficiente.",
+            points: [
+              "Lidera: marca y diseño de producto",
+              "Mantiene: equipo de sistema y desarrollo",
+            ],
+          },
+          {
+            eyebrow: "Tipografía",
+            title: "De la voz a la jerarquía",
+            description:
+              "Marca establece el carácter tipográfico. Producto lo traduce a escalas, lectura y jerarquías para distintos dispositivos.",
+            points: [
+              "Lidera: marca y diseño de producto",
+              "Mantiene: equipo de sistema y desarrollo",
+            ],
+          },
+          {
+            eyebrow: "Tono",
+            title: "De la personalidad al mensaje",
+            description:
+              "Marca define cómo habla la organización. Contenido y producto adaptan esa voz a instrucciones, errores y momentos de ayuda.",
+            points: ["Lidera: marca y contenido", "Mantiene: contenido y equipos de producto"],
+          },
+          {
+            eyebrow: "Interacción",
+            title: "De los principios al comportamiento",
+            description:
+              "Marca aporta principios como claridad o cercanía. Producto y desarrollo los convierten en patrones, estados y comportamientos accesibles.",
+            points: [
+              "Lidera: diseño de producto y desarrollo",
+              "Mantiene: equipo de sistema con marca",
+            ],
+          },
+        ],
+      },
+      {
         heading: "Un ejemplo aplicado: de la identidad a la interfaz",
         paragraphs: [
           "En [Karma Financiero](/proyectos/karma-financiero), la identidad se planteó para alejar el producto de algunos códigos habituales de las fintech: interfaces oscuras, azules corporativos y una comunicación excesivamente técnica. El brand system debía sostener claridad, cercanía y calma sin perder la sensación de estar utilizando una herramienta financiera.",
           "La traducción al producto apareció en decisiones concretas: una base neutra y cálida, pequeños códigos de color para organizar la información, tipografía editorial en los momentos expresivos y una sans serif en las zonas funcionales. Esas decisiones pueden convertirse en tokens, componentes y reglas para que el producto crezca sin perder su carácter.",
           "Ese es el puente entre ambos sistemas: la identidad explica por qué una experiencia debe sentirse de una determinada manera; el design system hace que esa intención pueda repetirse, comprobarse y evolucionar.",
+        ],
+      },
+      {
+        heading: "Tres errores al pasar de marca a producto",
+        paragraphs: [
+          "Entregar solo el logotipo y la paleta deja sin respuesta cómo debe comportarse la marca cuando una persona necesita ayuda o comete un error. Para evitarlo, conviene acompañar cada principio con ejemplos de uso y situaciones en las que puede entrar en tensión con otra necesidad.",
+          "Copiar los colores de marca sin comprobar contraste ni estados puede hacer que una interfaz sea difícil de leer o utilizar. La alternativa es acordar variantes para cada contexto y probarlas en componentes reales antes de incorporarlas al sistema.",
+          "Dar por terminado el trabajo cuando se entrega la guía también genera incoherencias: el producto cambia y las decisiones quedan repartidas entre archivos. Es más útil acordar quién revisa las propuestas, dónde se documentan y cómo se comunica una modificación a los equipos que la usan. Si todavía falta definir la dirección, empieza por el [branding estratégico](/branding-estrategico); si el reto es conectar esa dirección con equipos y producto, puede ayudarte la [consultoría de diseño](/consultoria-de-diseno).",
         ],
       },
       {
