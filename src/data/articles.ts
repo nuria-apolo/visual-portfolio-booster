@@ -229,6 +229,14 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: "Qué no resuelve la IA en un producto",
+        paragraphs: [
+          "Una herramienta puede generar respuestas o resumir información, pero no decide por el equipo qué problema merece resolverse, qué resultado es aceptable ni quién responde cuando algo falla. Esas decisiones necesitan investigación, contexto y una persona responsable.",
+          "Imagina un asistente que resume las consultas de clientes para ayudar a priorizar mejoras. Antes de incorporarlo al producto, conviene comprobar si puede usar esos datos, comparar sus resúmenes con una muestra original y definir quién revisa las conclusiones. Si omite una queja importante o interpreta mal una necesidad, el equipo debe poder corregirlo y volver a la fuente.",
+          "Una prueba pequeña puede ayudar a decidir si merece la pena continuar: definir la tarea y los límites, elegir ejemplos representativos, revisar aciertos y errores y decidir qué hacer cuando el resultado no sea fiable. Si no hay datos adecuados, una forma de verificar o una intervención humana proporcionada al riesgo, puede ser mejor no automatizar esa decisión. En la [consultoría de inteligencia artificial](/consultoria-inteligencia-artificial) trabajo ese encaje entre caso de uso, producto y criterio.",
+        ],
+      },
+      {
         heading: "La ventaja sigue siendo saber decidir",
         paragraphs: [
           "La IA hace más barato producir opciones. Eso aumenta el valor de formular buenas preguntas, elegir una dirección y reconocer qué solución encaja con un contexto real. El trabajo no desaparece: cambia de producir cada pieza a diseñar un sistema de trabajo que combine herramientas, fuentes, revisión y criterio.",
