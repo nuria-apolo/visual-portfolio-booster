@@ -4,7 +4,7 @@ import apoloIcon from "@/assets/apolo.svg";
 import karmaIcon from "@/assets/karma.svg";
 import srtaIcon from "@/assets/srta.svg";
 import aprendeHistoriaArteIcon from "@/assets/aprende-historia-arte.png";
-import aprendeHistoriaArtePhoto from "@/assets/aprende-historia-arte-photo.png";
+import aprendeHistoriaArteMockup from "@/assets/aprende-historia-arte-mockup-home.webp";
 import karmaApp from "@/assets/karma-app.png";
 import potestadPackaging from "@/assets/potestad-packaging-2018.png";
 import extravagantBranding from "@/assets/extravagant-branding-2020.png";
@@ -82,8 +82,8 @@ const personalProjects: PersonalProject[] = [
     ],
     state: "Activo",
     href: "/proyectos/aprende-historia-del-arte",
-    image: aprendeHistoriaArtePhoto,
-    alt: "Aprende Historia del Arte mostrado en una tablet sobre un sillón naranja",
+    image: aprendeHistoriaArteMockup,
+    alt: "Portada actual de Aprende Historia del Arte en una tablet sobre un asiento naranja",
   },
   blindWordsProject
     ? {

@@ -4991,6 +4991,12 @@ body:has(.construction-page) {
 
 .project-aprende-media img {
   object-fit: cover;
+  object-position: center 60%;
+}
+
+.project-aprende-media + .projects-project-copy .project-eyebrow {
+  max-width: 100%;
+  white-space: normal;
 }
 
 .project-blind-media img {
@@ -6224,6 +6230,14 @@ body:has(.construction-page) {
 
   .projects-project-copy {
     padding: 22px;
+  }
+
+  .project-aprende-media + .projects-project-copy {
+    padding-top: 10px;
+  }
+
+  .project-aprende-media + .projects-project-copy .project-eyebrow {
+    padding: 6px 10px;
   }
 
   .projects-project-copy h2 {
