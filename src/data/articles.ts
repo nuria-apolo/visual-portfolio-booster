@@ -672,6 +672,42 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: "Mini auditoría: ¿necesita tu equipo un sistema?",
+        paragraphs: [
+          "Puedes copiar estas preguntas y responderlas con quienes diseñan, escriben y desarrollan el producto. Busca ejemplos concretos en las últimas funcionalidades o proyectos, no solo una impresión general.",
+        ],
+        comparison: [
+          {
+            eyebrow: "Decisiones y experiencia",
+            title: "Mira lo que se repite",
+            description:
+              "Revisa varias pantallas o recorridos que resuelvan necesidades parecidas.",
+            points: [
+              "¿Se vuelven a decidir los mismos colores, textos o componentes en cada proyecto?",
+              "¿Hay botones o formularios parecidos que se comportan de forma diferente?",
+              "¿Están definidos los estados vacíos, de carga y de error?",
+            ],
+          },
+          {
+            eyebrow: "Trabajo en equipo",
+            title: "Mira cómo se mantiene",
+            description: "Comprueba cómo se comparten y actualizan las decisiones.",
+            points: [
+              "¿Sabe el equipo dónde consultar las reglas y cuándo hacer una excepción?",
+              "¿Están claros los responsables de revisar y actualizar los componentes?",
+              "¿Se comprueban accesibilidad y funcionamiento con desarrollo antes de reutilizarlos?",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Cómo interpretar las respuestas",
+        paragraphs: [
+          "Si encuentras decisiones repetidas, diferencias difíciles de justificar o reglas que nadie mantiene, elige primero un recorrido y reúne sus problemas. No necesitas una biblioteca completa para empezar: documenta los patrones que más se repiten, acuerda quién los cuida y comprueba si ayudan en la siguiente funcionalidad.",
+          "Si las respuestas muestran una forma de trabajo clara, revisa si sigue funcionando cuando cambian el equipo o el producto. Puedes apoyarte en la [consultoría de diseño](/consultoria-de-diseno) para ordenar criterios y, cuando toque construirlos, en el [desarrollo web para empresas](/desarrollo-web-empresas).",
+        ],
+      },
+      {
         heading: "Diseñar para lo que todavía no existe",
         paragraphs: [
           "La prueba de un sistema no es cuánto se parece la primera pantalla al prototipo. Es qué ocurre cuando llega la siguiente funcionalidad. Si el equipo puede ampliarlo sin romperlo, el diseño está haciendo su trabajo.",
