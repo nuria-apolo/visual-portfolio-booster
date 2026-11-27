@@ -11,7 +11,7 @@ import { absoluteAssetUrl } from "@/lib/seo";
 const BASE_URL = "https://srtaserifa.es";
 const TITLE = "Diseño de imagen corporativa e identidad visual — Srta Serifa";
 const DESCRIPTION =
-  "Servicio de diseño de imagen corporativa: identidad visual, logotipo, tipografía, color, sistema gráfico y aplicaciones digitales coherentes.";
+  "Diseño de imagen corporativa para empresas: identidad visual, logotipo y sistema gráfico preparados para comunicar con coherencia en cualquier soporte.";
 const OG_IMAGE = "/og-diseno-imagen-corporativa.png";
 const OG_IMAGE_ALT =
   "Sistema de identidad corporativa con piezas impresas, cuadrícula visual y aplicaciones digitales";
@@ -241,10 +241,11 @@ function CorporateIdentityPage() {
             </h2>
           </div>
           <p>
-            Esta página se centra en la expresión visual de la marca. El reto no es solo que se vea
-            bien, sino que mantenga un criterio cuando cambia el formato, crece el equipo o aparece
-            un nuevo producto. Mi trabajo convierte esa dirección en un sistema visual capaz de
-            moverse sin perder sentido.
+            El diseño de imagen corporativa reúne el logotipo, la tipografía, los colores y las
+            reglas gráficas que identifican a una empresa. Mi trabajo conecta esas piezas en un
+            sistema visual reconocible, pensado para funcionar tanto en una presentación como en una
+            web o un producto digital. Así, la marca mantiene su criterio cuando cambia el formato,
+            crece el equipo o aparece un nuevo producto.
           </p>
         </section>
 
