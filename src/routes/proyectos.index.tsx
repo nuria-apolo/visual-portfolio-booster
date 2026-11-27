@@ -26,9 +26,9 @@ import { expertiseTags } from "@/data/expertise";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
-const TITLE = "Proyectos — Brand Systems + Digital Products | Srtaserifa";
+const TITLE = "Proyectos de UX, producto digital y marca | Srtaserifa";
 const DESCRIPTION =
-  "Proyectos personales de Núria López (Srtaserifa) sobre sistemas de marca, productos digitales, UX/UI, identidad, tecnología, investigación y experimentación.";
+  "Casos de diseño de producto, experiencia de usuario y accesibilidad de Núria López, junto a un archivo de proyectos de identidad, marca y diseño editorial.";
 
 const personalProjectTags = [
   { kind: "pill", label: "Estrategia", color: "bg-[#ffc400]" },
@@ -63,11 +63,10 @@ const personalProjects: PersonalProject[] = [
   {
     num: "01",
     title: "Karma Financiero",
-    category: "Brand system · Digital product · Fintech",
+    category: "Diseño de producto · UX · Fintech",
     copy: [
-      "Una plataforma para gestionar dinero entre personas sin convertir cada conversación sobre gastos en una pequeña auditoría.",
-      "Karma Financiero explora cómo diseñar mejores herramientas para parejas, familias, compañeros de piso o grupos que comparten gastos, decisiones y responsabilidades.",
-      "El proyecto mezcla producto digital, investigación, estrategia, diseño de interfaz y construcción de marca.",
+      "¿Cómo saber qué es de cada uno, qué se comparte y cuánto queda por pagar?",
+      "Diseñé Karma alrededor de espacios compartidos, cada uno con sus participantes y sus acuerdos de reparto. El caso explica cómo esa decisión se convirtió en un flujo para apuntar un gasto y entender el balance.",
     ],
     state: "En construcción",
     href: "/proyectos/karma-financiero",
@@ -77,11 +76,9 @@ const personalProjects: PersonalProject[] = [
   {
     num: "02",
     title: "Aprende Historia del Arte",
-    category: "Digital product · Editorial · Education",
+    category: "Arquitectura de información · Diseño de contenidos · Educación",
     copy: [
-      "Una plataforma gratuita para aprender Historia del Arte de una forma más clara, cercana y fácil de explorar.",
-      "El proyecto nace de una pregunta bastante sencilla: ¿cómo diseñar una experiencia digital que invite a aprender sin parecer un libro de texto trasladado a una pantalla?",
-      "Diseño, contenido, tecnología, divulgación y experimentación editorial conviven dentro de una plataforma que sigue creciendo.",
+      "Una plataforma gratuita para aprender Historia del Arte. Su navegación permite empezar por una obra o por una época y seguir aprendiendo a partir de lo que te llama la atención.",
     ],
     state: "Activo",
     href: "/proyectos/aprende-historia-del-arte",
@@ -92,9 +89,11 @@ const personalProjects: PersonalProject[] = [
     ? {
         num: "03",
         title: blindWordsProject.title,
-        category: "Research · Identity · Accessibility",
-        copy: [blindWordsProject.description],
-        state: "Contenido pendiente de completar",
+        category: "Investigación · Accesibilidad · Tipografía",
+        copy: [
+          "¿Puede una misma pieza leerse con los ojos y con las manos? Una investigación que conecta el alfabeto latino y el braille mediante tipografía, pruebas de relieve y prototipos editoriales.",
+        ],
+        state: "Finalizado",
         href: "/proyectos/blind-words",
         image: blindWordsProject.image,
         alt: blindWordsProject.alt,
@@ -430,26 +429,22 @@ function ProjectsPage() {
             </div>
             <div className="projects-hero-copy">
               <nav className="book-breadcrumbs projects-breadcrumbs" aria-label="Migas de pan">
-                <a href="/">Proyectos</a>
+                <a href="/">Inicio</a>
                 <span aria-hidden="true">/</span>
-                <span aria-current="page">Proyectos personales</span>
+                <span aria-current="page">Proyectos</span>
               </nav>
-              <h1 className="project-page-title">Algunas cosas empiezan por trabajo. Estas no.</h1>
+              <h1 className="project-page-title">Diseñar productos y experiencias</h1>
               <p className="projects-hero-description">
-                Productos, plataformas, sistemas de marca y experimentos que construyo para explorar
-                una idea, entender un problema o comprobar si algo que tengo en la cabeza puede
-                existir de verdad. En proyectos como Karma, el trabajo conecta{" "}
-                <a href="/publicaciones/del-brand-system-al-design-system">
-                  brand system y design system
-                </a>
-                .
+                Una selección de proyectos con los que exploro cómo compartimos gastos, cómo
+                aprendemos y cómo leemos. En cada caso cuento cómo pasé de la pregunta inicial a
+                decisiones de diseño que se pueden ver y probar.
               </p>
             </div>
           </header>
 
-          <section aria-label="Todos los proyectos" className="projects-grid-section">
+          <section aria-labelledby="projects-selected-title" className="projects-grid-section">
             <div className="projects-gallery-heading">
-              <h2>PLAYGROUND</h2>
+              <h2 id="projects-selected-title">CASOS SELECCIONADOS</h2>
               <div className="projects-gallery-controls" aria-label="Navegar por proyectos">
                 <button
                   type="button"
@@ -499,7 +494,7 @@ function ProjectsPage() {
                         ))}
                       </div>
                       <a href={project.href} className="project-button">
-                        Ver proyecto <span aria-hidden="true">↗</span>
+                        Ver caso <span aria-hidden="true">↗</span>
                       </a>
                     </div>
                   </article>

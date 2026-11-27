@@ -1,6 +1,10 @@
 import { SiteFooter } from "@/components/SiteFooter";
+import type { ReactNode } from "react";
 import { OtherProjects } from "@/components/OtherProjects";
-import { ProjectSectionAnchor, ProjectSectionNavigation } from "@/components/ProjectSectionNavigation";
+import {
+  ProjectSectionAnchor,
+  ProjectSectionNavigation,
+} from "@/components/ProjectSectionNavigation";
 
 export type CaseStudySection = {
   id: string;
@@ -9,9 +13,11 @@ export type CaseStudySection = {
   paragraphs: string[];
   image?: string;
   imageAlt?: string;
+  detail?: ReactNode;
   link?: {
     href: string;
     label: string;
+    variant?: "button";
   };
 };
 
@@ -114,8 +120,16 @@ export function ProjectCaseStudy({
                       loading="lazy"
                     />
                   )}
+                  {section.detail}
                   {section.link && (
-                    <a className="case-study-section-link" href={section.link.href}>
+                    <a
+                      className={
+                        section.link.variant === "button"
+                          ? "project-button"
+                          : "case-study-section-link"
+                      }
+                      href={section.link.href}
+                    >
                       {section.link.label} <span aria-hidden="true">↗</span>
                     </a>
                   )}

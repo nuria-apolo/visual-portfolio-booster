@@ -128,9 +128,9 @@ export function KarmaFinancieroCaseStudy() {
                   dinero es compartido?
                 </p>
                 <p>
-                  Así empezó el diseño de un producto que intenta convertir algo que normalmente
-                  resolvemos entre conversaciones, transferencias, notas y hojas de cálculo en un
-                  espacio común, claro y fácil de entender.
+                  Mi papel abarcó la exploración del problema, la arquitectura del producto, los
+                  flujos y la interfaz. La decisión que ordenó el resto fue tratar cada acuerdo
+                  como un espacio compartido, con personas y reglas propias.
                 </p>
               </div>
               <a
@@ -269,7 +269,12 @@ export function KarmaFinancieroCaseStudy() {
                   Puede tener una economía doméstica con su pareja, organizar un viaje con cuatro
                   amigos y compartir determinados gastos familiares.
                 </p>
-                <p>Por eso, la unidad principal de Karma terminó siendo el espacio.</p>
+                <p>
+                  Una lista de gastos con un reparto fijo sirve para saldar una cena, pero se
+                  queda corta cuando las mismas personas también aportan a un fondo o acuerdan
+                  repartir según sus ingresos. Por eso la unidad principal de Karma pasó a ser
+                  el espacio compartido.
+                </p>
                 <p>
                   Cada espacio representa una economía compartida independiente, con sus propios
                   miembros, movimientos, aportaciones y objetivos.
@@ -538,27 +543,27 @@ export function KarmaFinancieroCaseStudy() {
           <section className="karma-section karma-contribution" id="aportacion">
             <SectionLabel>Aportación</SectionLabel>
             <div className="karma-section-body">
-              <h2>Diseñar el producto completo.</h2>
+              <h2>Qué se puede probar hoy.</h2>
               <div className="karma-prose">
                 <p>
-                  Karma es un proyecto personal y, al mismo tiempo, un laboratorio donde puedo
-                  trabajar prácticamente todas las capas que forman un producto digital.
+                  La demo permite recorrer la decisión central del caso con datos de ejemplo.
+                  Puedes distinguir tus gastos de los compartidos, registrar una operación y
+                  ver cómo cambia el reparto según el acuerdo elegido.
                 </p>
                 <p>
-                  Desde detectar una oportunidad y convertirla en una propuesta hasta definir la
-                  experiencia, construir su identidad, diseñar la interfaz y participar directamente
-                  en cómo se lleva a producción.
-                </p>
-                <p>
-                  Muchas de las decisiones han cambiado por el camino y probablemente seguirán
-                  cambiando.
-                </p>
-                <p>Precisamente por eso quería incluirlo en este portfolio.</p>
-                <p>
-                  No como un proyecto perfectamente cerrado, sino como una muestra de cómo pienso,
-                  diseño y construyo un producto desde cero.
+                  En una próxima prueba de usabilidad me interesa observar si dos personas pueden
+                  registrar una compra, elegir un reparto distinto al 50/50 y explicar quién debe
+                  aportar cuánto con solo mirar el resumen.
                 </p>
               </div>
+              <a
+                className="karma-project-link karma-project-link-intro"
+                href="https://app.karmafinanciero.com/demo"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Probar el flujo en la demo <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </section>
 
