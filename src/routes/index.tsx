@@ -11,7 +11,7 @@ import postHabitat from "@/assets/post-habitat.jpg";
 import postPortfolio from "@/assets/post-portfolio.jpg";
 import { projects } from "@/data/projects";
 import { SiteFooter } from "@/components/SiteFooter";
-import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
+import { absoluteAssetUrl, HOME_OG_IMAGE, LINKEDIN_PROFILE_URL } from "@/lib/seo";
 
 const SITE_TITLE = "Núria López (Srtaserifa) | Portfolio de UX y producto";
 const SITE_DESCRIPTION =
@@ -75,7 +75,7 @@ export const Route = createFileRoute("/")({
               },
               sameAs: [
                 "https://www.instagram.com/srtaserifa/",
-                "https://www.linkedin.com/in/srtaserifa/",
+                LINKEDIN_PROFILE_URL,
                 "https://x.com/srtaserifa",
                 "https://www.behance.net/srtaserifa",
               ],
@@ -219,7 +219,7 @@ function ConstructionPage() {
 
           <p className="mt-5 sm:mt-6">
             <em className="block font-display text-[clamp(1.55rem,2.4vw,2.1rem)] leading-tight">
-              Diseñadora UX y de producto digital.
+              Product Designer
             </em>
           </p>
 
@@ -235,7 +235,7 @@ function ConstructionPage() {
           <ul className="construction-social animate-fade-up mt-8 flex items-center justify-center gap-5">
             <li>
               <a
-                href="https://www.linkedin.com/in/srtaserifa/"
+                href={LINKEDIN_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn de Srta Serifa"
@@ -797,7 +797,7 @@ export function Portfolio() {
           <div className="mt-8 flex flex-col gap-5 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p>srtaserifa@icloud.com · Barcelona</p>
             <div className="flex gap-6">
-              <a href="https://www.linkedin.com/in/srtaserifa/">LinkedIn</a>
+              <a href={LINKEDIN_PROFILE_URL}>LinkedIn</a>
               <a href="https://www.instagram.com/srtaserifa/">Instagram</a>
               <a href="https://www.behance.net/srtaserifa">Behance</a>
             </div>

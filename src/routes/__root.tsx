@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingSiteMenu } from "@/components/FloatingSiteMenu";
+import { LINKEDIN_PROFILE_URL } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -157,7 +158,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           ],
           sameAs: [
             "https://www.instagram.com/srtaserifa/",
-            "https://www.linkedin.com/in/srtaserifa/",
+            LINKEDIN_PROFILE_URL,
             "https://x.com/srtaserifa",
             "https://www.behance.net/srtaserifa",
           ],

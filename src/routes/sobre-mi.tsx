@@ -15,7 +15,7 @@ import codexIcon from "@/assets/codex-icon.png";
 import perplexityIcon from "@/assets/perplexity-badge.png";
 import affinityIcon from "@/assets/affinity-badge.png";
 import { SiteFooter } from "@/components/SiteFooter";
-import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
+import { absoluteAssetUrl, HOME_OG_IMAGE, LINKEDIN_PROFILE_URL } from "@/lib/seo";
 
 const TITLE = "Núria López | Diseño UX y de producto digital";
 const DESCRIPTION =
@@ -100,7 +100,7 @@ export const Route = createFileRoute("/sobre-mi")({
               "Creative Direction",
             ],
             sameAs: [
-              "https://www.linkedin.com/in/srtaserifa/",
+              LINKEDIN_PROFILE_URL,
               "https://www.instagram.com/srtaserifa/",
               "https://x.com/srtaserifa",
               "https://www.behance.net/srtaserifa",

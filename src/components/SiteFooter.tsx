@@ -1,4 +1,5 @@
 import srtaFooterLogo from "@/assets/srta-footer.svg";
+import { LINKEDIN_PROFILE_URL } from "@/lib/seo";
 
 type SiteFooterProps = {
   variant?: "light" | "dark" | "floating";
@@ -66,7 +67,7 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
             Escríbeme
           </a>
           <div className="site-footer-socials" aria-label="Redes sociales">
-            <a href="https://www.linkedin.com/in/srtaserifa/" target="_blank" rel="noreferrer">
+            <a href={LINKEDIN_PROFILE_URL} target="_blank" rel="noreferrer">
               LinkedIn
             </a>
             <a href="https://www.instagram.com/srtaserifa/" target="_blank" rel="noreferrer">
