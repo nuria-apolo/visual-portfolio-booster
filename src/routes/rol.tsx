@@ -14,9 +14,9 @@ import anuariaAward from "@/assets/anuaria-award.png";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 
-const TITLE = "Rol — Brand Systems + Digital Products | Srtaserifa";
+const TITLE = "Núria López, Head of Design en Apolo | Srtaserifa";
 const DESCRIPTION =
-  "Conoce el trabajo de Núria López como Head of Design en Apolo: dirección de diseño, estrategia, identidad, producto digital, tecnología y sistemas.";
+  "Conoce el trabajo de Núria López como Head of Design en Apolo, donde conecta dirección de diseño, estrategia de marca, experiencia de usuario y producto digital.";
 
 export const Route = createFileRoute("/rol")({
   head: () => ({
@@ -37,9 +37,9 @@ export const Route = createFileRoute("/rol")({
 });
 
 const axes = [
-  ["Design", "Producto, identidad, dirección creativa y diseño digital."],
+  ["Design", "Experiencia de usuario, diseño de interfaces, identidad y dirección creativa."],
   ["Technology", "IA, prototipado, código y automatización para llevar las ideas a algún sitio."],
-  ["Thinking", "Estrategia, investigación y sistemas para entender qué merece ser construido."],
+  ["Thinking", "Investigación y estrategia para entender a quién diseñamos y qué merece prioridad."],
   ["Making", "Productos, marcas, experimentos y publicaciones que aprenden mientras existen."],
 ] as const;
 
@@ -110,14 +110,14 @@ function RolePage() {
             </nav>
             <h1>Soy Head of Design en Apolo, Propulsora de Marcas.</h1>
             <p className="role-hero-copy">
-              Como Head of Design en Apolo, mi trabajo va mucho más allá del diseño de interfaces.
-              Participo en las decisiones que definen cómo se construyen nuestros productos, cómo
-              evoluciona la marca y cómo ayudamos a nuestros clientes a resolver problemas complejos
-              a través del diseño.
+              Lidero el equipo de diseño y participo en las decisiones sobre cómo evolucionan
+              las marcas y cómo funcionan sus productos digitales. Me ocupo de que la estrategia
+              se reconozca en el diseño, desde la identidad hasta la forma de navegar una web.
             </p>
             <p className="role-hero-copy">
-              Desde la web de Apolo hasta una plataforma SaaS, intento que todo responda a una misma
-              idea: cuando el diseño está bien hecho, las cosas simplemente tienen sentido.
+              En una web o una plataforma SaaS, me fijo en qué intenta hacer la gente, qué
+              información necesita para decidir y dónde se pierde. Esas preguntas nos ayudan a
+              elegir qué diseñar primero.
             </p>
           </div>
           <img src={apoloOffice} alt="Espacio de trabajo de Apolo" width="512" height="640" />

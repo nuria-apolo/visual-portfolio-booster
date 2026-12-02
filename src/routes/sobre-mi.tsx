@@ -5,6 +5,7 @@ import apoloIcon from "@/assets/apolo-badge.png";
 import salvartesIcon from "@/assets/salvartes-badge.png";
 import laBasadIcon from "@/assets/la-basad-badge.png";
 import escuelaArteIcon from "@/assets/escuela-arte-jerez-badge.png";
+import uocIcon from "@/assets/uoc-badge.png";
 import nocodehackersIcon from "@/assets/nocodehackers-badge.png";
 import wkDesignIcon from "@/assets/wk-design-graduate-badge.png";
 import framerIcon from "@/assets/framer-badge.png";
@@ -16,9 +17,9 @@ import affinityIcon from "@/assets/affinity-badge.png";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 
-const TITLE = "Sobre mi — Brand Systems + Digital Products | Srtaserifa";
+const TITLE = "Núria López | Diseño UX y de producto digital";
 const DESCRIPTION =
-  "Conoce a Núria López, Head of Design en Apolo y creadora de Srtaserifa. Su trabajo conecta estrategia, sistemas de marca, identidad y diseño de productos digitales.";
+  "Núria López (Srtaserifa), diseñadora UX y de producto digital y Head of Design en Apolo. Casos de diseño de interacción, arquitectura de la información y marca.";
 
 const FAQ_ITEMS = [
   {
@@ -32,9 +33,9 @@ const FAQ_ITEMS = [
       "Soy Head of Design en Apolo, Propulsora de Marcas, donde trabajo liderando diseño y conectando estrategia, identidad, creatividad y producto digital.",
   },
   {
-    question: "¿Qué significa “Brand Systems + Digital Products”?",
+    question: "¿Cómo conectas el diseño de marca con la experiencia de usuario?",
     answer:
-      "Es el territorio en el que se mueve buena parte de mi trabajo. Me interesa el punto donde marca y producto dejan de funcionar como disciplinas separadas: cómo una identidad se convierte en sistema y cómo ese sistema llega hasta una web, una interfaz o un producto digital.",
+      "Trabajo la identidad y la experiencia como partes del mismo producto. Lo que una marca quiere transmitir se reconoce también en cómo organiza la información, en el lenguaje que utiliza y en lo fácil que resulta orientarse en su interfaz.",
   },
   {
     question: "¿Qué tipo de proyectos haces?",
@@ -49,7 +50,7 @@ const FAQ_ITEMS = [
   {
     question: "¿Puedo contactar contigo?",
     answer:
-      "Claro. Srtaserifa no funciona como un estudio de servicios, pero siempre estoy abierta a conocer proyectos, personas, colaboraciones y nuevas oportunidades.",
+      "Sí. Puedes escribirme para hablar de un proyecto, una colaboración o una oportunidad en un equipo de UX y producto digital.",
   },
 ] as const;
 
@@ -89,10 +90,12 @@ export const Route = createFileRoute("/sobre-mi")({
               url: "https://universoapolo.com",
             },
             knowsAbout: [
+              "Diseño de experiencia de usuario (UX)",
+              "Diseño de producto digital",
+              "Diseño de interacción",
+              "Arquitectura de la información",
               "Brand Systems",
-              "Product Design",
               "Brand Identity",
-              "UX/UI",
               "Design Systems",
               "Creative Direction",
             ],
@@ -124,7 +127,7 @@ function AboutPage() {
               <span aria-current="page">Sobre mí</span>
             </nav>
             <h1>
-              Hola, soy Núria López. <em>Brand Systems + Digital Products</em>
+              Hola, soy Núria López. <em>Diseñadora UX y de producto digital.</em>
             </h1>
             <div className="about-hero-actions">
               <a
@@ -149,9 +152,9 @@ function AboutPage() {
         <div className="editorial-columns">
           <section>
             <p className="editorial-lede">
-              Soy Head of Design en Apolo y trabajo bajo el nombre de Srtaserifa. El diseño, para
-              mí, siempre ha sido una forma de traducir: hacer que algo complejo encuentre su forma,
-              su ritmo y su manera de llegar a otras personas.
+              Soy Head of Design en Apolo y aquí firmo como Srtaserifa. Empecé diseñando identidades
+              y hoy aplico esa mirada a productos digitales. Me interesa entender qué viene a hacer
+              alguien, qué necesita saber en cada paso y en qué momento deja de tener claro cómo seguir.
             </p>
             <a className="editorial-link" href="/rol">
               Conoce mi rol profesional en Apolo ↗
@@ -166,17 +169,29 @@ function AboutPage() {
               digital, diseñando sistemas que no solo funcionan, sino que también tienen sentido.
             </p>
             <p>
-              Durante los últimos años he trabajado en agencias, junto a startups y empresas de
-              distintos sectores, participando en proyectos de branding, plataformas SaaS,
-              aplicaciones, sistemas de diseño y productos impulsados por inteligencia artificial.
-              Cada proyecto me ha enseñado que los mejores diseños nacen mucho antes de abrir Figma.
+              He trabajado con agencias, startups y empresas de distintos sectores en proyectos de
+              identidad visual, aplicaciones, plataformas SaaS y sistemas de diseño. Antes de dibujar
+              una interfaz, hago preguntas, ordeno la información y dibujo los recorridos para ver
+              dónde se complica una tarea.
             </p>
             <p>
-              Antes de diseñar una pantalla, un logotipo o una interfaz, necesito entender el
-              problema. Me gusta hacer preguntas, conectar ideas y descubrir cómo encajan todas las
-              piezas. Dedico tiempo a mapear procesos, detectar fricciones y encontrar el punto
-              donde la complejidad puede convertirse en claridad. El diseño, para mí, no es la
-              respuesta; es la traducción correcta de una realidad.
+              En{" "}
+              <a
+                className="font-medium text-neutral-900 underline underline-offset-4"
+                href="/proyectos/karma-financiero"
+              >
+                Karma Financiero
+              </a>
+              , diseñé un espacio para que varias personas puedan entender sus gastos compartidos.
+              En{" "}
+              <a
+                className="font-medium text-neutral-900 underline underline-offset-4"
+                href="/proyectos/aprende-historia-del-arte"
+              >
+                Aprende Historia del Arte
+              </a>
+              , organicé los contenidos para que se pueda empezar por una obra o por una época y
+              seguir desde ahí según lo que despierte curiosidad.
             </p>
           </section>
         </div>
@@ -261,7 +276,21 @@ function AboutPage() {
           <div className="about-detail-row">
             <p className="editorial-kicker">Formación</p>
             <p>
-              Estudié G.F. Gráfica Publicitaria y posteriormente el grado EAS Diseño Gráfico en
+              Actualmente curso el{" "}
+              <strong>
+                Máster Universitario en Diseño de Interacción y Experiencia de Usuario (UX)
+              </strong>{" "}
+              en la Universitat Oberta de Catalunya
+              <a
+                className="about-inline-link"
+                href="https://www.uoc.edu/es/estudios/masters/master-universitario-diseno-interaccion-expeciencia-usuario"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Ver el máster en la web de la UOC"
+              >
+                <img className="about-inline-image" src={uocIcon} alt="" />
+              </a>
+              . Estudié G.F. Gráfica Publicitaria y posteriormente el grado EAS Diseño Gráfico en
               Escuela de Arte y Superior de Jerez{" "}
               <a
                 className="about-inline-link"
@@ -303,13 +332,20 @@ function AboutPage() {
           <div className="about-detail-row about-skills-row">
             <p className="editorial-kicker">Skills</p>
             <div className="about-skill-tags">
-              {["Estrategia", "Identidad", "Sistemas", "Producto", "Dirección", "AI"].map(
-                (skill) => (
-                  <span className="about-skill-tag" key={skill}>
-                    {skill}
-                  </span>
-                ),
-              )}
+              {[
+                "Diseño UX",
+                "Diseño de producto digital",
+                "Arquitectura de la información",
+                "Estrategia",
+                "Identidad",
+                "Sistemas",
+                "Dirección",
+                "IA",
+              ].map((skill) => (
+                <span className="about-skill-tag" key={skill}>
+                  {skill}
+                </span>
+              ))}
             </div>
           </div>
         </section>

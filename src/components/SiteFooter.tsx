@@ -41,7 +41,7 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
             />
           </a>
           <p>
-            Brand systems + digital products para marcas con algo que decir.{" "}
+            Diseño UX, producto digital y sistemas de marca.{" "}
             <a href="/rol">Head of Design en Apolo. Propulsora de Marcas.</a>
           </p>
           <small>© 2026 Núria López · Srta Serifa</small>

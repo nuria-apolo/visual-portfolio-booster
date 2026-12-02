@@ -11,9 +11,9 @@ import perplexityBadge from "@/assets/perplexity-badge.png";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
-const TITLE = "Desarrollo web para empresas — Srta Serifa";
+const TITLE = "Diseño UX y desarrollo web para empresas | Srtaserifa";
 const DESCRIPTION =
-  "Diseño y desarrollo de webs para empresas que necesitan convertir su estrategia, identidad y propuesta de valor en una experiencia digital clara.";
+  "Diseño UX y desarrollo web para empresas. Arquitectura de la información, recorridos de usuario y prototipos para crear o mejorar una web o producto digital.";
 const BASE_URL = "https://srtaserifa.es";
 const OG_IMAGE = "/og-desarrollo-web-empresas.png";
 const OG_IMAGE_ALT =
@@ -32,8 +32,8 @@ const services = [
   ],
   [
     "03",
-    "Diseño de producto",
-    "Ordenar contenidos, recorridos y decisiones para que la experiencia sea fácil de entender y usar.",
+    "Diseño UX y de producto",
+    "Identificar puntos de fricción, organizar la información, diseñar los recorridos y probarlos con un prototipo antes de construir.",
   ],
   [
     "04",
@@ -43,11 +43,11 @@ const services = [
 ] as const;
 
 const process = [
-  ["Entender", "Qué necesitas conseguir, para quién y qué no está funcionando ahora.", "search"],
+  ["Entender", "Qué necesita hacer la gente, cómo lo hace hoy y dónde encuentra dificultades.", "search"],
   ["Ordenar", "La propuesta, el contenido y la arquitectura que sostienen la experiencia.", "grid"],
   [
     "Diseñar",
-    "La identidad y las interfaces con suficiente detalle para tomar decisiones reales.",
+    "Prototipos para recorrer las tareas principales y comprobar qué decisiones funcionan.",
     "cursor",
   ],
   [
@@ -197,12 +197,12 @@ function DesarrolloWebEmpresasPage() {
               <span aria-hidden="true">/</span>
               <span aria-current="page">Desarrollo web para empresas</span>
             </nav>
-            <p className="editorial-section-label">Diseño · estrategia · tecnología</p>
+            <p className="editorial-section-label">Diseño UX · estrategia · tecnología</p>
           </div>
-          <h1>Desarrollo web para empresas: diseño estratégico y código a medida.</h1>
+          <h1>Diseño UX y desarrollo web para empresas.</h1>
           <p className="editorial-lede">
-            Una web no debería ser solo una colección de pantallas bonitas. Debería ayudar a
-            explicar qué haces, generar confianza y hacer más sencillo dar el siguiente paso.
+            Cuando alguien llega a tu web, tiene que entender qué ofreces y saber cómo seguir.
+            Trabajo la navegación, el contenido y la interfaz para que ese recorrido sea claro.
           </p>
           <div className="about-hero-actions">
             <a
@@ -240,12 +240,10 @@ function DesarrolloWebEmpresasPage() {
           </p>
         </section>
 
-        <section className="service-section" aria-labelledby="service-services-title">
+        <section id="diseno-ux" className="service-section" aria-labelledby="service-services-title">
           <div className="service-section-heading">
             <p className="editorial-kicker">Qué puedo aportar</p>
-            <h2 id="service-services-title">
-              Un proyecto digital necesita algo más que una entrega.
-            </h2>
+            <h2 id="service-services-title">Del diseño UX al desarrollo web.</h2>
           </div>
           <div className="service-card-grid">
             {services.map(([number, title, text]) => (

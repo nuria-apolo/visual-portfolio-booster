@@ -13,20 +13,15 @@ import { projects } from "@/data/projects";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 
-const SITE_TITLE = "Núria López — Brand Systems + Digital Products | Srtaserifa";
+const SITE_TITLE = "Núria López (Srtaserifa) | Portfolio de UX y producto";
 const SITE_DESCRIPTION =
-  "Portfolio de Núria López, Head of Design en Apolo. Brand systems, identidad, estrategia y diseño de productos digitales.";
+  "Portfolio de Núria López, Head of Design en Apolo. Casos de diseño UX y producto digital, accesibilidad y sistemas de marca.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
-      {
-        name: "keywords",
-        content:
-          "Núria López, Srta Serifa, Synth Designer, diseño de producto, dirección creativa, tecnología, inteligencia artificial, proyectos propios, publicaciones",
-      },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:url", content: "https://srtaserifa.es/" },
@@ -49,7 +44,7 @@ export const Route = createFileRoute("/")({
               name: "Srta Serifa",
               url: "https://srtaserifa.es/",
               description:
-                "Portfolio profesional de Núria López sobre sistemas de marca, identidad, estrategia y productos digitales.",
+                "Portfolio profesional de Núria López sobre experiencia de usuario, producto digital y sistemas de marca.",
               logo: {
                 "@type": "ImageObject",
                 "@id": "https://srtaserifa.es/#logo",
@@ -95,6 +90,7 @@ export const Route = createFileRoute("/")({
                 "@id": "https://srtaserifa.es/#organization",
               },
               about: [
+                { "@type": "Thing", name: "Diseño de experiencia de usuario (UX)" },
                 { "@type": "Thing", name: "Sistemas de marca" },
                 { "@type": "Thing", name: "Identidad visual" },
                 { "@type": "Thing", name: "Diseño de producto digital" },
@@ -221,10 +217,16 @@ function ConstructionPage() {
             <br className="hidden sm:block" /> mundo que podría ser
           </h1>
 
-          <p className="construction-body animate-fade-up mt-6 max-w-[21rem] text-base leading-[1.45] tracking-[-0.015em] text-black/65 sm:mt-7 sm:max-w-[710px] sm:text-base">
+          <p className="mt-5 sm:mt-6">
+            <em className="block font-display text-[clamp(1.55rem,2.4vw,2.1rem)] leading-tight">
+              Diseñadora UX y de producto digital.
+            </em>
+          </p>
+
+          <p className="construction-body animate-fade-up mt-4 max-w-[21rem] text-base leading-[1.45] text-black/65 sm:max-w-[710px]">
             Desde una identidad visual hasta un producto digital, el diseño convierte la complejidad
-            en algo que las personas pueden entender, usar y hacer suyo. Y yo me encargo de hacerlo
-            realidad ;) Ahora soy <strong>Head of Design</strong> en{" "}
+            en algo que las personas pueden entender, usar y hacer suyo. Empiezo por escuchar qué
+            necesitan y entender dónde se atascan. Actualmente soy <strong>Head of Design</strong> en{" "}
             <a href="https://universoapolo.com" target="_blank" rel="noopener noreferrer">
               Apolo. Propulsora de Marcas.
             </a>

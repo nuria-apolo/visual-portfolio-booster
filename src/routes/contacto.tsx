@@ -6,7 +6,7 @@ const BASE_URL = "https://srtaserifa.es";
 const CONTACT_URL = `${BASE_URL}/contacto`;
 const PAGE_TITLE = "Contacto profesional — Srta Serifa | Núria López";
 const PAGE_DESCRIPTION =
-  "Contacta con Núria López para plantear proyectos de estrategia, identidad, dirección de diseño y producto digital.";
+  "Contacta con Núria López para hablar de proyectos y oportunidades en diseño UX, producto digital, dirección de diseño y marca.";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
@@ -67,8 +67,8 @@ function ContactPage() {
               </h1>
             </div>
             <p className="max-w-[34rem] text-lg leading-relaxed text-black/65 lg:pb-2">
-              Si hay una marca difícil de explicar, un producto que necesita orden o un equipo que
-              busca dirección, podemos empezar por una conversación concreta.
+              Si estás formando un equipo de UX o producto, quieres mejorar una experiencia digital
+              o necesitas dar forma a una marca, cuéntame qué te gustaría resolver.
             </p>
           </div>
 

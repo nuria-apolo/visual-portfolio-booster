@@ -1984,6 +1984,10 @@ body:has(.construction-page) {
   border-top: 1px solid rgba(23, 23, 23, 0.14);
 }
 
+.editorial-columns .editorial-lede {
+  letter-spacing: inherit;
+}
+
 .about-details {
   display: grid;
   gap: 58px;

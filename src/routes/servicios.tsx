@@ -2,8 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const BASE_URL = "https://srtaserifa.es";
+const TITLE = "Servicios de diseño UX, producto digital y marca | Srtaserifa";
+const DESCRIPTION =
+  "Diseño UX y de producto digital, estrategia, identidad y sistemas de marca. Trabajo en recorridos, prototipos e interfaces para webs y productos digitales.";
 
 const serviceAreas = [
+  {
+    label: "UX y producto",
+    color: "#8dceff",
+    title: "Entender dónde se atasca la gente y diseñar qué pasa después.",
+    description:
+      "Reviso cómo se usa un producto, ordeno contenidos y recorridos, y convierto esas decisiones en prototipos e interfaces que se puedan probar.",
+    href: "/desarrollo-web-empresas#diseno-ux",
+    linkLabel: "Ver diseño UX y producto",
+  },
   {
     label: "Estrategia",
     color: "#ffc400",
@@ -67,35 +79,15 @@ const serviceAreas = [
     href: "/diseno-imagen-corporativa",
     linkLabel: "Ver diseño de identidad",
   },
-  {
-    label: "Producto",
-    color: "#8dceff",
-    title: "Diseñar cómo funciona una experiencia.",
-    description:
-      "Webs y productos digitales que convierten una propuesta compleja en recorridos claros.",
-    href: "/desarrollo-web-empresas",
-    linkLabel: "Ver desarrollo web",
-  },
 ] as const;
 
 export const Route = createFileRoute("/servicios")({
   head: () => ({
     meta: [
-      { title: "Servicios de estrategia, branding y producto digital — Srta Serifa" },
-      {
-        name: "description",
-        content:
-          "Servicios de estrategia, sistemas, IA, branding, marca, dirección, identidad y producto digital para organizaciones que necesitan avanzar con claridad.",
-      },
-      {
-        property: "og:title",
-        content: "Servicios de estrategia, branding y producto digital — Srta Serifa",
-      },
-      {
-        property: "og:description",
-        content:
-          "Estrategia, sistemas, IA, branding, marca, dirección, identidad y producto digital.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${BASE_URL}/servicios` },
       { name: "twitter:card", content: "summary" },
@@ -108,8 +100,7 @@ export const Route = createFileRoute("/servicios")({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
           name: "Servicios de Srta Serifa",
-          description:
-            "Estrategia, sistemas, IA, branding, marca, dirección, identidad y producto digital.",
+          description: DESCRIPTION,
           url: `${BASE_URL}/servicios`,
           about: serviceAreas.map(({ label, href }) => ({
             "@type": "Service",
@@ -138,8 +129,9 @@ function ServicesPage() {
           </div>
           <h1>Una dirección clara para marcas, equipos y productos que están creciendo.</h1>
           <p className="editorial-lede">
-            Trabajo entre estrategia, identidad, tecnología y producto digital para convertir lo
-            complejo en algo que se pueda entender, diseñar y sostener.
+            Trabajo en diseño UX, producto digital y sistemas de marca. Puedo ayudarte a definir una
+            experiencia desde el principio o a mejorar una que ya está en uso, a partir de lo que
+            las personas necesitan hacer en ella.
           </p>
         </header>
 
@@ -147,7 +139,7 @@ function ServicesPage() {
           <div className="services-index-heading">
             <p className="editorial-kicker">Áreas de trabajo</p>
             <h2 id="services-index-title">
-              Ocho formas de entrar en el mismo problema: avanzar con más criterio.
+              Ocho formas de empezar, según lo que necesites resolver.
             </h2>
           </div>
           <div className="services-area-grid">
