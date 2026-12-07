@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import portraitNuria from "@/assets/portrait-nuria-new.png";
+import portraitNuria from "@/assets/portrait-nuria-bio-blue.webp";
 import apoloIcon from "@/assets/apolo-badge.png";
 import salvartesIcon from "@/assets/salvartes-badge.png";
 import laBasadIcon from "@/assets/la-basad-badge.png";
@@ -147,7 +147,7 @@ function AboutPage() {
               </a>
             </div>
           </div>
-          <img src={portraitNuria} alt="Retrato de Núria López" width="720" height="720" />
+          <img src={portraitNuria} alt="Retrato de Núria López" width="1094" height="1438" />
         </section>
         <div className="editorial-columns">
           <section>
