@@ -534,6 +534,17 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: "Cinco reglas para una marca digital que crece",
+        paragraphs: [
+          "1. Jerarquía: decide qué debe entenderse primero. Define cómo se distinguen títulos, información de apoyo y acciones. Sin ese criterio, cada pantalla compite por llamar la atención y las personas tienen que reconstruir la importancia de cada elemento.",
+          "2. Tono: escribe para ayudar a avanzar. Explica qué ocurre, qué puede hacer la persona y qué necesita saber en cada momento. Sin una voz compartida, una marca cercana en su portada puede resultar fría o confusa cuando aparece un error.",
+          "3. Color: asigna una función a cada uso. La paleta de marca necesita reglas para textos, fondos, acciones y estados, con contraste comprobado. Sin ellas, el mismo color puede significar cosas distintas o dificultar la lectura.",
+          "4. Estados: diseña también la espera, el vacío y el error. Una experiencia no termina en la pantalla ideal: necesita explicar qué pasa cuando no hay datos, algo tarda o una acción falla. Sin esos estados, la promesa de claridad desaparece justo cuando más se necesita.",
+          "5. Excepciones: establece cuándo se puede adaptar una regla y quién la revisa. Documentar el motivo de un cambio permite que el sistema evolucione. Sin ese acuerdo, las excepciones se acumulan hasta que nadie sabe qué criterio sigue vigente.",
+          "Estas reglas conectan la intención con decisiones concretas. El [diseño de imagen corporativa](/diseno-imagen-corporativa) define los códigos visuales; el artículo sobre [brand system y design system](/publicaciones/del-brand-system-al-design-system) explica cómo llevarlos a componentes y comportamientos digitales.",
+        ],
+      },
+      {
         heading: "La marca como infraestructura",
         paragraphs: [
           "Pensar la marca como infraestructura cambia la pregunta. Ya no se trata solo de cómo se ve una pieza, sino de qué capacidad le da a la organización. ¿Permite lanzar una nueva funcionalidad sin empezar de cero? ¿Ayuda a incorporar a alguien nuevo? ¿Hace más fácil detectar una decisión que se aleja de la personalidad buscada?",
