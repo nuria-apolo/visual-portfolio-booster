@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type CSSProperties } from "react";
-import portraitNuria from "@/assets/portrait-nuria-new-small.webp";
+import portraitNuria from "@/assets/portrait-nuria-bio-blue-small.webp";
 import apoloIcon from "@/assets/apolo.svg";
 import karmaIcon from "@/assets/karma.svg";
 import srtaIcon from "@/assets/srta.svg";
@@ -202,10 +202,10 @@ function ConstructionPage() {
                 src={portraitNuria}
                 alt="Retrato de Núria López"
                 width={192}
-                height={168}
+                height={252}
                 fetchPriority="high"
                 decoding="async"
-                className="construction-portrait size-10 rounded-full object-cover shadow-[0_3px_12px_rgba(0,0,0,.16)] sm:size-12"
+                className="construction-portrait size-10 rounded-full object-cover object-[50%_32%] shadow-[0_3px_12px_rgba(0,0,0,.16)] sm:size-12"
               />
             </span>
             <span className="construction-intro-right">soy srtaserifa</span>
