@@ -208,7 +208,9 @@ function ConstructionPage() {
                 className="construction-portrait size-10 rounded-full object-cover object-[50%_32%] shadow-[0_3px_12px_rgba(0,0,0,.16)] sm:size-12"
               />
             </span>
-            <span className="construction-intro-right">soy srtaserifa</span>
+            <span className="construction-intro-right">
+              soy <span className="font-display text-[calc(1em+1pt)] font-normal italic">srtaserifa</span>
+            </span>
           </div>
 
           <h1 className="construction-title animate-fade-up mt-5 max-w-[21rem] font-display text-[3.45rem] leading-[0.92] tracking-[-0.04em] text-balance sm:mt-4 sm:max-w-[1040px] sm:text-[4.375rem] sm:leading-[0.98] sm:tracking-[-0.045em]">
