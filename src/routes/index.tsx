@@ -201,8 +201,8 @@ function ConstructionPage() {
               <img
                 src={portraitNuria}
                 alt="Retrato de Núria López"
-                width={192}
-                height={252}
+                width={240}
+                height={240}
                 fetchPriority="high"
                 decoding="async"
                 className="construction-portrait size-10 rounded-full object-cover object-[50%_32%] shadow-[0_3px_12px_rgba(0,0,0,.16)] sm:size-12"

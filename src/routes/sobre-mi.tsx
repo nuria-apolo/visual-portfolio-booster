@@ -147,7 +147,7 @@ function AboutPage() {
               </a>
             </div>
           </div>
-          <img src={portraitNuria} alt="Retrato de Núria López" width="1094" height="1438" />
+          <img src={portraitNuria} alt="Retrato de Núria López" width="1094" height="1094" />
         </section>
         <div className="editorial-columns">
           <section>
