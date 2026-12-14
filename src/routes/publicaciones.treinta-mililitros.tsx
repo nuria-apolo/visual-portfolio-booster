@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TREINTA_MILILITROS_KINDLE_URL } from "@/data/treinta-mililitros";
 import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 
 const TITLE = "30 mililitros — Núria López · Srta Serifa";
@@ -46,6 +47,14 @@ function BookPage() {
               El amor en 23 preparaciones: un libro sobre el café, las historias que aparecen
               alrededor de una taza y las distintas formas de compartir el tiempo.
             </p>
+            <a
+              className="project-button"
+              href={TREINTA_MILILITROS_KINDLE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Comprar ebook Kindle en Amazon <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <div className="book-cover" aria-label="Portada de Treinta mililitros">
             <img
@@ -73,7 +82,7 @@ function BookPage() {
                 </div>
                 <div>
                   <dt>Tipo</dt>
-                  <dd>Libro</dd>
+                  <dd>Ebook Kindle</dd>
                 </div>
                 <div>
                   <dt>Contenido</dt>
@@ -81,12 +90,6 @@ function BookPage() {
                 </div>
               </dl>
             </div>
-            <a
-              className="editorial-link editorial-link-disabled"
-              href="mailto:srtaserifa@icloud.com"
-            >
-              Preguntar por el libro ↗
-            </a>
           </div>
         </article>
       </main>

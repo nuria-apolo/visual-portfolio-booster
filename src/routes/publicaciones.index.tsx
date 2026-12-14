@@ -3,6 +3,7 @@ import noteMark from "@/assets/note-mark.png";
 import { expertiseTags } from "@/data/expertise";
 import { SiteFooter } from "@/components/SiteFooter";
 import { articleBySlug, articles } from "@/data/articles";
+import { TREINTA_MILILITROS_KINDLE_URL } from "@/data/treinta-mililitros";
 import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 
 const TITLE = "Publicaciones de diseño, marca y producto digital";
@@ -173,8 +174,17 @@ function PublicationsPage() {
                 </a>
                 <div className="publication-card-meta">
                   <div>
-                    <p className="editorial-kicker">Próximamente en Amazon</p>
+                    <p className="editorial-kicker">Disponible en Kindle</p>
                     <h2>Treinta mililitros</h2>
+                    <a
+                      className="publication-path-service"
+                      href={TREINTA_MILILITROS_KINDLE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Comprar Treinta mililitros en Amazon (edición Kindle)"
+                    >
+                      Comprar en Amazon <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </div>
               </article>
