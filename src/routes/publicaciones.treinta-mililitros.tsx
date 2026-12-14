@@ -8,6 +8,13 @@ const DESCRIPTION =
   "Treinta mililitros, de Núria López, reúne historias, recuerdos y conversaciones en torno al café. Descubre sus 23 preparaciones y compra la edición Kindle en Amazon.";
 const COVER = "/covers/treinta-mililitros-amazon.png";
 const COVER_ALT = "Portada de Treinta mililitros, de Núria López";
+const PROLOGUE_EXCERPT = [
+  "Hay cosas que hacemos sin saber por qué las hacemos. Tomar café es una de ellas.",
+  "Enamorarnos, también.",
+  "No me refiero a la explicación química —la cafeína, la dopamina, los receptores que se abren o se cierran según el caso—. Me refiero a la otra cosa: al porqué de este café concreto, preparado de esta manera, a esta hora, con ese gesto de quien lleva años haciéndolo y ya no sabe si lo disfruta o simplemente lo necesita.",
+  "Se toman muchos cafés en una vida. Algunos son perfectos y uno lo sabe mientras los toma, cosa que rara vez ocurre. La mayoría son correctos. Algunos dejan un regusto amargo que no tiene que ver con el grado de tueste. Y hay uno —siempre hay uno— que no se puede recordar sin que algo en el cuerpo responda antes que la memoria.",
+  "Con el amor, lo mismo.",
+];
 
 export const Route = createFileRoute("/publicaciones/treinta-mililitros")({
   head: () => ({
@@ -58,14 +65,20 @@ function BookPage() {
               El amor en 23 preparaciones: un libro sobre el café, las historias que aparecen
               alrededor de una taza y las distintas formas de compartir el tiempo.
             </p>
-            <a
-              className="project-button"
-              href={TREINTA_MILILITROS_KINDLE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Comprar ebook Kindle en Amazon <span aria-hidden="true">↗</span>
-            </a>
+            <div className="flex flex-wrap items-baseline gap-x-5">
+              <a
+                className="project-button"
+                href={TREINTA_MILILITROS_KINDLE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Comprar ebook Kindle en Amazon <span aria-hidden="true">↗</span>
+              </a>
+              <a className="editorial-link" href="#muestra">
+                Leer una muestra
+                <span aria-hidden="true" className="ml-1">↓</span>
+              </a>
+            </div>
           </div>
           <div className="book-cover" aria-label="Portada de Treinta mililitros">
             <img
@@ -83,6 +96,21 @@ function BookPage() {
                 café. Cada preparación abre una historia distinta: una forma de mirar lo cotidiano y
                 de quedarse un momento más alrededor de la mesa.
               </p>
+            </section>
+            <section
+              id="muestra"
+              className="editorial-prose scroll-mt-24"
+              aria-labelledby="muestra-titulo"
+            >
+              <h2 id="muestra-titulo" className="editorial-kicker">
+                Muestra de lectura
+              </h2>
+              <p>
+                <strong>Prólogo: Por qué tomamos lo que tomamos</strong>
+              </p>
+              {PROLOGUE_EXCERPT.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </section>
             <div className="book-details">
               <p className="editorial-kicker">Datos de interés</p>
