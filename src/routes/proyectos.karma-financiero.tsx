@@ -6,17 +6,17 @@ import { absoluteAssetUrl } from "@/lib/seo";
 export const Route = createFileRoute("/proyectos/karma-financiero")({
   head: () => ({
     meta: [
-      { title: "Karma Financiero — Srta Serifa" },
+      { title: "Karma Financiero: app para compartir gastos en pareja y en casa — Srta Serifa" },
       {
         name: "description",
         content:
-          "Un proyecto personal sobre dinero compartido, producto digital y mejores conversaciones sobre gastos.",
+          "Karma Financiero ordena ingresos, gastos y objetivos compartidos sin hojas de cálculo ni discusiones. Caso de producto de Núria López, Srta Serifa.",
       },
-      { property: "og:title", content: "Karma Financiero — Srta Serifa" },
+      { property: "og:title", content: "Karma Financiero: app para compartir gastos en pareja y en casa — Srta Serifa" },
       {
         property: "og:description",
         content:
-          "Un proyecto personal sobre dinero compartido, producto digital y mejores conversaciones sobre gastos.",
+          "Karma Financiero ordena ingresos, gastos y objetivos compartidos sin hojas de cálculo ni discusiones. Caso de producto de Núria López, Srta Serifa.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://srtaserifa.es/proyectos/karma-financiero" },
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/proyectos/karma-financiero")({
           "@id": "https://srtaserifa.es/proyectos/karma-financiero#software",
           name: "Karma Financiero",
           description:
-            "Un proyecto personal sobre dinero compartido, producto digital y mejores conversaciones sobre gastos.",
+            "Karma Financiero ordena ingresos, gastos y objetivos compartidos sin hojas de cálculo ni discusiones. Caso de producto de Núria López, Srta Serifa.",
           applicationCategory: "FinanceApplication",
           operatingSystem: "Web",
           creator: { "@id": "https://srtaserifa.es/sobre-mi#nuria-lopez" },

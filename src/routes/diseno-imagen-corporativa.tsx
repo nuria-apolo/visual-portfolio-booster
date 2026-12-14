@@ -312,7 +312,7 @@ function CorporateIdentityPage() {
           <p>
             En proyectos como <a href="/proyectos/karma-financiero">Karma Financiero</a> y en el
             trabajo editorial de{" "}
-            <a href="/publicaciones/del-brand-system-al-design-system">los sistemas de marca</a>, la
+            <a href="/publicaciones/del-brand-system-al-design-system">cómo un brand system se convierte en design system</a>, la
             identidad no termina en sus elementos gráficos: organiza una forma de comunicar, diseñar
             y construir experiencias reconocibles. Si todavía falta definir el lugar que la marca
             quiere ocupar, conviene empezar por el{" "}

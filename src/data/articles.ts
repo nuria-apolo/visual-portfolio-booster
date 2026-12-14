@@ -474,7 +474,7 @@ export const articles: Article[] = [
         heading: "El resultado es más que eficiencia",
         paragraphs: [
           "Un buen design system acelera el trabajo, reduce decisiones repetidas y mejora la accesibilidad. Pero su valor más importante es otro: permite que la marca mantenga una voz reconocible mientras el producto crece, incorpora nuevas funcionalidades y cambia de escala.",
-          "El objetivo no es que cada pantalla parezca diseñada por la misma persona. Es que todas parezcan pertenecer al mismo mundo.",
+          "El objetivo no es que cada pantalla parezca diseñada por la misma persona. Es que todas parezcan pertenecer al mismo mundo. Si quieres llevar esta relación a tu marca o a tu producto, puedes ver mis [servicios](/servicios) o [contarme tu caso](/contacto).",
         ],
       },
     ],

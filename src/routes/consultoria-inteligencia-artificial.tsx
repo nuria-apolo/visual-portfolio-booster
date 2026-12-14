@@ -255,7 +255,12 @@ function AiConsultingLanding() {
             <a href="/proyectos/karma-financiero">producto digital real</a>, continuar con{" "}
             <a href="/consultoria-de-diseno">dirección de diseño</a> o convertirse en una
             experiencia mediante el{" "}
-            <a href="/desarrollo-web-empresas">desarrollo de producto digital</a>.
+            <a href="/desarrollo-web-empresas">desarrollo de producto digital</a>. Y cuando la IA
+            entra en un producto, el criterio se sostiene mejor con un{" "}
+            <a href="/publicaciones/del-brand-system-al-design-system">
+              brand system conectado con el design system
+            </a>
+            .
           </p>
         </section>
 
@@ -293,7 +298,11 @@ function AiConsultingLanding() {
         <ServiceRelatedArticles
           id="ai-consulting-related-articles"
           heading="Lecturas para aplicar IA con contexto y criterio."
-          slugs={["que-es-inteligencia-artificial", "que-cambia-la-ia-en-el-trabajo-de-diseno"]}
+          slugs={[
+            "que-es-inteligencia-artificial",
+            "que-cambia-la-ia-en-el-trabajo-de-diseno",
+            "del-brand-system-al-design-system",
+          ]}
         />
       </main>
       <SiteFooter variant="floating" />
