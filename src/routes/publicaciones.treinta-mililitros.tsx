@@ -1,10 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TREINTA_MILILITROS_KINDLE_URL } from "@/data/treinta-mililitros";
-import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
+import { absoluteAssetUrl } from "@/lib/seo";
 
-const TITLE = "30 mililitros — Núria López · Srta Serifa";
-const DESCRIPTION = "30 mililitros, una publicación de Núria López bajo el sello Srta Serifa.";
+const TITLE = "Treinta mililitros: El amor en 23 preparaciones de café | Núria López";
+const DESCRIPTION =
+  "Treinta mililitros, de Núria López, reúne historias, recuerdos y conversaciones en torno al café. Descubre sus 23 preparaciones y compra la edición Kindle en Amazon.";
+const COVER = "/covers/treinta-mililitros-amazon.png";
+const COVER_ALT = "Portada de Treinta mililitros, de Núria López";
 
 export const Route = createFileRoute("/publicaciones/treinta-mililitros")({
   head: () => ({
@@ -15,7 +18,15 @@ export const Route = createFileRoute("/publicaciones/treinta-mililitros")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "book" },
       { property: "og:url", content: "https://srtaserifa.es/publicaciones/treinta-mililitros" },
-      { property: "og:image", content: absoluteAssetUrl(HOME_OG_IMAGE) },
+      { property: "og:image", content: absoluteAssetUrl(COVER) },
+      { property: "og:image:alt", content: COVER_ALT },
+      { property: "og:image:width", content: "1084" },
+      { property: "og:image:height", content: "1658" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: absoluteAssetUrl(COVER) },
+      { name: "twitter:image:alt", content: COVER_ALT },
     ],
     links: [{ rel: "canonical", href: "https://srtaserifa.es/publicaciones/treinta-mililitros" }],
   }),
@@ -40,9 +51,9 @@ function BookPage() {
             <nav className="book-breadcrumbs" aria-label="Migas de pan">
               <a href="/publicaciones">Publicaciones</a>
               <span aria-hidden="true">/</span>
-              <span aria-current="page">30 mililitros</span>
+              <span aria-current="page">Treinta mililitros</span>
             </nav>
-            <h1>30 mililitros</h1>
+            <h1>Treinta mililitros</h1>
             <p className="editorial-lede">
               El amor en 23 preparaciones: un libro sobre el café, las historias que aparecen
               alrededor de una taza y las distintas formas de compartir el tiempo.
@@ -58,8 +69,8 @@ function BookPage() {
           </div>
           <div className="book-cover" aria-label="Portada de Treinta mililitros">
             <img
-              src="/covers/treinta-mililitros-amazon.png"
-              alt="Portada de Treinta mililitros, de Núria López"
+              src={COVER}
+              alt={COVER_ALT}
               width="1084"
               height="1658"
             />
@@ -68,7 +79,7 @@ function BookPage() {
             <section className="editorial-prose">
               <h2 className="editorial-kicker">Sinopsis</h2>
               <p>
-                30 mililitros reúne pequeñas escenas, recuerdos y conversaciones relacionadas con el
+                Treinta mililitros reúne pequeñas escenas, recuerdos y conversaciones relacionadas con el
                 café. Cada preparación abre una historia distinta: una forma de mirar lo cotidiano y
                 de quedarse un momento más alrededor de la mesa.
               </p>
