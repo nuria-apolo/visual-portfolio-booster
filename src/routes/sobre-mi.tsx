@@ -338,7 +338,6 @@ function AboutPage() {
           <div className="about-faq-header">
             <p className="editorial-kicker">FAQ</p>
             <h2 id="about-faq-title">Ey, una cosa más.</h2>
-            <p>Una pequeña selección de preguntas para quien haya llegado hasta aquí.</p>
           </div>
           <div className="about-faq-list">
             {FAQ_ITEMS.map((item, index) => {

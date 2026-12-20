@@ -1,10 +1,7 @@
+import karmaHome from "@/assets/karma-home.jpg";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import apoloIcon from "@/assets/apolo.svg";
 import karmaApp from "@/assets/karma-app.png";
-import karmaIcon from "@/assets/karma.svg";
-import srtaIcon from "@/assets/srta.svg";
-import aprendeHistoriaArteIcon from "@/assets/aprende-historia-arte.png";
 import potestadPackaging from "@/assets/potestad-packaging-2018.png";
 import extravagantBranding from "@/assets/extravagant-branding-2020.png";
 import dioinaType from "@/assets/dioina-type-2015.png";
@@ -29,20 +26,11 @@ const TITLE = "Proyectos de UX, producto digital y marca | Srtaserifa";
 const DESCRIPTION =
   "Casos de diseño de producto, experiencia de usuario y accesibilidad de Núria López, junto a un archivo de proyectos de identidad, marca y diseño editorial.";
 
-const personalProjectTags = [
-  { kind: "pill", label: "Estrategia", color: "bg-[#ffc400]" },
-  { kind: "icon", label: "Apolo", image: apoloIcon },
-  { kind: "pill", label: "Sistemas", color: "bg-[#f3f3f3]" },
-  { kind: "pill", label: "IA", color: "bg-[#c8f36c]" },
-  { kind: "pill", label: "Branding", color: "bg-[#ff7848]" },
-  { kind: "pill", label: "Marca", color: "bg-[#49d8a1]" },
-  { kind: "pill", label: "Dirección", color: "bg-[#f4b5dc]" },
-  { kind: "pill", label: "Identidad", color: "bg-[#c6adff]" },
-  { kind: "icon", label: "Srta Serifa", image: srtaIcon },
-  { kind: "icon", label: "Karma Financiero", image: karmaIcon },
-  { kind: "pill", label: "Producto", color: "bg-[#8dceff]" },
-  { kind: "icon", label: "Aprende Historia del Arte", image: aprendeHistoriaArteIcon },
-] as const;
+const heroPanels = [
+  { title: "Blind Words", image: personalProjects.find(p => p.title === "Blind Words")!.image },
+  { title: "Dioína type", image: dioinaType },
+  { title: "Karma Financiero", image: karmaHome },
+];
 
 const archiveFilters = [
   { label: "Todas", tone: "all" },
@@ -287,6 +275,7 @@ export const Route = createFileRoute("/proyectos/")({
 });
 
 function ProjectsPage() {
+  const [activePanel, setActivePanel] = useState(2);
   const [archiveFilter, setArchiveFilter] = useState<ArchiveFilter>("Todas");
 
   const visibleArchiveProjects =
@@ -298,41 +287,7 @@ function ProjectsPage() {
     <div className="projects-page">
       <div className="projects-shell">
         <main className="projects-main">
-          <header className="projects-hero projects-hero-split">
-            <div className="projects-hero-stack" aria-hidden="true">
-              <div className="projects-personal-tags">
-                {personalProjectTags.map((tag, index) => (
-                  <div
-                    key={tag.label}
-                    className={`construction-tag construction-tag-${index + 1} construction-tag-${tag.kind}`}
-                    style={{
-                      animationDelay: `${560 + index * 120}ms, ${2700 + index * 120}ms`,
-                    }}
-                  >
-                    <span className={`construction-tag-inner ${"color" in tag ? tag.color : ""}`}>
-                      {tag.kind === "pill" ? (
-                        <>
-                          <svg
-                            viewBox="0 0 24 24"
-                            className="size-5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.4"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="m16.5 6.5-7.9 7.9a3 3 0 0 0 4.2 4.2l8.6-8.6a5 5 0 0 0-7.1-7.1l-9.1 9.2a7 7 0 0 0 9.9 9.9l7.2-7.2" />
-                          </svg>
-                          {tag.label}
-                        </>
-                      ) : (
-                        <img src={tag.image} alt="" draggable={false} />
-                      )}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <header className="project-showcase">
             <div className="projects-hero-copy">
               <nav className="book-breadcrumbs projects-breadcrumbs" aria-label="Migas de pan">
                 <a href="/">Inicio</a>
@@ -345,6 +300,19 @@ function ProjectsPage() {
                 aprendemos y cómo leemos. En cada caso cuento cómo pasé de la pregunta inicial a
                 decisiones de diseño que se pueden ver y probar.
               </p>
+            </div>
+            <div className="project-panels" role="group" aria-label="Vistas de proyectos">
+              {heroPanels.map(({ title, image }, index) => (
+                <button key={title} type="button" aria-label={title} aria-pressed={activePanel === index}
+                  onPointerEnter={event => {
+                    if (event.pointerType === "mouse") setActivePanel(index);
+                  }}
+                  onFocus={() => setActivePanel(index)}
+                  onClick={() => setActivePanel(index)}
+                >
+                  <img src={image} alt="" draggable={false} />
+                </button>
+              ))}
             </div>
           </header>
 
