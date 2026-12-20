@@ -1357,7 +1357,7 @@ body:has(.book-note[open]) {overflow:hidden}
     opacity: 0;
     z-index: 30;
     pointer-events: none;
-    background: linear-gradient(to bottom, white var(--portfolio-gap), transparent);
+    background: linear-gradient(to bottom, var(--portfolio-canvas) var(--portfolio-gap), transparent);
   }
   .portfolio-shell[data-scrolling-down]::before {opacity:1}
   @media (prefers-reduced-motion:no-preference) {
