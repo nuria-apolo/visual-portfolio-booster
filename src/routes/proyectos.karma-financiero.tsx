@@ -6,13 +6,13 @@ import { absoluteAssetUrl } from "@/lib/seo";
 export const Route = createFileRoute("/proyectos/karma-financiero")({
   head: () => ({
     meta: [
-      { title: "Karma Financiero: app para compartir gastos en pareja y en casa — Srta Serifa" },
+      { title: "Karma Financiero: app de gastos en pareja | Srta Serifa" },
       {
         name: "description",
         content:
           "Karma Financiero ordena ingresos, gastos y objetivos compartidos sin hojas de cálculo ni discusiones. Caso de producto de Núria López, Srta Serifa.",
       },
-      { property: "og:title", content: "Karma Financiero: app para compartir gastos en pareja y en casa — Srta Serifa" },
+      { property: "og:title", content: "Karma Financiero: app de gastos en pareja | Srta Serifa" },
       {
         property: "og:description",
         content:
