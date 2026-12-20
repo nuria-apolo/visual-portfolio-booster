@@ -1,3 +1,6 @@
+import { BioBooks } from "@/components/BioBooks";
+import { BioPhotos } from "@/components/BioPhotos";
+import museIcon from "@/assets/muse-badge.png";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AnimatedBioPortrait } from "@/components/AnimatedBioPortrait";
@@ -12,7 +15,6 @@ import framerIcon from "@/assets/framer-badge.png";
 import figmaIcon from "@/assets/figma-badge.png";
 import claudeIcon from "@/assets/claude-badge.png";
 import codexIcon from "@/assets/codex-icon.png";
-import perplexityIcon from "@/assets/perplexity-badge.png";
 import affinityIcon from "@/assets/affinity-badge.png";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE, LINKEDIN_PROFILE_URL } from "@/lib/seo";
@@ -119,7 +121,7 @@ function AboutPage() {
   return (
     <div className="editorial-page">
       <main>
-        <section className="editorial-hero editorial-hero-split">
+        <section className="editorial-hero editorial-hero-split bio-hero">
           <div>
             <nav className="book-breadcrumbs about-breadcrumbs" aria-label="Migas de pan">
               <a href="/">Inicio</a>
@@ -127,7 +129,8 @@ function AboutPage() {
               <span aria-current="page">Sobre mí</span>
             </nav>
             <h1>
-              Hola, soy Núria López. <em>Diseñadora UX y de producto digital.</em>
+              Hola <span aria-hidden="true">👋🏻</span> soy Núria López.<br />
+              Diseñadora UX y de Producto&nbsp;digital.
             </h1>
             <div className="about-hero-actions">
               <a
@@ -149,16 +152,10 @@ function AboutPage() {
           </div>
           <AnimatedBioPortrait />
         </section>
-        <div className="editorial-columns">
+        <div className="editorial-columns bio-story">
           <section>
-            <p className="editorial-lede">
-              Soy Head of Design en Apolo y aquí firmo como Srtaserifa. Empecé diseñando identidades
-              y hoy aplico esa mirada a productos digitales. Me interesa entender qué viene a hacer
-              alguien, qué necesita saber en cada paso y en qué momento deja de tener claro cómo seguir.
-            </p>
-            <a className="editorial-link" href="/rol">
-              Conoce mi rol profesional en Apolo ↗
-            </a>
+            <span>MI HISTORIA</span>
+            <h2>Empecé diseñando identidades y hoy aplico esa mirada a productos digitales.</h2>
           </section>
           <section className="editorial-prose">
             <p>
@@ -169,33 +166,17 @@ function AboutPage() {
               digital, diseñando sistemas que no solo funcionan, sino que también tienen sentido.
             </p>
             <p>
-              He trabajado con agencias, startups y empresas de distintos sectores en proyectos de
-              identidad visual, aplicaciones, plataformas SaaS y sistemas de diseño. Antes de dibujar
-              una interfaz, hago preguntas, ordeno la información y dibujo los recorridos para ver
-              dónde se complica una tarea.
+              A esa forma de trabajar la llamo <strong>inteligencia artesanal</strong>: diseño
+              digital con manos. La IA ya produce; lo que queda es decidir. Uso la tecnología para
+              explorar, pero el criterio —qué se hace, qué se descarta y por qué— sigue siendo el mío.
             </p>
             <p>
-              En{" "}
-              <a
-                className="font-medium text-neutral-900 underline underline-offset-4"
-                href="/proyectos/karma-financiero"
-              >
-                Karma Financiero
-              </a>
-              , diseñé un espacio para que varias personas puedan entender sus gastos compartidos.
-              En{" "}
-              <a
-                className="font-medium text-neutral-900 underline underline-offset-4"
-                href="/proyectos/aprende-historia-del-arte"
-              >
-                Aprende Historia del Arte
-              </a>
-              , organicé los contenidos para que se pueda empezar por una obra o por una época y
-              seguir desde ahí según lo que despierte curiosidad.
+              Porque el diseño es un dialecto entre el mundo que es y el mundo que podría ser.
+              Y yo sigo aprendiendo a hablarlo.
             </p>
           </section>
         </div>
-        <section className="about-details" aria-label="Experiencia, tools y formación">
+        <section className="about-details" aria-label="Experiencia y herramientas">
           <div className="about-detail-row">
             <p className="editorial-kicker">Experiencia</p>
             <p>
@@ -258,9 +239,9 @@ function AboutPage() {
                 </span>
               </div>
               <div className="about-skill-card">
-                <img className="about-skill-icon about-skill-image" src={perplexityIcon} alt="" />
+                <img className="about-skill-icon about-skill-image" src={museIcon} alt="" />
                 <span>
-                  <strong>Perplexity</strong>
+                  <strong>Muse</strong>
                   <small>Search</small>
                 </span>
               </div>
@@ -273,6 +254,8 @@ function AboutPage() {
               </div>
             </div>
           </div>
+        </section>
+        <section className="about-details" aria-label="Formación y habilidades">
           <div className="about-detail-row">
             <p className="editorial-kicker">Formación</p>
             <p>
@@ -349,26 +332,8 @@ function AboutPage() {
             </div>
           </div>
         </section>
-        <section className="about-closing" aria-labelledby="about-closing-title">
-          <span className="about-closing-sticker" aria-hidden="true">
-            <span className="about-laptop-open-emoji">💻</span>
-            <span className="about-laptop-closed-emoji">💻</span>
-          </span>
-          <p className="editorial-kicker">Cuando cierro el portátil</p>
-          <h2 id="about-closing-title">Sigo diseñando, aunque de otra manera.</h2>
-          <p>
-            Escribo sobre diseño, tecnología y creatividad, dibujo cuando necesito pensar con calma
-            y siempre estoy desarrollando una nueva idea, una marca o un producto. Me interesa
-            entender cómo las personas dan sentido al mundo y cómo el diseño puede ayudar a hacerlo
-            un poco más claro.
-          </p>
-          <a
-            className="about-hero-button about-hero-button-primary about-contact-button"
-            href="mailto:srtaserifa@icloud.com"
-          >
-            ¿Hablamos? ↗
-          </a>
-        </section>
+        <BioPhotos />
+        <BioBooks />
         <section className="about-faq" aria-labelledby="about-faq-title">
           <div className="about-faq-header">
             <p className="editorial-kicker">FAQ</p>

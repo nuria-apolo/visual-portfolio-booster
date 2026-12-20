@@ -1,6 +1,18 @@
 import { useEffect, useId, useRef, useState } from "react";
 import portraitNuria from "@/assets/portrait-nuria-drawing.jpg";
 
+// Overlap the pencil strokes so the last pass uncovers the entire illustration.
+const colorPasses = Array.from({ length: 10 }, (_, band) => {
+  const x = band * 104;
+  const path = Array.from({ length: 180 }, (_, i) => {
+    const right = i % 2;
+    const px = x + right * 125 + 9 * Math.sin(i * 3.8 + band);
+    const py = i * 8 - 68 - right * 42;
+    return (i ? "L" : "M") + px.toFixed(1) + " " + py;
+  }).join(" ");
+  return { path, delay: 850 + Math.abs(band - 4.5) * 145 + band * 17 };
+});
+
 export function AnimatedBioPortrait() {
   const figure = useRef<HTMLElement>(null);
   const maskId = useId();
@@ -44,27 +56,16 @@ export function AnimatedBioPortrait() {
               <mask id={maskId}>
                 <rect width="1023" height="1280" fill="#fff" />
                 <g className="bio-drawing-reveal" fill="none" stroke="#000" strokeLinecap="round">
-                  <path
-                    pathLength="100"
-                    strokeWidth="240"
-                    d="M470 174 Q342 227 301 432 T234 838 Q225 1040 314 1270"
-                  />
-                  <path
-                    pathLength="100"
-                    strokeWidth="240"
-                    d="M514 171 Q654 211 694 446 T749 829 Q791 1030 749 1285"
-                  />
-                  <path
-                    pathLength="100"
-                    strokeWidth="340"
-                    d="M414 365 Q546 372 609 471 Q478 541 507 675 T509 1260"
-                  />
-                  <path pathLength="100" strokeWidth="246" d="M248 681 Q124 743 114 944 T92 1290" />
-                  <path
-                    pathLength="100"
-                    strokeWidth="234"
-                    d="M791 667 Q887 737 909 958 T936 1280"
-                  />
+                  {colorPasses.map(({ path, delay }) => (
+                    <path
+                      key={delay}
+                      d={path}
+                      pathLength="100"
+                      strokeWidth="33"
+                      strokeLinejoin="round"
+                      style={{ animationDelay: delay + "ms" }}
+                    />
+                  ))}
                 </g>
               </mask>
             </defs>
@@ -118,6 +119,15 @@ export function AnimatedBioPortrait() {
           </svg>
         )}
       </div>
+      <a className="bio-role-note" href="/rol" aria-label="Mi rol en Apolo">
+        <svg viewBox="0 0 202 108" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <g transform="translate(6 3) rotate(6) skewX(-12)">
+            <path d="M7 36L12 4 20 30 33 4 34 36 M42 17L41 34Q41 38 45 34 M43 10l.5 -1 M58 18v18q3-20 10-18 M76 18c-9 0-10 22-2 18s8-20 2-18 M88 3l-2 29q0 7 5 2"/>
+            <path d="M104 29q12-5 8-11c-8-5-16 26 0 16 M118 18v18q10-35 10-6 0 9 4 4 M142 37l10-32 6 31 M141 27l18-2 M165 18l-2 30 M165 25c9-18 17 10 0 10 M182 18c-9 0-10 22-2 18s8-20 2-18 M192 4l-2 29q0 6 4 1 M201 18c-8 0-10 22-2 18s8-20 2-18"/>
+          </g>
+          <path d="M20 79C38 105 93 100 86 76C82 62 57 66 66 75Q78 86 118 60L90 62M118 60L99 84"/>
+        </svg>
+      </a>
       <button
         type="button"
         className="bio-drawing-replay"

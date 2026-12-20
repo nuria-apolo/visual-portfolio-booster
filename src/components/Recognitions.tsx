@@ -123,7 +123,7 @@ export function Recognitions() {
   }, []);
   return (
     <section className="recognitions" aria-labelledby="recognitions-title">
-      <h2 id="recognitions-title">Algunos reconocimientos</h2>
+      <h2 id="recognitions-title">Reconocimientos</h2>
       <div ref={grid}>
         {groups.map((group) => (
           <article key={group.title}>
