@@ -239,7 +239,7 @@ function ArticlePage() {
           <section className="article-related" aria-labelledby="article-related-title">
             <p className="editorial-kicker">Seguir leyendo</p>
             <h2 id="article-related-title">Más sobre diseño, marca y sistemas</h2>
-            <PostGrid selection={relatedArticles} topic="" tinted />
+            <PostGrid selection={relatedArticles} topic="" />
             <a className="return-blog" href={blogUrl}>← Volver al blog</a>
           </section>
         </article>

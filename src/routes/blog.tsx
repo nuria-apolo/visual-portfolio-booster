@@ -149,7 +149,7 @@ function BlogIndexPage() {
           </div>
           <p id="blog-results" className="sr-only" tabIndex={-1}>Artículos, página {currentPage}</p>
           {paginatedArticles.length ? (
-            <PostGrid heading="h2" tinted selection={paginatedArticles} topic={activeFilter ?? ""} />
+            <PostGrid heading="h2" selection={paginatedArticles} topic={activeFilter ?? ""} />
           ) : (
             <div className="blog-index-empty" role="status">
               <p className="editorial-kicker">Sin coincidencias</p>

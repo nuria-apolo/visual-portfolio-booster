@@ -1662,19 +1662,9 @@ body:has(.book-note[open]) {overflow:hidden}
 .posts-filters button[aria-pressed=true] {background:#171717;color:white}
 .posts-filters button[aria-pressed=false]:hover {background:#ebebed}
 .posts-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.post-pick {display:grid;grid-template-columns:44% 1fr;background:#f7f7f7;border-radius:16px;overflow:hidden;text-decoration:none}
-.pick-art {position:relative;overflow:hidden;border-radius:16px;min-height:100%;aspect-ratio:1;width:100%}
-/* Extend the cover’s upper and lower edges around the uncropped artwork. */
-.pick-art::before,.pick-art::after {
-  content:"";
-  position:absolute;
-  inset:-5px;
-  background-image:inherit;
-  background-size:100% 2000%;
-  filter:blur(3px);
-}
-.pick-art::after {background-position:bottom;clip-path:inset(50% 0 0)}
-.pick-art img {position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain}
+.post-pick {display:grid;container-type:inline-size;align-items:center;grid-template-columns:44% 1fr;background:#f7f7f7;border-radius:var(--portfolio-radius);overflow:hidden;text-decoration:none}
+.pick-art {overflow:hidden;border-radius:var(--portfolio-radius);aspect-ratio:1;width:100%;align-self:center}
+.pick-art img {width:100%;height:100%;object-fit:contain}
 .pick-meta {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .pick-meta span {background:white;border-radius:16px;display:flex;align-items:center;gap:7px;padding:8px 11px;font-size:12px}
 .pick-meta time {white-space:nowrap}
@@ -1700,7 +1690,6 @@ body:has(.book-note[open]) {overflow:hidden}
   .posts-picks header {flex-wrap:wrap;gap:8px}
   .posts-picks header a {padding:0 13px;font-size:13px}
   .post-pick {grid-template-columns:1fr}
-  .pick-art {aspect-ratio:1.65}
 }
 
 .portfolio-shell .blog-library main > .blog-catalog {padding:clamp(16px,2.25vw,34px)}
@@ -1756,24 +1745,25 @@ body:has(.book-note[open]) {overflow:hidden}
   place-items:center;
   border-radius:var(--portfolio-radius);
   position:relative;
-  min-height:100%;
+  align-self:center;
   aspect-ratio:1;
   width:100%;
   overflow:hidden;
+  isolation:isolate;
+  container-type:size;
 }
-.article-art svg {position:absolute;width:100%;height:100%;filter:drop-shadow(0 5px 3px #20140912)}
-.article-art::after {
-  content:"";
+.article-art > span {
   position:absolute;
-  inset:0;
-  pointer-events:none;
-  opacity:.12;
+  width:min(86cqw,90cqh);
+  aspect-ratio:1;
+  background-image:url("./assets/blog-tinta.webp");
+  background-size:200% 400%;
   mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  filter:contrast(1.08);
 }
 @media (prefers-reduced-motion:no-preference) {
-  .post-pick .article-art svg {transition:transform .35s ease}
-  .post-pick:is(:hover,:focus-visible) .article-art svg {transform:rotate(-3deg) scale(1.05)}
+  .post-pick .article-art > span {transition:transform .35s ease}
+  .post-pick:is(:hover,:focus-visible) .article-art > span {transform:rotate(-3deg) scale(1.05)}
 }
 .article-page {--reading-pad:clamp(22px,4vw,60px);padding:0 0 var(--portfolio-gap)}
 .article-page :is(.article-intro,.article-layout,.article-related) {
@@ -1805,9 +1795,7 @@ body:has(.book-note[open]) {overflow:hidden}
 @media(max-width:850px) {
   .article-page .article-hero,.article-page .article-layout {grid-template-columns:minmax(0,1fr)}
   .article-page .article-aside {position:static}
-  .article-hero .article-art {aspect-ratio:1.65}
 }
 @media(max-width:620px) {
-  .post-pick .article-art {aspect-ratio:1.55}
   .article-page .article-related {padding:16px}
 }

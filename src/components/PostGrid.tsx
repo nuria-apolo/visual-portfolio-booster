@@ -44,10 +44,9 @@ export function topicColor(label: string) {
   return topics.find(tag => tag.label === label)?.color;
 }
 
-export function PostGrid({ selection, topic, tinted = false, heading: Heading = "h3" }: {
+export function PostGrid({ selection, topic, heading: Heading = "h3" }: {
   selection: typeof articles;
   topic: string;
-  tinted?: boolean;
   heading?: "h2" | "h3";
 }) {
   return (
@@ -55,14 +54,10 @@ export function PostGrid({ selection, topic, tinted = false, heading: Heading = 
       {selection.map((article) => {
         const label = topic || articleFilters[article.slug]?.[0];
         const color = topicColor(label);
-        const query = topic && tinted ? `?categoria=${encodeURIComponent(topic)}` : "";
+        const query = topic ? `?categoria=${encodeURIComponent(topic)}` : "";
         return (
           <a className="post-pick" key={article.slug} href={`/publicaciones/${article.slug}${query}`}>
-            {tinted ? <ArticleArt article={article} color={color} /> : (
-              <div className="pick-art" style={{ backgroundImage: `url("${article.coverImage}")` }}>
-                <img src={article.coverImage} alt={article.coverAlt} loading="lazy" />
-              </div>
-            )}
+            <ArticleArt article={article} color={color} />
             <div className="pick-text">
               <div className="pick-meta">
                 <span><i className={color} />{article.category}</span>

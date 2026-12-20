@@ -8680,6 +8680,7 @@ textarea,
     font-size:var(--type-body) !important;
     line-height:1.4 !important;
   }
+  .post-pick .pick-title {font-size:clamp(1.25rem,3.8cqw,1.625rem) !important}
   :where(.selected-copy > p) {font:500 var(--type-h2)/1.2 var(--font-sans) !important}
   :where(.portfolio-top nav a, .footer-sections a, .site-float-menu-link,
     .about-hero-button, .project-button, .role-projects-more, .article-aside-button,
