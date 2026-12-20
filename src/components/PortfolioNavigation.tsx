@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import karmaHome from "@/assets/karma-home.jpg";
+import bookHome from "@/assets/treinta-home.jpg";
 import { personalProjects } from "@/data/featured-projects";
 
 const menu = [
@@ -10,8 +14,15 @@ const menu = [
 export function PortfolioNavigation({ pathname }: { pathname: string }) {
   return (
     <header className="portfolio-top">
-      <a className="portfolio-signature" href="/">
-        srtaserifa
+      <a aria-label="srtaserifa, inicio" className="portfolio-signature" href="/">
+        <span>srtaserifa</span>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => (
+            <text key={i} x="20" y="8" textAnchor="middle" transform={`rotate(${45 * i} 20 20)`}>
+              S
+            </text>
+          ))}
+        </svg>
       </a>
       <nav aria-label="Navegación principal">
         {menu.map(({ href, label }) => {
@@ -31,28 +42,118 @@ export function PortfolioNavigation({ pathname }: { pathname: string }) {
   );
 }
 
+function MadridClock() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const clock = new Intl.DateTimeFormat("es-ES", {
+      timeZone: "Europe/Madrid",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    let timer: number;
+    function update() {
+      setTime(clock.format(new Date()));
+      timer = window.setTimeout(update, 60000 - (Date.now() % 60000));
+    }
+    update();
+    return () => window.clearTimeout(timer);
+  }, []);
+  return (
+    <span>
+      Madrid, España · <time>{time || "--:--"}</time>
+    </span>
+  );
+}
+
+const cases = [
+  ...personalProjects.map((project, i) => ({
+    ...project,
+    category: [
+      "Diseño de producto · Fintech",
+      "Arquitectura de información",
+      "Tipografía y accesibilidad",
+    ][i],
+    image: i === 0 ? karmaHome : project.image,
+  })),
+  {
+    title: "Treinta Mililitros",
+    category: "El amor en 23 preparaciones de café",
+    href: "/publicaciones/treinta-mililitros",
+    image: bookHome,
+  },
+];
+
 export function FeaturedProjectCards() {
+  const [viewport, carousel] = useEmblaCarousel({
+    align: "start",
+    loop: true,
+    dragFree: true,
+  });
+
+  useEffect(() => {
+    if (!carousel) return;
+    const node = carousel.rootNode();
+    let last = 0;
+    let steps = 0;
+    let direction = 0;
+    function wheel(event: WheelEvent) {
+      if (event.ctrlKey || !carousel) return;
+      const vertical = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+      const delta = vertical ? event.deltaY : event.deltaX;
+      if (!delta) return;
+      const now = performance.now();
+      if (direction !== Math.sign(delta)) steps = 0;
+      direction = Math.sign(delta);
+      // Let the page continue after one pass through the cases.
+      if (vertical && steps >= cases.length - 1) return;
+      event.preventDefault();
+      if (now - last < 420) return;
+      last = now;
+      steps++;
+      if (delta > 0) carousel.scrollNext();
+      else carousel.scrollPrev();
+    }
+    function reset() {
+      steps = 0;
+    }
+    node.addEventListener("wheel", wheel, { passive: false });
+    node.addEventListener("pointerleave", reset);
+    return () => {
+      node.removeEventListener("wheel", wheel);
+      node.removeEventListener("pointerleave", reset);
+    };
+  }, [carousel]);
+
   return (
     <section className="portfolio-home-projects" aria-labelledby="featured-projects-title">
       <header>
         <h2 id="featured-projects-title">Casos seleccionados</h2>
-        <a href="/proyectos">
-          Ver todos los proyectos <span aria-hidden="true">↗</span>
-        </a>
+        <MadridClock />
       </header>
-      <div className="portfolio-home-cards">
-        {personalProjects.map((project) => (
-          <a className="portfolio-card" key={project.num} href={project.href}>
-            <div className="portfolio-card-media">
-              <img src={project.image} alt="" />
-            </div>
-            <div className="portfolio-card-copy">
+      <div
+        className="case-window"
+        ref={viewport}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") carousel?.scrollNext();
+          if (e.key === "ArrowLeft") carousel?.scrollPrev();
+        }}
+      >
+        <div className="portfolio-home-cards">
+          {/* A second set lets Embla loop even when four covers are visible. */}
+          {[...cases, ...cases].map((project, i) => (
+            <a
+              className="portfolio-card"
+              key={i}
+              href={project.href}
+              tabIndex={i >= cases.length ? -1 : undefined}
+              aria-hidden={i >= cases.length || undefined}
+            >
+              <img src={project.image} alt="" draggable={false} />
+              <h4>{project.title}</h4>
               <p>{project.category}</p>
-              <h3>{project.title}</h3>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </a>
-        ))}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
