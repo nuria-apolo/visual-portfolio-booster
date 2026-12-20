@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 // Título, autoría o sello, resumen, papel, tinta, ancho y alto del lomo y portada.
 const books = [
@@ -32,14 +32,46 @@ const books = [
 ] as const;
 
 export function BioBooks() {
+  const shelf = useRef<HTMLDivElement>(null);
+  const [canGoBack, setCanGoBack] = useState(false);
+  const [canGoForward, setCanGoForward] = useState(false);
+
+  useEffect(() => {
+    const row = shelf.current!;
+    const update = () => {
+      setCanGoBack(row.scrollLeft > 1);
+      setCanGoForward(row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    row.addEventListener("scroll", update);
+    return () => {
+      observer.disconnect();
+      row.removeEventListener("scroll", update);
+    };
+  }, []);
+
+  function move(direction: number) {
+    const row = shelf.current!;
+    row.scrollBy({ left: direction * row.clientWidth * 0.8 });
+  }
+
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const [title, author, summary, , , , , cover] = books[index ?? 0];
 
   return (
     <section id="mis-recomendaciones" className="bio-books" aria-labelledby="books-title">
-      <h2 id="books-title">Mis recomendaciones</h2>
-      <div className="book-shelf">
+      <div className="books-heading">
+        <h2 id="books-title">Mis recomendaciones</h2>
+        {(canGoBack || canGoForward) && (
+          <div className="photo-controls">
+            <button type="button" aria-label="Libros anteriores" disabled={!canGoBack} onClick={() => move(-1)}>←</button>
+            <button type="button" aria-label="Libros siguientes" disabled={!canGoForward} onClick={() => move(1)}>→</button>
+          </div>
+        )}
+      </div>
+      <div className="book-shelf" ref={shelf}>
         <div className="book-row">
           {books.map(([name, , , color, ink, width, height], i) => (
             <button key={name} type="button" className="book-spine" aria-haspopup="dialog"

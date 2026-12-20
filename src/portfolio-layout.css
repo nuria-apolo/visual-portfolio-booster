@@ -1272,7 +1272,11 @@ body:has(.portfolio-shell) {
   scroll-margin-top:94px;
   overflow:hidden;
 }
+.books-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .bio-books #books-title {margin:0;text-transform:uppercase}
+@media (prefers-reduced-motion:no-preference) {
+  .book-shelf {scroll-behavior:smooth}
+}
 .book-shelf {overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .book-row {
   overflow:clip;
