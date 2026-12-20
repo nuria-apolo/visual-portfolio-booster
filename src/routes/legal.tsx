@@ -77,6 +77,12 @@ function LegalPage() {
               durante los plazos legales aplicables para atender posibles responsabilidades.
             </p>
             <p>
+              Si solicitas avisos por correo, Núria López utiliza tu dirección y los temas elegidos
+              para enviarte las novedades que confirmes. Cloudflare guarda tus preferencias y Resend envía los correos.
+              La solicitud pendiente caduca en 24 horas. Puedes retirar tu consentimiento desde el
+              enlace de baja de cada aviso.
+            </p>
+            <p>
               Si activas los avisos de la tarjeta, Núria López utiliza la dirección de entrega y
               los datos técnicos de tu suscripción, la fecha y los temas que elijas para enviarte
               novedades con tu consentimiento. Cloudflare aloja el registro y el servicio de

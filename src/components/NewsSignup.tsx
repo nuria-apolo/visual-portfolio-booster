@@ -60,7 +60,7 @@ export function NewsSignup() {
           {active
             ? "Ya recibes mis avisos"
             : email
-              ? "¿Te envío mis próximas notas?"
+              ? "¿Te aviso por correo?"
               : "¿Te aviso cuando publique algo nuevo?"}
         </h2>
         <p className="news-copy">
@@ -68,9 +68,14 @@ export function NewsSignup() {
             ? "Elige qué quieres recibir o desactiva los avisos cuando quieras."
             : email
               ? (mode === "blocked" ? "Los avisos están bloqueados. " : "") +
-                "Suscríbete a NOTE© en Substack para leer mis notas por correo."
+                "Elige si quieres recibir nuevos artículos, proyectos o ambos."
               : "Recibe avisos de nuevos artículos y proyectos en este dispositivo. Puedes darte de baja cuando quieras."}
         </p>
+        {!email && (
+          <a className="news-help" href="/tarjeta/correo">
+            Recibir novedades por correo ↗
+          </a>
+        )}
         {mode === "ios" && (
           <a className="news-help" href="/tarjeta/#avisos">
             Prefiero avisos en la pantalla de inicio ↗
@@ -88,12 +93,7 @@ export function NewsSignup() {
           Mis avisos
         </a>
       ) : email ? (
-        <a
-          className="news-action"
-          href="https://srtaserifa.substack.com/subscribe"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
+        <a className="news-action" href="/tarjeta/correo">
           <Mail size={18} />
           Recibir novedades ↗
         </a>

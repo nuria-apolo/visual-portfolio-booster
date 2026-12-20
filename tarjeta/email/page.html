@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Novedades por correo · Srta Serifa</title>
+    <style>
+      @font-face {
+        font-family: book;
+        src: url(/fonts/instrument-serif-latin-400.woff2);
+      }
+      @font-face {
+        font-family: space;
+        src: url(/fonts/space-grotesk-latin-400.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f0f0f0;
+        color: #171717;
+        font:
+          16px/1.45 space,
+          Arial,
+          sans-serif;
+        letter-spacing: -0.3px;
+        margin: 0;
+        padding: 16px;
+      }
+      main {
+        max-width: 510px;
+        margin: 5vh auto;
+        background: white;
+        border-radius: 22px;
+        padding: clamp(20px, 5vw, 36px);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      header a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font:
+          26px book,
+          Georgia,
+          serif;
+        text-decoration: none;
+      }
+      h1 {
+        font:
+          normal clamp(40px, 10vw, 62px)/1 book,
+          Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        margin: 28px 0 16px;
+      }
+      input[type="email"],
+      button {
+        display: block;
+        width: 100%;
+        font: inherit;
+        padding: 15px 19px;
+        border-radius: 26px;
+        border: 1px solid #ccc;
+        margin: 8px 0 20px;
+      }
+      button {
+        color: white;
+        background: #171717;
+        cursor: pointer;
+        border: none;
+        margin-top: 18px;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      label.topic {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ddd;
+        padding: 12px 0;
+        cursor: pointer;
+      }
+      span {
+        border-radius: 25px;
+        padding: 5px 13px;
+        background: #c8f36c;
+      }
+      input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        accent-color: #171717;
+      }
+      small {
+        display: block;
+        font-size: 14px;
+        color: #555;
+        margin: 15px 0;
+      }
+      output {
+        display: block;
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="/"><img src="/logo-srta-serifa.svg" width="40" height="40" alt="" />srtaserifa</a>
+      </header>
+      <h1>Novedades por correo</h1>
+      <p id="intro">Te escribiré cuando publique algo nuevo. Elige qué quieres recibir.</p>
+      <form method="post">
+        <div id="fields">
+          <label
+            >Tu correo electrónico<input
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              placeholder="tu@correo.com"
+              required
+          /></label>
+          <label class="topic"
+            ><span>Artículos</span><input name="article" type="checkbox" checked
+          /></label>
+          <label class="topic"
+            ><span style="background: #8dceff">Proyectos</span
+            ><input name="project" type="checkbox" checked
+          /></label>
+          <small
+            >Al confirmar, aceptas recibir los avisos que elijas de Núria López a través de Resend.
+            Podrás cambiar tus preferencias o darte de baja en cada correo.
+            <a href="/legal#privacidad">Privacidad</a></small
+          >
+        </div>
+        <button>Enviarme la confirmación</button>
+      </form>
+      <output aria-live="polite"></output>
+      <footer><a href="/tarjeta/">Volver a la tarjeta ↗</a></footer>
+    </main>
+    <script src="correo.js"></script>
+  </body>
+</html>

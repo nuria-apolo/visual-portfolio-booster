@@ -1,0 +1,133 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { signup, processEmail, unsubscribe } from "./service.mjs";
+function setup(t) {
+  const sql = new DatabaseSync(":memory:");
+  for (const f of ["../schema.sql", "schema.sql"])
+    sql.exec(readFileSync(new URL(f, import.meta.url), "utf8"));
+  const DB = {
+    prepare(query) {
+      const stmt = sql.prepare(query);
+      let values = [];
+      return {
+        bind(...args) {
+          values = args;
+          return this;
+        },
+        run() {
+          return { meta: stmt.run(...values) };
+        },
+        all() {
+          return { results: stmt.all(...values) };
+        },
+        first() {
+          return stmt.get(...values);
+        },
+      };
+    },
+    batch: (stmts) => stmts.map((stmt) => stmt.run()),
+  };
+  const env = {
+    DB,
+    EMAIL_ENABLED: "yes",
+    RESEND_API_KEY: "fake",
+    EMAIL_FROM: "test@example.com",
+  };
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, params) => {
+    const body = params.body && JSON.parse(params.body);
+    calls.push({ url, body, method: params.method });
+    if (params.method === "GET") return new Response(null, { status: 404 });
+    return Response.json({ id: "simulated" });
+  });
+  const post = (data, origin = "https://srtaserifa.es") =>
+    signup(
+      new Request("https://srtaserifa.es/tarjeta/correo", {
+        method: "POST",
+        headers: { Origin: origin, "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      }),
+      env,
+    );
+  return { env, calls, sql, post };
+}
+const prefs = { email: "test@example.org", article: true, project: false };
+test("El correo requiere origen propio, temas y confirmación de un solo uso", async (t) => {
+  const { post, calls, env } = setup(t);
+  env.EMAIL_ENABLED = "no";
+  assert.equal((await post(prefs)).status, 503);
+  env.EMAIL_ENABLED = "yes";
+  assert.equal((await post(prefs, "https://example.net")).status, 400);
+  assert.equal((await post({ ...prefs, article: false })).status, 400);
+  assert.equal((await post(prefs)).status, 202);
+  assert.equal((await post(prefs)).status, 429);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].body.reply_to, ["srtaserifa@icloud.com"]);
+  const token = calls[0].body.text.split("#")[1];
+  assert.equal((await post({ token })).status, 204);
+  assert.equal((await post({ token })).status, 410);
+  assert.equal(calls.length, 1);
+});
+test("Las solicitudes sin confirmar caducan", async (t) => {
+  const { post, calls, sql } = setup(t);
+  await post(prefs);
+  sql.exec("UPDATE email_pending SET created=unixepoch()-86401");
+  assert.equal((await post({ token: calls[0].body.text.split("#")[1] })).status, 410);
+  assert.equal(calls.length, 1);
+});
+
+async function register(t) {
+  const ctx = setup(t);
+  const { post, calls, sql } = ctx;
+  assert.equal((await post(prefs)).status, 202);
+  assert.equal(sql.prepare("SELECT count(*) n FROM email_members").get().n, 0);
+  const token = calls[0].body.text.split("#")[1];
+  assert.equal((await post({ token })).status, 204);
+  return { ...ctx, member: sql.prepare("SELECT * FROM email_members").get() };
+}
+test("Avisos por tema, gestión, baja y deduplicación", async (t) => {
+  const { sql, member, post, env, calls } = await register(t);
+  const { manage } = member;
+  assert.deepEqual(await (await post({ manage, action: "read" })).json(), {
+    article: 1,
+    project: 0,
+  });
+  for (const kind of ["article", "project"]) {
+    const url = "https://srtaserifa.es/" + kind;
+    sql
+      .prepare("INSERT INTO posts (url,kind,title) VALUES (?,?,?)")
+      .run(url, kind, "Ejemplo & prueba");
+    sql.prepare("INSERT INTO email_outbox (url,summary) VALUES (?,?)").run(url, "<test>");
+    sql.prepare("INSERT INTO email_jobs(member,url) VALUES (?,?)").run(member.id, url);
+  }
+  await processEmail(env);
+  await processEmail(env);
+  assert.equal(calls.length, 2);
+  const msg = calls.at(-1).body;
+  assert.deepEqual(msg.reply_to, ["srtaserifa@icloud.com"]);
+  assert.match(msg.html, /&lt;test&gt;/);
+  assert.match(msg.html, /Nuevo artículo/);
+  assert.ok(msg.html.includes("mis-avisos-" + manage));
+  assert.equal(msg.headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
+  assert.equal((await post({ manage, action: "save", article: false, project: true })).status, 204);
+  assert.deepEqual(await (await post({ manage, action: "read" })).json(), {
+    article: 0,
+    project: 1,
+  });
+  assert.equal((await post({ manage, action: "remove" })).status, 204);
+  assert.equal((await post({ manage, action: "read" })).status, 410);
+});
+test("Baja desde el cliente de correo", async (t) => {
+  const { env, member, sql } = await register(t);
+  const r = await unsubscribe(
+    new Request("https://srtaserifa.es/tarjeta/baja?id=" + member.stop, {
+      method: "POST",
+      body: new URLSearchParams({ "List-Unsubscribe": "One-Click" }),
+    }),
+    env,
+  );
+  assert.equal(r.status, 204);
+  assert.equal(sql.prepare("SELECT count(*) n FROM email_members").get().n, 0);
+});

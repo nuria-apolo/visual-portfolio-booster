@@ -3,6 +3,7 @@
  "main":"worker.js",
  "compatibility_date":"2026-08-08",
  "workers_dev":false,
+ "vars":{"EMAIL_ENABLED":"yes","EMAIL_FROM":"Núria López · Srta Serifa <novedades@srtaserifa.es>"},
  "preview_urls":false,
  "routes":[{"pattern":"srtaserifa.es/tarjeta*","zone_name":"srtaserifa.es"}],
  "triggers":{"crons":["*/10 * * * *"]},

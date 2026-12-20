@@ -1,0 +1,89 @@
+const form = document.querySelector("form"),
+  statusBox = document.querySelector("output"),
+  intro = document.querySelector("#intro"),
+  button = form.querySelector("button");
+const fragment = location.hash.slice(1);
+const manage = fragment.startsWith("mis-avisos-") ? fragment.slice(11) : null;
+const token = manage ? null : fragment;
+const fields = form.elements;
+async function request(data) {
+  const r = await fetch("./correo", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!r.ok)
+    throw Error(
+      r.status === 410
+        ? "El enlace ha caducado o ya se ha usado. Solicita otra confirmación."
+        : r.status === 429
+          ? "Espera unos minutos antes de volver a intentarlo."
+          : "No se pudo completar la solicitud. Inténtalo más tarde.",
+    );
+  return r;
+}
+if (manage) {
+  fields.email.closest("label").remove();
+  document.querySelector("h1").textContent = "Mis avisos por correo";
+  intro.textContent = "Elige qué quieres recibir.";
+  form.querySelector("small").remove();
+  button.textContent = "Guardar preferencias";
+  form.hidden = true;
+  request({ manage, action: "read" })
+    .then((r) => r.json())
+    .then((data) => {
+      fields.article.checked = !!data.article;
+      fields.project.checked = !!data.project;
+      const stop = document.createElement("button");
+      stop.type = "submit";
+      stop.value = "remove";
+      stop.textContent = "Darme de baja";
+      stop.style = "background:white;color:#171717;text-decoration:underline";
+      form.append(stop);
+      form.hidden = false;
+    })
+    .catch((e) => (statusBox.textContent = e.message));
+} else if (token) {
+  document.querySelector("#fields").remove();
+  intro.textContent = "Confirma que quieres recibir los avisos que elegiste en Srta Serifa.";
+  button.textContent = "Confirmar mi suscripción";
+}
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const remove = e.submitter?.value === "remove";
+  const data = token
+    ? { token }
+    : remove
+      ? { manage, action: "remove" }
+      : {
+          ...(manage ? { manage, action: "save" } : { email: fields.email.value }),
+          article: fields.article.checked,
+          project: fields.project.checked,
+        };
+  if (!token && !remove && !data.article && !data.project) {
+    statusBox.textContent = "Elige al menos un tema.";
+    return;
+  }
+  const buttons = form.querySelectorAll("button");
+  buttons.forEach((b) => (b.disabled = true));
+  statusBox.textContent = "Un momento…";
+  try {
+    await request(data);
+    if (manage && !remove) {
+      statusBox.textContent = "Preferencias guardadas.";
+      return;
+    }
+    form.hidden = true;
+    intro.hidden = true;
+    statusBox.textContent = remove
+      ? "Has cancelado los avisos por correo."
+      : token
+        ? "¡Listo! Te escribiré cuando publique algo nuevo."
+        : "Revisa tu correo y confirma la suscripción. El enlace caduca en 24 horas.";
+    history.replaceState(null, "", location.pathname);
+  } catch (err) {
+    statusBox.textContent = err.message;
+  } finally {
+    buttons.forEach((b) => (b.disabled = false));
+  }
+};

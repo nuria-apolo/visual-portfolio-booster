@@ -1,4 +1,8 @@
 import { buildPushPayload } from "@block65/webcrypto-web-push";
+import { enabled, signup, processEmail, unsubscribe } from "./email/service.mjs";
+import pen from "./email/pluma.png";
+import emailPage from "./email/page.html";
+import emailForm from "./email/form.txt";
 import html from "./card.html";
 import sw from "./sw.txt";
 import icon from "./icon.png";
@@ -12,6 +16,7 @@ import karma from "../src/assets/karma.svg";
 
 const site = "https://srtaserifa.es";
 const assets = {
+  "pluma.png": [pen, "image/png"],
   "icon.png": [icon, "image/png"],
   "portrait.jpg": [portrait, "image/jpeg"],
   "ink.webp": [ink, "image/webp"],
@@ -98,7 +103,8 @@ async function manage(req, env) {
   return result.meta.changes ? reply("OK") : bad();
 }
 
-async function discover(db) {
+async function discover(env) {
+  const db = env.DB;
   const response = await fetch(site + "/sitemap.xml");
   if (!response.ok) throw Error("Sitemap no disponible");
   const { results } = await db.prepare("SELECT url FROM posts").all();
@@ -113,11 +119,16 @@ async function discover(db) {
     if (!budget--) break;
     const page = await fetch(url, { redirect: "manual" });
     if (page.status !== 200) continue;
-    let canonical, title;
+    let canonical, title, summary;
     await new HTMLRewriter()
       .on("link[rel=canonical]", {
         element(e) {
           canonical = e.getAttribute("href");
+        },
+      })
+      .on('meta[name="description"]', {
+        element(e) {
+          summary = e.getAttribute("content");
         },
       })
       .on('meta[property="og:title"]', {
@@ -139,6 +150,18 @@ async function discover(db) {
           `INSERT OR IGNORE INTO deliveries(subscriber,url) SELECT id,? FROM subscriptions WHERE ${kind}=1 AND changes()=1`,
         )
         .bind(url),
+      ...(enabled(env)
+        ? [
+            db
+              .prepare("INSERT OR IGNORE INTO email_outbox(url,summary) VALUES (?,?)")
+              .bind(url, (summary || "").slice(0, 320)),
+            db
+              .prepare(
+                `INSERT OR IGNORE INTO email_jobs(member,url) SELECT id,? FROM email_members WHERE ${kind}=1 AND changes()=1`,
+              )
+              .bind(url),
+          ]
+        : []),
     ]);
   }
 }
@@ -200,9 +223,9 @@ async function deliver(env) {
 export default {
   async scheduled(_, env) {
     try {
-      await discover(env.DB);
+      await discover(env);
     } finally {
-      await deliver(env);
+      await Promise.all([deliver(env), processEmail(env)]);
     }
   },
   async fetch(req, env) {
@@ -210,9 +233,18 @@ export default {
     if (pathname === "/tarjeta") return Response.redirect(new URL("/tarjeta/", req.url), 302);
     if (!pathname.startsWith("/tarjeta/")) return reply("", "text/plain", 404);
     const route = pathname.slice("/tarjeta/".length);
+    if (route === "baja" && req.method === "POST") return unsubscribe(req, env);
+    if (route === "correo" && req.method === "POST") return signup(req, env);
     if (req.method === "POST" && route === "subscription") return manage(req, env);
     if (!["GET", "HEAD"].includes(req.method)) return bad();
     if (Object.hasOwn(assets, route)) return reply(...assets[route]);
+    if (route === "correo.js") return reply(emailForm, "application/javascript");
+    if (route === "correo")
+      return reply(emailPage, "text/html; charset=utf-8", 200, {
+        "X-Robots-Tag": "noindex",
+        "Content-Security-Policy":
+          "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+      });
     if (route === "push-key") return reply(env.PUB);
     if (route === "contacto.vcf")
       return reply(

@@ -52,6 +52,7 @@ function renderButton(message) {
   const mode = channel();
   const fallback = !saved && mode !== "push";
   email.hidden = !fallback;
+  q(".by-mail").hidden=fallback;
   bell.hidden = fallback;
   bell.disabled = busy;
   help.hidden = mode !== "ios";
@@ -62,7 +63,7 @@ function renderButton(message) {
       ? ""
       : fallback
         ? (mode === "blocked" ? "Avisos bloqueados. " : "") +
-          "Recibe NOTE© por correo a través de Substack."
+          "Recibe nuevos artículos y proyectos por correo."
         : "Avisos de nuevos artículos y proyectos. Puedes darte de baja cuando quieras.");
 }
 function openSettings() {
