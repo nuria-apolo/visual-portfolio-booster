@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useState } from "react";
 import blind01 from "@/assets/blind-words-case/blind-01-retouched.webp";
 import blind02 from "@/assets/blind-words-case/blind-02-retouched.webp";
 import blind03 from "@/assets/blind-words-case/blind-03-retouched.webp";
@@ -22,30 +22,8 @@ import blind3dInstallation from "@/assets/blind-words-case/blind-3d-installation
 import blindOnceKioskConcept from "@/assets/blind-words-case/blind-once-kiosk-concept.jpg";
 import citizenCampaign from "@/assets/blind-citizen-campaign.png";
 import cuerposHero from "@/assets/cuerpos-que-se-miran/cuerpos-hero.gif";
-import { OtherProjects } from "@/components/OtherProjects";
-import {
-  ProjectSectionAnchor,
-  ProjectSectionNavigation,
-} from "@/components/ProjectSectionNavigation";
-import { SiteFooter } from "@/components/SiteFooter";
-
-const navigation = [
-  { id: "problema", label: "Problema" },
-  { id: "busqueda", label: "Búsqueda" },
-  { id: "ideacion", label: "Ideación" },
-  { id: "diseno", label: "Diseño" },
-  { id: "producto", label: "Producto" },
-  { id: "mas-alla", label: "Más allá" },
-  { id: "aportacion", label: "Aportación" },
-];
-
-const projectRoles = [
-  "Investigación",
-  "Diseño inclusivo",
-  "Diseño tipográfico",
-  "Diseño editorial",
-];
-
+import { Decision, Shot } from "./CaseStory";
+import { SiteFooter } from "./SiteFooter";
 const projectCredits = [
   ["Proyecto", "Trabajo Final de Estudios · 2016"],
   ["Diseño e investigación", "Núria López · Srta Serifa"],
@@ -127,539 +105,326 @@ const printPublications = [
   },
 ];
 
-function SectionNav({ activeId }: { activeId: string }) {
-  return <ProjectSectionAnchor activeId={activeId} items={navigation} />;
-}
-
-function CaseImage({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+const letters = [
+  { letter: "A", points: [1] },
+  { letter: "B", points: [1, 2] },
+  { letter: "C", points: [1, 4] },
+];
+function BrailleExample() {
+  const [selected, select] = useState(letters[0]);
   return (
-    <img
-      className={className}
-      src={src}
-      alt={alt}
-      width={1500}
-      height={1060}
-      loading="lazy"
-      decoding="async"
-    />
+    <section className="ks-example" aria-label="Explora la celda braille">
+      <div>
+        <strong>{selected.letter}</strong>
+        <span>Letra latina</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 42 64" height="64" width="42" aria-hidden="true">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <circle
+              key={n}
+              cx={n > 3 ? 32 : 10}
+              cy={10 + ((n - 1) % 3) * 22}
+              r="7"
+              stroke="currentColor"
+              fill={selected.points.includes(n) ? "currentColor" : "none"}
+            />
+          ))}
+        </svg>
+        <span aria-live="polite">
+          Braille · {selected.points.length === 1 ? "Punto" : "Puntos"}{" "}
+          {selected.points.join(" y ")}
+        </span>
+      </div>
+      <div>
+        <div className="ks-switch">
+          {letters.map((item) => (
+            <button key={item.letter} aria-pressed={selected === item} onClick={() => select(item)}>
+              {item.letter}
+            </button>
+          ))}
+        </div>
+        <span>Elige una letra</span>
+      </div>
+    </section>
   );
 }
-
 export function BlindWordsCaseStudy() {
-  const galleryRef = useRef<HTMLDivElement>(null);
-
-  const moveGallery = (direction: number) => {
-    galleryRef.current?.scrollBy({
-      left: direction * galleryRef.current.clientWidth * 0.82,
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <div className="blind-case-study">
-      <ProjectSectionNavigation items={navigation} />
-      <main className="case-study-main blind-case-study-main">
-        <section
-          className="case-study-cover blind-case-study-cover"
-          aria-label="Portada de Blind Words"
-        >
-          <img
-            src={blind05}
-            alt="Una mano explora las letras en relieve de la cubierta de Blind Words"
-            width={1500}
-            height={1060}
-          />
+    <>
+      <main className="ks-story ks-blind">
+        <section id="intro" className="ks-panel ks-intro">
+          <h1>Blind Words</h1>
+          <p>
+            ¿Puede una misma pieza leerse <mark>con los ojos y con las manos</mark>? En mi trabajo
+            final en la Escuela de Arte de Jerez exploré cómo hacer convivir las letras del alfabeto
+            latino y los puntos del braille.
+          </p>
+          <div className="ks-facts">
+            <dl>
+              <div>
+                <dt>Mi papel</dt>
+                <dd>Diseño e investigación</dd>
+              </div>
+              <div>
+                <dt>Responsabilidades</dt>
+                <dd>Diseño inclusivo, tipográfico y editorial</dd>
+              </div>
+              <div>
+                <dt>Formato</dt>
+                <dd>Libro y tipos en relieve</dd>
+              </div>
+              <div>
+                <dt>Estado</dt>
+                <dd>Finalizado</dd>
+              </div>
+              <div>
+                <dt>Año</dt>
+                <dd>2016</dd>
+              </div>
+            </dl>
+            <a href="#producto">Ver el libro ↓</a>
+          </div>
         </section>
-        <script src="/cover-zoom.js?v=2" defer />
-
-        <div className="case-study-sheet blind-case-study-sheet">
-          <header className="case-study-header">
-            <a href="/proyectos" className="case-study-close" aria-label="Volver a proyectos">
-              <span aria-hidden="true">×</span>
-            </a>
-          </header>
-
-          <section className="blind-intro" id="intro">
-            <aside className="blind-intro-aside" aria-label="Ficha del proyecto">
-              <div>
-                <p className="blind-intro-label">Mi papel</p>
-                <ul className="blind-role-list">
-                  {projectRoles.map((role) => (
-                    <li key={role}>{role}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="blind-intro-label">Estado</p>
-                <p>Finalizado · 2016</p>
-              </div>
-            </aside>
-
-            <div className="blind-intro-content">
-              <p className="blind-breadcrumb">
-                <a href="/proyectos">PROYECTOS</a>&nbsp; / &nbsp;BLIND WORDS
-              </p>
-              <h1>Blind Words</h1>
-              <h2>¿Puede una misma tipografía leerse con los ojos y con las manos?</h2>
-              <div className="blind-prose blind-intro-copy">
-                <p>
-                  Blind Words es una investigación teórico-práctica sobre tipografía, tacto y
-                  accesibilidad. Nació como mi Trabajo Final de Estudios en la Escuela de Arte de
-                  Jerez y parte de una pregunta incómoda: ¿es el diseño gráfico actual restrictivo
-                  para las personas invidentes?
-                </p>
-                <p>
-                  El proyecto explora cómo traducir información visual a una experiencia háptica y
-                  hace convivir, dentro de una misma pieza, el alfabeto latino y la estructura de
-                  seis puntos del braille.
-                </p>
-              </div>
-            </div>
-
-            <div className="blind-gallery">
-              <div className="blind-gallery-controls" aria-label="Controles de la galería">
-                <button
-                  type="button"
-                  onClick={() => moveGallery(-1)}
-                  aria-label="Ver imagen anterior"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  onClick={() => moveGallery(1)}
-                  aria-label="Ver imagen siguiente"
-                >
-                  →
-                </button>
-              </div>
-              <div
-                className="blind-gallery-track"
-                ref={galleryRef}
-                aria-label="Detalles de Blind Words"
-              >
-                <CaseImage src={blind01} alt="Cubierta táctil del libro Blind Words" />
-                <CaseImage src={blind08} alt="Manos sostienen una tarjeta táctil de Blind Words" />
-                <CaseImage src={blind03} alt="Pieza de Blind Words iluminada en la oscuridad" />
-              </div>
-            </div>
-          </section>
-
-          <section className="blind-section" id="problema">
-            <SectionNav activeId="problema" />
-            <div className="blind-section-body">
-              <p className="blind-section-number">01 / PROBLEMA</p>
-              <h2>Diseñar para mirar deja fuera otras formas de leer.</h2>
-              <div className="blind-prose">
-                <p>
-                  La comunicación gráfica se construye casi siempre para la vista. Jerarquía, color,
-                  composición y tipografía organizan la información, pero también pueden convertirla
-                  en inaccesible cuando ese no es el canal de lectura.
-                </p>
-                <p>
-                  La limitación de acceso al contenido impreso no era el único punto de partida.
-                  También estaba el desconocimiento general del braille por parte de quienes vemos:
-                  dos sistemas de alfabetización que comparten el lenguaje y, sin embargo, suelen
-                  vivir separados.
-                </p>
-                <p>
-                  El reto no consistía en añadir braille al final de una pieza. Consistía en pensar
-                  desde el principio una forma que pudiera ofrecer una experiencia diferente, pero
-                  equivalente, a dos receptores.
-                </p>
-              </div>
-              <figure className="blind-figure blind-figure-wide blind-figure-dark">
-                <CaseImage src={blind07} alt="Dos manos recorren tarjetas impresas en braille" />
-                <figcaption>Leer también es recorrer una superficie.</figcaption>
-              </figure>
-              <h3 className="blind-statement">
-                ¿Es posible comprender el mundo invidente si permanece invisible para nosotros?
-              </h3>
-            </div>
-          </section>
-
-          <section className="blind-section" id="busqueda">
-            <SectionNav activeId="busqueda" />
-            <div className="blind-section-body">
-              <p className="blind-section-number">02 / BÚSQUEDA</p>
-              <h2>Entender el tacto antes de dibujar una letra.</h2>
-              <div className="blind-prose">
-                <p>
-                  La investigación conectó diseño social, diseño universal, tipografía y
-                  tiflografía: la creación de signos en relieve destinados a la lectura de personas
-                  ciegas. También revisó la historia del braille y otros intentos de trasladar la
-                  escritura a una superficie legible con los dedos.
-                </p>
-                <p>
-                  El precedente de Valentin Haüy fue especialmente importante. Su sistema imprimía
-                  caracteres latinos en relieve sobre papel y abrió una pregunta útil para el
-                  proyecto: ¿qué necesita conservar una letra cuando deja de ser únicamente visual?
-                </p>
-                <p>
-                  La búsqueda pasó pronto de la bibliografía al material. Papel húmedo, presión,
-                  goma, piezas tipográficas y falsos grabados sirvieron para comprobar cómo el
-                  relieve, la resistencia y la distancia entre puntos modificaban la lectura.
-                </p>
-              </div>
-              <div className="blind-pair blind-pair-search">
-                <figure className="blind-figure">
-                  <CaseImage
-                    src={blind20}
-                    alt="Memoria abierta en las páginas dedicadas a la metodología"
-                  />
-                  <figcaption>Contexto, investigación, análisis y proceso de diseño.</figcaption>
-                </figure>
-                <figure className="blind-figure">
-                  <CaseImage
-                    src={blind04}
-                    alt="Detalle del relieve y los puntos braille sobre papel"
-                  />
-                  <figcaption>Pruebas de presión, papel y legibilidad táctil.</figcaption>
-                </figure>
-              </div>
-            </div>
-          </section>
-
-          <section className="blind-section" id="ideacion">
-            <SectionNav activeId="ideacion" />
-            <div className="blind-section-body">
-              <p className="blind-section-number">03 / IDEACIÓN</p>
-              <h2>La línea es un punto en movimiento.</h2>
-              <div className="blind-prose">
-                <p>
-                  Tiempo, espacio y contraste fueron los tres conceptos iniciales. La frase de
-                  Kandinsky —la línea como un punto que abandona el reposo— permitió conectar el
-                  gesto tipográfico con la unidad mínima del braille.
-                </p>
-                <p>
-                  En lugar de tratar la retícula de seis puntos como una limitación, la convertí en
-                  sistema generador. Las líneas del alfabeto latino podían nacer del movimiento
-                  entre esos puntos y conservar en sus extremos la referencia al código táctil.
-                </p>
-                <p>
-                  La exploración ensayó módulos, patrones, texturas y desplazamientos hasta reducir
-                  cada carácter a una forma reconocible, directa y compatible con la estructura del
-                  braille.
-                </p>
-              </div>
-              <CaseImage
-                className="blind-artwork blind-artwork-line"
-                src={blind09}
-                alt="Secuencia de puntos que forman una línea en movimiento"
-              />
-              <div className="blind-pair blind-pair-construction">
-                <CaseImage
-                  src={blind10}
-                  alt="Retícula de seis puntos y primeros módulos tipográficos"
-                />
-                <CaseImage
-                  src={blind11}
-                  alt="Construcción de la letra a sobre la retícula braille"
-                />
-              </div>
-            </div>
-          </section>
-
-          <section className="blind-section" id="diseno">
-            <SectionNav activeId="diseno" />
-            <div className="blind-section-body">
-              <p className="blind-section-number">04 / DISEÑO</p>
-              <h2>Blind Type: dos alfabetos, una misma regla.</h2>
-              <div className="blind-prose">
-                <p>
-                  El resultado fue Blind Type, una tipografía modular que integra el alfabeto latino
-                  en la matriz braille. Cada letra se construye con trazos que conectan los seis
-                  puntos y hacen visible la lógica del sistema táctil.
-                </p>
-                <p>
-                  No pretende sustituir el braille. Su aportación consiste en acercar ambos códigos,
-                  convertir la estructura braille en una herramienta pedagógica para quien ve y
-                  abrir un espacio de experimentación tiflográfica para formatos impresos.
-                </p>
-                <p>
-                  Negro, blanco, visible e invisible definieron el lenguaje gráfico. El contraste
-                  extremo organiza la identidad mientras el relieve y la luz revelan información que
-                  no aparece siempre del mismo modo.
-                </p>
-              </div>
-              <CaseImage
-                className="blind-artwork blind-alphabet"
-                src={blind13}
-                alt="Alfabeto modular completo de Blind Type"
-              />
-              <div className="blind-design-principles" aria-label="Principios del sistema visual">
-                <span>NEGRO / BLANCO</span>
-                <span>VISIBLE / INVISIBLE</span>
-                <span>PUNTO / LÍNEA</span>
-                <span>VISTA / TACTO</span>
-              </div>
-            </div>
-          </section>
-
-          <section className="blind-section" id="producto">
-            <SectionNav activeId="producto" />
-            <div className="blind-section-body">
-              <p className="blind-section-number">05 / PRODUCTO</p>
-              <h2>La tipografía necesitaba salir de la pantalla.</h2>
-              <div className="blind-prose">
-                <p>
-                  El sistema tomó forma en un objeto editorial que reunía memoria, proceso,
-                  espécimen tipográfico y pruebas táctiles. La encuadernación, el papel, el relieve
-                  y la transparencia no fueron acabados decorativos: formaban parte de la lectura.
-                </p>
-                <p>
-                  Las cubiertas convierten las letras en volumen; las páginas superpuestas dejan
-                  aparecer y desaparecer el alfabeto; las tarjetas permiten seguir los puntos con
-                  los dedos y las piezas oscuras muestran cómo el contraste y la luz pueden cambiar
-                  la percepción del mismo signo.
-                </p>
-              </div>
-              <div className="blind-product-grid">
-                <CaseImage
-                  className="blind-product-grid-main"
-                  src={blind01}
-                  alt="Vista frontal del libro Blind Words"
-                />
-                <CaseImage src={blind02} alt="Cubierta y estuche del libro Blind Words" />
-                <CaseImage src={blind06} alt="Libro Blind Words abierto con páginas translúcidas" />
-                <CaseImage src={blind16} alt="Desplegable con el alfabeto de Blind Type" />
-                <CaseImage
-                  src={blind17}
-                  alt="Detalle lateral de las letras en relieve de la cubierta"
-                />
-              </div>
-              <figure className="blind-figure blind-figure-wide blind-figure-dark blind-reading-figure">
-                <CaseImage
-                  src={blind19}
-                  alt="Una persona hojea la memoria de Blind Words bajo una luz puntual"
-                />
-                <figcaption>
-                  El objeto final reúne investigación, construcción y experiencia.
-                </figcaption>
-              </figure>
-              <div className="blind-concept-block">
-                <figure className="blind-figure blind-concept-kiosk">
-                  <img
-                    src={blindOnceKioskConcept}
-                    alt="Visualización conceptual de un quiosco de la ONCE con frases repetidas en Blind Type"
-                    width={1920}
-                    height={1080}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>
-                    Visualización conceptual: Blind Type como revestimiento táctil y tipográfico
-                    de un quiosco urbano.
-                  </figcaption>
-                </figure>
-                <div className="blind-concept-pair">
-                  <figure className="blind-figure">
-                    <img
-                      src={blind3dAcrylic}
-                      alt="Exploración tridimensional en acrílico de una forma modular de Blind Type"
-                      width={1492}
-                      height={1054}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption>
-                      Estudio material: trazo, relieve y puntos táctiles en acrílico.
-                    </figcaption>
-                  </figure>
-                  <figure className="blind-figure">
-                    <img
-                      src={blind3dInstallation}
-                      alt="Instalación conceptual con el alfabeto modular de Blind Type en relieve"
-                      width={1492}
-                      height={1054}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption>
-                      Estudio espacial: el sistema tipográfico convertido en instalación.
-                    </figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="blind-section" id="mas-alla">
-            <SectionNav activeId="mas-alla" />
-            <div className="blind-section-body">
-              <p className="blind-section-number">06 / MÁS ALLÁ</p>
-              <h2>Un punto y seguido, no un punto final.</h2>
-              <div className="blind-prose">
-                <p>
-                  La memoria planteaba Blind Words como el inicio de una investigación más amplia:
-                  llevar el braille al packaging, explorar experiencias hápticas de producto y
-                  seguir desarrollando tipografías bajo criterios inclusivos.
-                </p>
-                <p>
-                  Después de su presentación, el proyecto continuó circulando en publicaciones,
-                  exposiciones y selecciones de diseño. En 2017, su sistema tipográfico se convirtió
-                  en la identidad de la exposición Cuerpos que [se] miran, de Arte Actual FLACSO.
-                  Años después encontró otra aplicación inesperada en Canadá, cuando la agencia
-                  Citizen utilizó Blind Words en la campaña audiovisual Braille Nails.
-                </p>
-                <p>
-                  Estas nuevas vidas confirmaron algo importante: el sistema podía salir del
-                  contexto académico y aportar identidad a piezas de comunicación reales sin perder
-                  la conversación sobre accesibilidad que le dio origen.
-                </p>
-              </div>
-              <div className="blind-credits">
-                <section className="blind-credits-section" aria-labelledby="blind-credits-title">
-                  <h3 id="blind-credits-title">Créditos</h3>
-                  <dl className="blind-credit-list">
-                    {projectCredits.map(([term, description]) => (
-                      <div key={term}>
-                        <dt>{term}</dt>
-                        <dd>{description}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-
-                <section className="blind-credits-section" aria-labelledby="blind-awards-title">
-                  <h3 id="blind-awards-title">Premios</h3>
-                  <div className="blind-award-list">
-                    {awards.map((award) => (
-                      <a key={award.title} href={award.href} target="_blank" rel="noreferrer">
-                        <span className="blind-credit-meta">{award.year}</span>
-                        <span>
-                          <strong>{award.title}</strong>
-                          <small>{award.source}</small>
-                        </span>
-                        <span className="blind-credit-arrow" aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </section>
-
-                <section className="blind-credits-section" aria-labelledby="blind-media-title">
-                  <h3 id="blind-media-title">Medios</h3>
-                  <div className="blind-media-list">
-                    {mediaMentions.map((medium) => (
-                      <a key={medium.label} href={medium.href} target="_blank" rel="noreferrer">
-                        {medium.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
-                  </div>
-                </section>
-
-                <section className="blind-credits-section" aria-labelledby="blind-print-title">
-                  <h3 id="blind-print-title">Publicaciones impresas</h3>
-                  <div className="blind-print-list">
-                    {printPublications.map((publication) => (
-                      <a
-                        key={publication.title}
-                        href={publication.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <span className="blind-credit-meta">{publication.year}</span>
-                        <strong>{publication.title}</strong>
-                        <span className="blind-credit-arrow" aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </section>
-              </div>
-              <div className="blind-beyond-grid">
-                <CaseImage src={blind14} alt="Tarjeta negra con números de Blind Type" />
-                <CaseImage src={blind03} alt="Panel numérico de Blind Type iluminado en verde" />
-              </div>
-              <div className="blind-related-projects">
-                <p className="blind-related-projects-label">Proyectos relacionados</p>
-                <div className="blind-related-projects-grid">
-                  <a className="blind-related-project-card" href="/proyectos/blind-words-citizen">
-                    <span className="blind-related-project-media">
-                      <img
-                        src={citizenCampaign}
-                        alt="Campaña Braille Nails de Citizen con Blind Words"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                    <span className="blind-related-project-title">
-                      Blind Words × Citizen <span aria-hidden="true">↗</span>
-                    </span>
-                    <span className="blind-related-project-description">
-                      Una campaña que lleva el braille a la vida cotidiana.
-                    </span>
-                  </a>
-                  <a
-                    className="blind-related-project-card"
-                    href="/proyectos/cuerpos-que-se-miran"
-                  >
-                    <span className="blind-related-project-media">
-                      <img
-                        src={cuerposHero}
-                        alt="Identidad visual de la exposición Cuerpos que se miran"
-                        loading="lazy"
-                      />
-                    </span>
-                    <span className="blind-related-project-title">
-                      Cuerpos que [se] miran <span aria-hidden="true">↗</span>
-                    </span>
-                    <span className="blind-related-project-description">
-                      Una identidad expositiva que convierte Blind Words en un código compartido.
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="blind-section blind-contribution" id="aportacion">
-            <SectionNav activeId="aportacion" />
-            <div className="blind-section-body">
-              <p className="blind-section-number">07 / APORTACIÓN</p>
-              <h2>Diseñar como una forma de hacer visible una ausencia.</h2>
-              <div className="blind-prose">
-                <p>
-                  Blind Words definió una manera de trabajar que todavía reconozco como propia:
-                  investigar antes de formalizar, convertir una restricción en la regla del sistema
-                  y usar el diseño para formular preguntas, no solo para vestir respuestas.
-                </p>
-                <p>
-                  El proyecto no resolvía por sí solo la accesibilidad tipográfica. Sí demostraba
-                  que el diseño gráfico podía intervenir, experimentar y acercar dos formas de
-                  lectura que rara vez se piensan juntas.
-                </p>
-                <p>
-                  Diez años después, sigue siendo una de las piezas que mejor explica mi compromiso
-                  con un diseño atento al contexto, a los materiales y a las personas que suelen
-                  quedar fuera de la imagen.
-                </p>
-              </div>
-              <div className="blind-contribution-images">
-                <CaseImage src={blind08} alt="Manos sostienen una tarjeta táctil de Blind Words" />
-                <CaseImage
-                  src={blind15}
-                  alt="Manos recorren con los dedos una página del espécimen"
-                />
-              </div>
-            </div>
-          </section>
-
-          <section className="blind-closing">
-            <h3>
-              No diseñar solo para los ojos.
-              <br />
-              <em>Diseñar también para las manos.</em>
-            </h3>
-          </section>
-
-          <OtherProjects currentHref="/proyectos/blind-words" />
+        <BrailleExample />
+        <div className="ks-pair">
+          <Shot
+            src={blind01}
+            caption="La cubierta de Blind Words convierte el título en un objeto en relieve."
+          />
+          <Shot src={blind15} caption="Lectura táctil de una página del espécimen." />
         </div>
+        <Decision id="contexto" label="Contexto" title="Dos maneras de recorrer el papel">
+          Al diseñar una página suelo pensar en cómo la mirada salta entre las palabras. Aquí tuve
+          que preguntarme qué ocurre cuando la lectura avanza bajo la yema de un dedo y cada cambio
+          de superficie aporta información.
+        </Decision>
+        <section className="ks-question" id="problema">
+          <span>El problema</span>
+          <h2>¿Qué necesita conservar una letra cuando deja de ser solo visual?</h2>
+          <p>
+            Quería que quien ve pudiera descubrir la lógica del braille sin alterar la posición de
+            los puntos que identifican cada signo.
+          </p>
+        </section>
+        <Decision id="busqueda" label="Investigación" title="Entender el tacto antes de dibujar">
+          Estudié la historia del braille, la tiflografía y los caracteres latinos que Valentin Haüy
+          imprimía en relieve. Comparar ambos sistemas me llevó a distinguir dos gestos diferentes.
+          Uno sigue el contorno de una letra y el otro reconoce una combinación de puntos.
+        </Decision>
+        <div className="ks-pair">
+          <Shot
+            src={blind20}
+            caption="La investigación y su metodología en la memoria del proyecto."
+          />
+          <Shot src={blind04} caption="Pruebas de relieve sobre papel." />
+        </div>
+        <Decision id="ideacion" label="Ideación" title="La línea es un punto en movimiento">
+          Tomé las seis posiciones de la celda braille como retícula. A partir de ellas dibujé un
+          conjunto de rectas y curvas para construir las letras latinas y señalar los puntos que
+          corresponden a cada signo.
+        </Decision>
+        <div className="ks-pair">
+          <Shot src={blind10} caption="Retícula y módulos de construcción." />
+          <Shot src={blind11} caption="La letra A sobre la matriz de seis puntos." />
+        </div>
+        <Decision id="diseno" label="Tipografía" title="Blind Type, letra a letra">
+          El trazo permite reconocer la forma latina y los puntos indican el patrón braille. La
+          propuesta explora cómo enseñar esa relación a quien ve. Su legibilidad táctil tendría que
+          validarse con personas lectoras de braille antes de usarla como señalización.
+        </Decision>
+        <div className="ks-pair">
+          <Shot src={blind09} caption="Del punto a la línea." />
+          <Shot src={blind13} caption="Alfabeto modular de Blind Type." />
+        </div>
+        <Decision id="producto" label="Producto" title="El papel también forma parte de la lectura">
+          Reuní la investigación y el espécimen en un libro. Las transparencias permiten superponer
+          los dos códigos, mientras que las tarjetas sueltas invitan a recorrer los puntos con los
+          dedos.
+        </Decision>
+        <div className="ks-pair">
+          <Shot src={blind02} caption="Cubierta y estuche." />
+          <Shot src={blind17} caption="Volumen de los caracteres en la cubierta." />
+          <Shot src={blind06} caption="Superposición de páginas translúcidas." />
+          <Shot src={blind16} caption="El alfabeto desplegado." />
+          <Shot src={blind07} caption="Tarjetas impresas en braille." />
+          <Shot src={blind08} caption="Detalle de la tarjeta táctil." />
+          <Shot src={blind14} caption="Números de Blind Type." />
+          <Shot src={blind03} caption="El panel numérico iluminado." />
+        </div>
+        <Shot
+          src={blind19}
+          caption="La memoria reúne el proceso de investigación y las pruebas tipográficas."
+        />
+        <div className="blind-concept-block">
+          <figure className="blind-figure blind-concept-kiosk">
+            <img
+              src={blindOnceKioskConcept}
+              alt="Visualización conceptual de un quiosco de la ONCE con frases repetidas en Blind Type"
+              width={1920}
+              height={1080}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Visualización conceptual: Blind Type como revestimiento táctil y tipográfico de un
+              quiosco urbano.
+            </figcaption>
+          </figure>
+          <div className="blind-concept-pair">
+            <figure className="blind-figure">
+              <img
+                src={blind3dAcrylic}
+                alt="Exploración tridimensional en acrílico de una forma modular de Blind Type"
+                width={1492}
+                height={1054}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Estudio material: trazo, relieve y puntos táctiles en acrílico.
+              </figcaption>
+            </figure>
+            <figure className="blind-figure">
+              <img
+                src={blind3dInstallation}
+                alt="Instalación conceptual con el alfabeto modular de Blind Type en relieve"
+                width={1492}
+                height={1054}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Estudio espacial: el sistema tipográfico convertido en instalación.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <Decision
+          id="mas-alla"
+          label="Aplicaciones"
+          title="Del libro a una exposición y una campaña"
+        >
+          En 2017, Blind Words dio identidad a la exposición Cuerpos que [se] miran, de Arte Actual
+          FLACSO. Años después, la agencia Citizen utilizó la tipografía en la campaña canadiense
+          Braille Nails.
+        </Decision>
+        <div className="blind-related-projects">
+          <p className="blind-related-projects-label">Proyectos relacionados</p>
+          <div className="blind-related-projects-grid">
+            <a className="blind-related-project-card" href="/proyectos/blind-words-citizen">
+              <span className="blind-related-project-media">
+                <img
+                  src={citizenCampaign}
+                  alt="Campaña Braille Nails de Citizen con Blind Words"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="blind-related-project-title">
+                Blind Words × Citizen <span aria-hidden="true">↗</span>
+              </span>
+              <span className="blind-related-project-description">
+                Una campaña que lleva el braille a la vida cotidiana.
+              </span>
+            </a>
+            <a className="blind-related-project-card" href="/proyectos/cuerpos-que-se-miran">
+              <span className="blind-related-project-media">
+                <img
+                  src={cuerposHero}
+                  alt="Identidad visual de la exposición Cuerpos que se miran"
+                  loading="lazy"
+                />
+              </span>
+              <span className="blind-related-project-title">
+                Cuerpos que [se] miran <span aria-hidden="true">↗</span>
+              </span>
+              <span className="blind-related-project-description">
+                Una identidad expositiva que convierte Blind Words en un código compartido.
+              </span>
+            </a>
+          </div>
+        </div>
+        <div className="ks-panel">
+          <div className="blind-credits">
+            <section className="blind-credits-section" aria-labelledby="blind-credits-title">
+              <h3 id="blind-credits-title">Créditos</h3>
+              <dl className="blind-credit-list">
+                {projectCredits.map(([term, description]) => (
+                  <div key={term}>
+                    <dt>{term}</dt>
+                    <dd>{description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <section className="blind-credits-section" aria-labelledby="blind-awards-title">
+              <h3 id="blind-awards-title">Premios</h3>
+              <div className="blind-award-list">
+                {awards.map((award) => (
+                  <a key={award.title} href={award.href} target="_blank" rel="noreferrer">
+                    <span className="blind-credit-meta">{award.year}</span>
+                    <span>
+                      <strong>{award.title}</strong>
+                      <small>{award.source}</small>
+                    </span>
+                    <span className="blind-credit-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+
+            <section className="blind-credits-section" aria-labelledby="blind-media-title">
+              <h3 id="blind-media-title">Medios</h3>
+              <div className="blind-media-list">
+                {mediaMentions.map((medium) => (
+                  <a key={medium.label} href={medium.href} target="_blank" rel="noreferrer">
+                    {medium.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+
+            <section className="blind-credits-section" aria-labelledby="blind-print-title">
+              <h3 id="blind-print-title">Publicaciones impresas</h3>
+              <div className="blind-print-list">
+                {printPublications.map((publication) => (
+                  <a
+                    key={publication.title}
+                    href={publication.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span className="blind-credit-meta">{publication.year}</span>
+                    <strong>{publication.title}</strong>
+                    <span className="blind-credit-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          </div>
+        </div>
+        <section id="aportacion" className="ks-question">
+          <span>Aprendizaje</span>
+          <h2>¿Quién se queda fuera de lo que diseño?</h2>
+          <p>
+            Blind Words cambió mi manera de empezar un proyecto. Antes de decidir qué forma tendrá
+            una pieza, me pregunto cómo se va a utilizar y qué otras formas de percibirla estoy
+            dando por supuestas.
+          </p>
+        </section>
+        <nav className="ks-panel ks-next" aria-label="Más proyectos">
+          <a href="/proyectos">← Proyectos</a>
+          <a href="/proyectos/karma-financiero">Karma Financiero →</a>
+        </nav>
       </main>
       <SiteFooter variant="floating" />
-    </div>
+    </>
   );
 }

@@ -192,7 +192,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const isProject = /^\/proyectos\/[^/]+/.test(pathname);
+  const isProject = /^\/proyectos\/[^/]+/.test(pathname) &&
+    !["/proyectos/karma-financiero", "/proyectos/aprende-historia-del-arte", "/proyectos/blind-words"].includes(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>

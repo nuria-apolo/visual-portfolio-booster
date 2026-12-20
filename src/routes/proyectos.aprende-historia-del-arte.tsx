@@ -6,7 +6,10 @@ import {
   AprendeArteSearchResults,
   AprendeArteTools,
 } from "@/components/AprendeArteCaseDetails";
-import { ProjectCaseStudy } from "@/components/ProjectCaseStudy";
+import { Decision, Shot } from "@/components/CaseStory";
+import { SiteFooter } from "@/components/SiteFooter";
+import { useState } from "react";
+import mockup from "@/assets/aprende-historia-arte-mockup-home.webp";
 import { absoluteAssetUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/proyectos/aprende-historia-del-arte")({
@@ -56,145 +59,180 @@ export const Route = createFileRoute("/proyectos/aprende-historia-del-arte")({
   component: AprendeHistoriaDelArtePage,
 });
 
+function SearchComparison() {
+  const [initial, setInitial] = useState(false);
+  return (
+    <section className="ks-example" aria-label="Visibilidad en Google Search Console en 2026">
+      <div>
+        <strong>{initial ? "610" : "23.499"}</strong>
+        <span>Impresiones en Google</span>
+      </div>
+      <div>
+        <strong>{initial ? "14" : "363"}</strong>
+        <span>Clics desde Google</span>
+      </div>
+      <div>
+        <div className="ks-switch">
+          <button aria-pressed={initial} onClick={() => setInitial(true)}>
+            Arranque
+          </button>
+          <button aria-pressed={!initial} onClick={() => setInitial(false)}>
+            Noviembre
+          </button>
+        </div>
+        <span aria-live="polite">{initial ? "4 – 31 ago" : "29 oct – 25 nov"} 2026 · 28 días</span>
+      </div>
+    </section>
+  );
+}
 function AprendeHistoriaDelArtePage() {
   return (
-    <ProjectCaseStudy
-      title="Aprende Historia del Arte"
-      currentHref="/proyectos/aprende-historia-del-arte"
-      category="Arquitectura de información · Diseño de contenidos · Educación"
-      state="Activo"
-      intro="Una plataforma gratuita para aprender Historia del Arte de una forma más clara, cercana y fácil de explorar."
-      heroImage={aprendeHistoriaArtePhoto}
-      heroAlt="Aprende Historia del Arte mostrado en una tablet sobre un sillón naranja"
-      sections={[
-        {
-          id: "intro",
-          eyebrow: "La pregunta",
-          title: "¿Cómo pasas de mirar una obra a entender su contexto?",
-          paragraphs: [
-            "Diseñé la arquitectura de información, la interfaz y los recorridos de aprendizaje. El proyecto empezó con lecciones y una cronología y fue incorporando un índice visual, recursos para preparar exámenes y una sección editorial de actualidad.",
-          ],
-        },
-        {
-          id: "problema",
-          eyebrow: "Problema",
-          title: "Cada persona llega con una pregunta distinta.",
-          paragraphs: [
-            "Quien llega buscando un cuadro necesita encontrarlo rápido y entender por qué importa. Quien está estudiando quiere situarlo en una época y compararlo con otras obras. La plataforma tenía que servir para ambas cosas.",
-            "La portada también ofrece un punto de partida a quien todavía no sabe qué buscar: una pregunta sugerida o una consulta libre al asistente sobre historia del arte.",
-          ],
-          detail: (
-            <AprendeArteCapture
-              name="portada"
-              alt="Portada de Aprende Historia del Arte, con un campo de consulta y cuatro preguntas sugeridas"
-              caption="Portada · Preguntar o empezar a explorar"
-              path="/"
-            />
-          ),
-        },
-        {
-          id: "busqueda",
-          eyebrow: "Arquitectura",
-          title: "Una cronología y varias formas de entrar.",
-          paragraphs: [
-            "La cronología permite orientarse por épocas. El índice visual está organizado por temas y el índice de consulta facilita volver a una lección concreta. La misma plataforma admite una visita de cinco minutos y un recorrido de estudio más largo.",
-          ],
-          detail: (
-            <>
-              <AprendeArteMap />
-              <AprendeArteCapture
-                name="indice-visual"
-                alt="Índice visual con entradas por obras, artistas, movimientos y técnicas"
-                caption="Explora el arte · Entrar por un tema"
-                path="/explora-el-arte"
-              />
-            </>
-          ),
-        },
-        {
-          id: "ideacion",
-          eyebrow: "Recorrido",
-          title: "De Las Meninas a una lección sobre el Barroco.",
-          paragraphs: [
-            "En la línea del tiempo, Las Meninas aparece dentro de Barroco y Rococó. La fecha y el comentario breve ayudan a situar la obra. En el mismo bloque aparecen otros ejemplos que permiten empezar a comparar.",
-            "Al final del bloque, el enlace a la lección permite profundizar en la época. El recorrido pasa así de una obra concreta a una visión de conjunto, con un primer nivel que puede leerse de un vistazo.",
-          ],
-          detail: (
-            <>
-              <AprendeArteCapture
-                name="cronologia"
-                alt="Atlas visual de la línea del tiempo con accesos a los periodos de la historia del arte"
-                caption="Atlas visual · Elegir una época"
-                path="/linea-del-tiempo"
-              />
-              <AprendeArteCapture
-                name="recorrido-barroco"
-                alt="Bloque Barroco y Rococó, con Las Meninas entre las obras destacadas y un enlace a la lección"
-                caption="Barroco y Rococó · De Las Meninas a la lección"
-                path="/linea-del-tiempo#barroco"
-              />
-            </>
-          ),
-        },
-        {
-          id: "diseno",
-          eyebrow: "Producto",
-          title: "Del recorrido de estudio a una revista de actualidad.",
-          paragraphs: [
-            "Para estudiar, las guías de la PAU agrupan las obras por familias. La de escultura reúne ejemplos y claves para reconocerlos y comentarlos. Actualidad propone otro ritmo: cada noticia abre una pregunta sobre una exposición, una obra o su contexto y enlaza a las fuentes.",
-          ],
-          detail: (
-            <>
-              <AprendeArteCapture
-                name="pau"
-                alt="Guía de esculturas de Historia del Arte para preparar la PAU"
-                caption="Preparación de la PAU · Guía de escultura"
-                path="/esculturas-historia-del-arte-pau-2026"
-              />
-              <AprendeArteCapture
-                name="actualidad"
-                alt="Portada de Actualidad con las noticias recientes de arte, diseño y patrimonio"
-                caption="Actualidad · Noticias y archivo editorial"
-                path="/actualidad"
-              />
-            </>
-          ),
-        },
-        {
-          id: "codex",
-          eyebrow: "Proceso con IA",
-          title: "Cómo trabajé con Codex entre diseño, código y contenido.",
-          paragraphs: [
-            "Usé Codex para pasar de una idea a cambios que podía revisar en el navegador: plantear rutas y componentes, reorganizar contenidos y comprobar la versión publicada. La selección de temas, el enfoque editorial y la aprobación de los cambios seguían siendo decisiones mías.",
-            "En octubre abrimos Actualidad y añadimos un archivo paginado con enlaces que se pueden rastrear. En noviembre revisamos las tarjetas de la cronología y, a partir de las consultas que mostraba Search Console, afinamos la entrada de Arte romano y la guía sobre los estilos posteriores al Barroco.",
-            "El asistente que aparece en la portada cumple otra función: permite que quien visita la web empiece con su propia pregunta. Codex fue la herramienta que usé para trabajar en el proyecto.",
-          ],
-          detail: <AprendeArteTools />,
-        },
-        {
-          id: "visibilidad",
-          eyebrow: "Visibilidad",
-          title: "Del primer mes a ganar visibilidad en Google.",
-          paragraphs: [
-            "En los primeros 28 días desde el despliegue en el dominio, la web logró 610 impresiones y 14 clics en Google. Entre el 29 de octubre y el 25 de noviembre llegó a 23.499 impresiones y 363 clics, con una posición media que pasó de 16,4 a 7,6.",
-            "Entre ambos periodos ampliamos la cronología, abrimos el archivo de Actualidad y revisamos páginas a partir de las consultas de búsqueda. El CTR bajó del 2,3 % al 1,5 %. La comparativa muestra la evolución del dominio durante ese trabajo, sin aislar el efecto de cada cambio.",
-          ],
-          detail: <AprendeArteSearchResults />,
-        },
-        {
-          id: "aportacion",
-          eyebrow: "Aportación",
-          title: "Una estructura que puede crecer.",
-          paragraphs: [
-            "El valor de la arquitectura está en lo que permite hacer cada vez que publico algo. Una nueva guía puede entrar en una ruta de estudio. Una obra puede leerse dentro de su época. Una noticia puede dar pie a volver sobre un movimiento o una técnica.",
-          ],
-          link: {
-            href: "https://aprendehistoriadelarte.es/",
-            label: "Visitar Aprende Historia del Arte",
-            variant: "button",
-          },
-        },
-      ]}
-    />
+    <>
+      <main className="ks-story ks-art">
+        <section className="ks-panel ks-intro" id="intro">
+          <h1>Aprende Historia del Arte</h1>
+          <p>
+            ¿Qué haces cuando recuerdas un cuadro, pero no sabes de qué época es? Diseñé una
+            plataforma gratuita donde puedes <mark>empezar por una obra</mark> y seguir el hilo
+            hasta entender su contexto.
+          </p>
+          <div className="ks-facts">
+            <dl>
+              <div>
+                <dt>Mi papel</dt>
+                <dd>Diseñadora UX</dd>
+              </div>
+              <div>
+                <dt>Responsabilidades</dt>
+                <dd>Arquitectura de información, interfaz y contenidos</dd>
+              </div>
+              <div>
+                <dt>Plataforma</dt>
+                <dd>Web</dd>
+              </div>
+              <div>
+                <dt>Estado</dt>
+                <dd>Activo</dd>
+              </div>
+              <div>
+                <dt>Año</dt>
+                <dd>2026</dd>
+              </div>
+            </dl>
+            <a href="https://aprendehistoriadelarte.es/">Visitar la web ↗</a>
+          </div>
+        </section>
+        <SearchComparison />
+        <div className="ks-pair">
+          <Shot src={mockup} caption="La portada invita a empezar con una pregunta propia." />
+          <AprendeArteCapture
+            name="portada"
+            alt="Portada de Aprende Historia del Arte, con un campo de consulta y cuatro preguntas sugeridas"
+            caption="Portada · Preguntar o empezar a explorar"
+            path="/"
+          />
+        </div>
+        <Decision id="contexto" label="Contexto" title="Una web para estudiar y para curiosear">
+          Empecé con lecciones y una línea del tiempo. Al incorporar obras, guías para exámenes y
+          noticias, tuve que decidir cómo conectarlas para que cada visita pudiera seguir un camino
+          distinto.
+        </Decision>
+        <section className="ks-question" id="problema">
+          <span>El problema</span>
+          <h2>¿Cómo encuentras una obra si todavía no sabes qué buscar?</h2>
+          <p>
+            En la portada puedes preguntar al asistente con tus propias palabras, elegir una
+            pregunta sugerida o empezar a explorar por épocas.
+          </p>
+        </section>
+        <Decision id="busqueda" label="Arquitectura" title="Varias entradas al mismo contenido">
+          La cronología sitúa las obras en el tiempo. El índice visual permite entrar por artistas,
+          técnicas o movimientos. Para quien vuelve a estudiar una lección concreta, mantuve un
+          índice de consulta directa.
+        </Decision>
+        <AprendeArteMap />
+        <AprendeArteCapture
+          name="indice-visual"
+          alt="Índice visual con entradas por obras, artistas, movimientos y técnicas"
+          caption="Explora el arte · Entrar por un tema"
+          path="/explora-el-arte"
+        />
+        <Decision id="ideacion" label="Recorrido" title="De Las Meninas al Barroco">
+          En la línea del tiempo, la fecha y un comentario breve sitúan Las Meninas junto a otras
+          obras del periodo. Así se pueden comparar de un vistazo antes de abrir la lección de
+          Barroco y Rococó.
+        </Decision>
+        <div className="ks-pair">
+          <AprendeArteCapture
+            name="cronologia"
+            alt="Atlas visual de la línea del tiempo con accesos a los periodos de la historia del arte"
+            caption="Atlas visual · Elegir una época"
+            path="/linea-del-tiempo"
+          />{" "}
+          <AprendeArteCapture
+            name="recorrido-barroco"
+            alt="Bloque Barroco y Rococó, con Las Meninas entre las obras destacadas y un enlace a la lección"
+            caption="Barroco y Rococó · De Las Meninas a la lección"
+            path="/linea-del-tiempo#barroco"
+          />
+        </div>
+        <Decision id="diseno" label="Producto" title="Dos ritmos de lectura">
+          Para preparar la PAU, agrupé las obras por familias. La guía de escultura reúne claves
+          para reconocerlas y comentarlas. En Actualidad, cada noticia invita a explorar una obra o
+          una exposición a partir de una pregunta y enlaza a las fuentes.
+        </Decision>
+        <div className="ks-pair">
+          <AprendeArteCapture
+            name="pau"
+            alt="Guía de esculturas de Historia del Arte para preparar la PAU"
+            caption="Preparación de la PAU · Guía de escultura"
+            path="/esculturas-historia-del-arte-pau-2026"
+          />{" "}
+          <AprendeArteCapture
+            name="actualidad"
+            alt="Portada de Actualidad con las noticias recientes de arte, diseño y patrimonio"
+            caption="Actualidad · Noticias y archivo editorial"
+            path="/actualidad"
+          />
+        </div>
+        <Decision
+          id="codex"
+          label="Proceso con IA"
+          title="Del esquema a una página que podía probar"
+        >
+          Con Codex pude ensayar rutas, reorganizar los contenidos y revisar los componentes en el
+          navegador. Yo elegía los temas, definía el enfoque editorial y decidía qué publicar. En
+          octubre incorporé un archivo paginado a Actualidad. En noviembre revisé la cronología y
+          ajusté las guías de arte romano y de los estilos posteriores al Barroco a partir de las
+          búsquedas que veía en Search Console.
+        </Decision>
+        <AprendeArteTools />
+        <Decision
+          id="visibilidad"
+          label="Visibilidad"
+          title="De 14 a 363 clics al comparar dos periodos de 28 días"
+        >
+          Entre el primer mes y el periodo de octubre y noviembre, la posición media pasó de 16,4 a
+          7,6. La web apareció en más búsquedas, aunque el porcentaje de impresiones que generaron
+          un clic bajó del 2,3 % al 1,5 %. Los datos reflejan la evolución del dominio durante el
+          trabajo sin aislar el efecto de cada cambio.
+        </Decision>
+        <AprendeArteSearchResults />
+        <section className="ks-question" id="aportacion">
+          <span>Aprendizaje</span>
+          <h2>¿Qué cambia al publicar la siguiente guía?</h2>
+          <p>
+            Ahora, cuando incorporo una obra, puedo situarla en su época, enlazarla desde una guía y
+            recuperarla en una noticia. Cada entrada abre otro recorrido por el archivo.
+          </p>
+          <a href="https://aprendehistoriadelarte.es/">Visitar Aprende Historia del Arte ↗</a>
+        </section>
+        <nav className="ks-panel ks-next" aria-label="Más proyectos">
+          <a href="/proyectos">← Proyectos</a>
+          <a href="/proyectos/blind-words">Blind Words →</a>
+        </nav>
+      </main>
+      <SiteFooter variant="floating" />
+    </>
   );
 }
