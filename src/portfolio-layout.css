@@ -916,3 +916,72 @@ body:has(.portfolio-shell) {
 #recognitions-title,#premios,#blind-media-title {scroll-margin-top:100px}
 @container(max-width:980px){.recognitions > div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container(max-width:520px){.recognitions > div{grid-template-columns:1fr}.recognitions article{min-height:0;font-size:14px}}
+.recognitions strong {display:flex;align-items:center;gap:.22em}
+.recognition-sticker {
+  width:.84em;
+  height:.84em;
+  transform:rotate(11deg);
+  filter:drop-shadow(0 2px 0 white);
+}
+.recognitions article:nth-child(even) .recognition-sticker {transform:rotate(-11deg)}
+@media(prefers-reduced-motion:no-preference){
+  .recognitions article {transition:background .22s,transform .28s,box-shadow .28s}
+  .recognitions article.arrived {animation:recognition-in .55s cubic-bezier(.2,.8,.25,1) var(--delay,0ms) backwards}
+  .recognitions article:nth-child(2) {--delay:75ms}
+  .recognitions article:nth-child(3) {--delay:150ms}
+  .recognitions article:nth-child(4) {--delay:225ms}
+  .recognitions article:is(:hover,:focus-within) {
+    transform:translateY(-5px);
+    box-shadow:0 10px 24px #1919190d;
+  }
+  .recognitions article:is(:hover,:focus-within) .recognition-sticker {
+    animation:recognition-hop .65s ease-in-out;
+  }
+}
+@keyframes recognition-in {
+  from {opacity:0;transform:translateY(22px) scale(.98)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes recognition-hop {
+  30% {transform:translateY(-7px) rotate(-17deg) scale(1.13)}
+  55% {transform:translateY(0) rotate(17deg)}
+  75% {transform:translateY(-2px) rotate(-6deg)}
+}
+.footer-signoff {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.footer-up {
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  color:white;
+  background:#191c1e;
+  cursor:pointer;
+}
+.footer-up:hover {background:#393c3e}
+@media (max-width:560px) {
+  .footer-signoff {width:100%;justify-content:space-between}
+  .footer-up {width:44px;height:44px}
+}
+.portfolio-signature {white-space:nowrap}
+.signature-role {
+  margin-left:6px;
+  font:400 16px/1 var(--font-sans);
+  letter-spacing:-.03em;
+}
+@media(min-width:681px) and (max-width:780px){
+  .portfolio-signature {font-size:26px}
+  .signature-role {font-size:13px}
+  .portfolio-top nav a {padding-inline:9px}
+}
+@media(min-width:681px) and (prefers-reduced-motion:no-preference){
+  .signature-letter {animation:signature-type 55ms step-end backwards}
+}
+@keyframes signature-type {
+  from {opacity:0}
+  to {opacity:1}
+}

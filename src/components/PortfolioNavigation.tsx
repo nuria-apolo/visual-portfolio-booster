@@ -14,8 +14,19 @@ const menu = [
 export function PortfolioNavigation({ pathname }: { pathname: string }) {
   return (
     <header className="portfolio-top">
-      <a aria-label="srtaserifa, inicio" translate="no" className="portfolio-signature notranslate" href="/">
-        <span>srtaserifa</span>
+      <a aria-label="srtaserifa, Product Designer, inicio" translate="no" className="portfolio-signature notranslate" href="/">
+        <span aria-hidden="true">
+          {["srtaserifa", "_PRODUCT DESIGNER"].map((word, part) => (
+            <span key={word} className={part ? "signature-role" : undefined}>
+              {Array.from(word, (letter, i) => (
+                <span key={i} className="signature-letter"
+                  style={{ animationDelay: (i + part * 12) * 55 + "ms" }}>
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
         <svg viewBox="0 0 40 40" aria-hidden="true">
           {Array.from({ length: 8 }, (_, i) => (
             <text key={i} x="20" y="8" textAnchor="middle" transform={`rotate(${45 * i} 20 20)`}>

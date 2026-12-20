@@ -223,7 +223,27 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
               </a>
             ))}
           </nav>
-          <Copyright />
+          <div className="footer-signoff">
+            <Copyright />
+            <button
+              type="button"
+              className="footer-up"
+              aria-label="Volver arriba"
+              onClick={() => {
+                document.getElementById("main-content")?.focus({ preventScroll: true });
+                window.scrollTo({
+                  top: 0,
+                  behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                    ? "instant"
+                    : "smooth",
+                });
+              }}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22V3M3.5 11.5 12 3l8.5 8.5" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            </button>
+          </div>
         </div>
         <div id="translation-widget" />
       </footer>
