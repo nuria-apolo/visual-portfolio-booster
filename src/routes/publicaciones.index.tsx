@@ -8,7 +8,7 @@ import { articleBySlug, articles } from "@/data/articles";
 import { TREINTA_MILILITROS_KINDLE_URL } from "@/data/treinta-mililitros";
 import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 
-const TITLE = "Publicaciones de diseño, marca y producto digital";
+const TITLE = "Publicaciones de diseño y producto digital | Srta Serifa";
 const DESCRIPTION =
   "Libros, notas y ensayos de Núria López sobre diseño, estrategia, sistemas de marca, producto digital, dirección creativa, tecnología e inteligencia artificial.";
 

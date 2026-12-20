@@ -12,14 +12,16 @@ const drawings: Record<string, [number, string]> = {
   "que-cambia-la-ia-en-el-trabajo-de-diseno": [7, "Una pluma elige una hoja negra entre muchas hojas blancas"],
 };
 
+export function InkDrawing({ slug }: { slug: string }) {
+  const drawing = drawings[slug];
+  if (!drawing) return null;
+  const [index, alt] = drawing;
+  const backgroundPosition = `${(index % 2) * 100}% ${Math.floor(index / 2) * 100 / 3}%`;
+  return <span role="img" aria-label={alt} style={{ backgroundPosition }} />;
+}
+
 export function ArticleArt({ article, color }: { article: typeof articles[number]; color?: string }) {
   const drawing = drawings[article.slug];
   if (!drawing) return <div className="pick-art"><img src={article.coverImage} alt={article.coverAlt} /></div>;
-  const [index, alt] = drawing;
-  const backgroundPosition = `${(index % 2) * 100}% ${Math.floor(index / 2) * 100 / 3}%`;
-  return (
-    <div className={`article-art ${color}`}>
-      <span role="img" aria-label={alt} style={{ backgroundPosition }} />
-    </div>
-  );
+  return <div className={`article-art ${color}`}><InkDrawing slug={article.slug} /></div>;
 }

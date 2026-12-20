@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const BASE_URL = "https://srtaserifa.es";
-const TITLE = "Servicios de diseño UX, producto digital y marca | Srtaserifa";
+const TITLE = "Servicios de UX, producto digital y marca | Srta Serifa";
 const DESCRIPTION =
   "Diseño UX y de producto digital, estrategia, identidad y sistemas de marca. Trabajo en recorridos, prototipos e interfaces para webs y productos digitales.";
 
@@ -87,6 +87,7 @@ export const Route = createFileRoute("/servicios")({
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
+      { name: "twitter:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { property: "og:url", content: `${BASE_URL}/servicios` },

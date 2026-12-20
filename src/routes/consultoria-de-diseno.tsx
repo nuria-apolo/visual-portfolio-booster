@@ -9,7 +9,7 @@ import { absoluteAssetUrl } from "@/lib/seo";
 
 const BASE_URL = "https://srtaserifa.es";
 const PATH = "/consultoria-de-diseno";
-const TITLE = "Consultoría de diseño para equipos y productos digitales — Srta Serifa";
+const TITLE = "Consultoría de diseño de producto digital | Srta Serifa";
 const DESCRIPTION =
   "Consultoría de diseño para equipos y empresas que necesitan ordenar prioridades, mejorar procesos y convertir estrategia en productos digitales claros y coherentes.";
 const IMAGE_ALT =

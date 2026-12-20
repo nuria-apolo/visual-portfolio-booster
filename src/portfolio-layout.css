@@ -1025,9 +1025,11 @@ body:has(.portfolio-shell) {
   border-radius:6%;
 }
 .blog-folder::after {inset:9% 61% 65% 0;border-radius:14% 20% 0 0;z-index:-1}
-.blog-folder img {
+.folder-label {display:inline-flex;align-items:center;gap:.45em}
+.folder-label i {width:.55em;aspect-ratio:1;border-radius:50%}
+.blog-folder .article-art {
   position:absolute;
-  width:72%;
+  width:61%;
   left:14%;
   top:4%;
   transform:rotate(15deg);
@@ -1035,11 +1037,11 @@ body:has(.portfolio-shell) {
   border-radius:6%;
   box-shadow:0 0 5px #17223830;
 }
-.blog-folder img:nth-child(2) {left:3%;top:15%;transform:rotate(-12deg)}
-.blog-folder img:last-of-type {left:23%;top:20%;transform:none}
-.blog-folder span {
+.blog-folder .article-art:nth-child(2) {left:3%;top:9%;transform:rotate(-12deg)}
+.blog-folder .article-art:nth-last-child(2) {left:31%;top:10%;transform:none}
+.folder-count {
   position:absolute;
-  inset:31% 0 0;
+  inset:51% 0 0;
   display:flex;
   align-items:end;
   justify-content:end;
@@ -1051,11 +1053,11 @@ body:has(.portfolio-shell) {
   font-size:max(12px,.79em);
 }
 @media(prefers-reduced-motion:no-preference){
-  .blog-folder img,.blog-folder span {transition:translate .35s ease,rotate .35s ease}
-  .blog-folders a:is(:hover,:focus-visible) img {translate:0 -23%;rotate:5deg}
-  .blog-folders a:is(:hover,:focus-visible) img:nth-child(2) {translate:-4% -20%;rotate:-5deg}
-  .blog-folders a:is(:hover,:focus-visible) img:last-of-type {translate:3% -13%;rotate:2deg}
-  .blog-folders a:is(:hover,:focus-visible) .blog-folder span {translate:0 4%}
+  .blog-folder .article-art,.folder-count {transition:translate .35s ease,rotate .35s ease}
+  .blog-folders a:is(:hover,:focus-visible) .article-art {translate:0 -23%;rotate:5deg}
+  .blog-folders a:is(:hover,:focus-visible) .article-art:nth-child(2) {translate:-4% -20%;rotate:-5deg}
+  .blog-folders a:is(:hover,:focus-visible) .article-art:nth-last-child(2) {translate:3% -13%;rotate:2deg}
+  .blog-folders a:is(:hover,:focus-visible) .folder-count {translate:0 4%}
 }
 @media(max-width:900px){
   .home-blog {grid-template-columns:1fr;gap:36px}

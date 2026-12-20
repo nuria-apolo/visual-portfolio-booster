@@ -9,7 +9,7 @@ import { absoluteAssetUrl } from "@/lib/seo";
 
 const BASE_URL = "https://srtaserifa.es";
 const PATH = "/consultoria-inteligencia-artificial";
-const TITLE = "Consultoría de inteligencia artificial para empresas — Srta Serifa";
+const TITLE = "Consultoría de IA para empresas | Srta Serifa";
 const DESCRIPTION =
   "Consultoría de inteligencia artificial para empresas que quieren convertir la IA en productos, procesos y experiencias digitales útiles, comprensibles y responsables.";
 const IMAGE_ALT =

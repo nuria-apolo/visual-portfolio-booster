@@ -1,3 +1,5 @@
+import { InkDrawing } from "./ArticleArt";
+import { topicColor } from "./PostGrid";
 import { Link } from "@tanstack/react-router";
 import { articleFilters, blogFilters } from "@/data/blogFilters";
 
@@ -20,11 +22,13 @@ export function HomeBlog() {
           <Link key={label} to="/blog" search={{ categoria: label }}>
             <span className="blog-folder">
               {slugs.slice(0, 3).map((slug) => (
-                <img key={slug} alt="" loading="lazy" src={`/blog-miniaturas/${slug}.webp`} />
+                <span key={slug} aria-hidden="true" className={`article-art ${topicColor(label)}`}>
+                  <InkDrawing slug={slug} />
+                </span>
               ))}
-              <span>{slugs.length} {slugs.length === 1 ? "artículo" : "artículos"}</span>
+              <span className="folder-count">{slugs.length} {slugs.length === 1 ? "artículo" : "artículos"}</span>
             </span>
-            {label}
+            <span className="folder-label"><i aria-hidden="true" className={topicColor(label)} />{label}</span>
           </Link>
         ))}
       </div>

@@ -11,7 +11,7 @@ import perplexityBadge from "@/assets/perplexity-badge.png";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
-const TITLE = "Diseño UX y desarrollo web para empresas | Srtaserifa";
+const TITLE = "Diseño UX y desarrollo web para empresas | Srta Serifa";
 const DESCRIPTION =
   "Diseño UX y desarrollo web para empresas. Arquitectura de la información, recorridos de usuario y prototipos para crear o mejorar una web o producto digital.";
 const BASE_URL = "https://srtaserifa.es";

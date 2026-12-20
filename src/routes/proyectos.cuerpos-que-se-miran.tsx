@@ -8,7 +8,7 @@ import { OtherProjects } from "@/components/OtherProjects";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
-const pageTitle = "Cuerpos que se miran: identidad expositiva con Blind Words";
+const pageTitle = "Cuerpos que se miran: identidad expositiva | Srta Serifa";
 const pageDescription =
   "Identidad visual para Cuerpos que se miran, una exposición de Arte Actual FLACSO que utiliza el sistema tipográfico de Blind Words para cuestionar los estereotipos sobre discapacidad.";
 

@@ -13,6 +13,7 @@ export const Route = createFileRoute("/proyectos/karma-financiero")({
           "Karma Financiero ordena ingresos, gastos y objetivos compartidos sin hojas de cálculo ni discusiones. Caso de producto de Núria López, Srta Serifa.",
       },
       { property: "og:title", content: "Karma Financiero: app de gastos en pareja | Srta Serifa" },
+      { name: "twitter:title", content: "Karma Financiero: app de gastos en pareja | Srta Serifa" },
       {
         property: "og:description",
         content:

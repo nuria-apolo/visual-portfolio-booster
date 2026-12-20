@@ -51,7 +51,7 @@ export const articles: Article[] = [
     title:
       "Posicionamiento de marca: cómo definir una propuesta de valor única para destacar en el mercado",
     breadcrumbTitle: "Posicionamiento de marca",
-    seoTitle: "Posicionamiento de marca: cómo definir una propuesta de valor única",
+    seoTitle: "Posicionamiento de marca y propuesta de valor | Srta Serifa",
     description:
       "Qué es el posicionamiento de marca, cómo encontrar una propuesta de valor relevante y cómo llevarla a la experiencia que ofreces.",
     excerpt:
@@ -182,7 +182,7 @@ export const articles: Article[] = [
   {
     slug: "que-es-inteligencia-artificial",
     title: "Qué es la inteligencia artificial y para qué puede servir",
-    seoTitle: "Qué es la inteligencia artificial y para qué sirve",
+    seoTitle: "Qué es la IA y para qué sirve | Srta Serifa",
     description:
       "Qué es la inteligencia artificial, cómo funciona a grandes rasgos y en qué casos puede ayudar a una empresa a investigar, decidir, diseñar y construir mejor.",
     excerpt:
@@ -335,7 +335,7 @@ export const articles: Article[] = [
   {
     slug: "del-brand-system-al-design-system",
     title: "Brand system y design system: diferencias y cómo conectarlos",
-    seoTitle: "Brand system vs. design system: diferencias y cómo conectarlos",
+    seoTitle: "Brand system y design system: cómo conectarlos | Srta Serifa",
     description:
       "Descubre qué diferencia un brand system de un design system y cómo convertir una identidad de marca en una experiencia digital coherente y escalable.",
     excerpt:
@@ -643,7 +643,7 @@ export const articles: Article[] = [
   {
     slug: "disenar-sistemas-no-pantallas",
     title: "Diseñar sistemas, no pantallas",
-    seoTitle: "Diseñar sistemas, no pantallas: diseño escalable",
+    seoTitle: "Diseñar sistemas, no pantallas | Srta Serifa",
     description:
       "Diseñar sistemas permite crear productos digitales coherentes, escalables y más fáciles de mantener. La pantalla es una salida; el sistema es la lógica que la hace posible.",
     excerpt:

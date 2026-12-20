@@ -21,7 +21,7 @@ import affinityIcon from "@/assets/affinity-badge.png";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE, LINKEDIN_PROFILE_URL } from "@/lib/seo";
 
-const TITLE = "Núria López | Diseño UX y de producto digital";
+const TITLE = "Núria López, diseño UX y de producto digital | Srta Serifa";
 const DESCRIPTION =
   "Núria López (Srtaserifa), diseñadora UX y de producto digital y Head of Design en Apolo. Casos de diseño de interacción, arquitectura de la información y marca.";
 

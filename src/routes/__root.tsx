@@ -78,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "es_ES" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Núria López — Brand Systems + Digital Products | Srtaserifa" },
+      { title: "Núria López, Head of Design · UX y marca | Srta Serifa" },
       {
         property: "og:title",
-        content: "Núria López — Brand Systems + Digital Products | Srtaserifa",
+        content: "Núria López, Head of Design · UX y marca | Srta Serifa",
       },
       {
         name: "twitter:title",
-        content: "Núria López — Brand Systems + Digital Products | Srtaserifa",
+        content: "Núria López, Head of Design · UX y marca | Srta Serifa",
       },
       {
         name: "description",

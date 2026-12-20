@@ -24,7 +24,7 @@ import { personalProjects } from "@/data/featured-projects";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
-const TITLE = "Proyectos de UX, producto digital y marca | Srtaserifa";
+const TITLE = "Proyectos de UX, producto digital y marca | Srta Serifa";
 const DESCRIPTION =
   "Casos de diseño de producto, experiencia de usuario y accesibilidad de Núria López, junto a un archivo de proyectos de identidad, marca y diseño editorial.";
 

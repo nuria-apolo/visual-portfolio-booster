@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { articles } from "@/data/articles";
 import { absoluteAssetUrl, HOME_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
-const TITLE = "Blog de diseño, branding y producto digital — Srta Serifa";
+const TITLE = "Blog de diseño, branding y producto digital | Srta Serifa";
 const DESCRIPTION =
   "Artículos y criterio de Núria López, Head of Design, sobre estrategia de marca, sistemas, producto digital e inteligencia artificial aplicada.";
 const BLOG_URL = `${SITE_URL}/blog`;

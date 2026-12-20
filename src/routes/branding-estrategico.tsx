@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
 const BASE_URL = "https://srtaserifa.es";
-const TITLE = "Branding estratégico para marcas digitales — Srta Serifa";
+const TITLE = "Branding estratégico para marcas digitales | Srta Serifa";
 const DESCRIPTION =
   "Servicio de branding estratégico para definir posicionamiento, propuesta de valor, arquitectura y principios antes de desarrollar la identidad visual.";
 const OG_IMAGE = "/og-branding-estrategico.png";

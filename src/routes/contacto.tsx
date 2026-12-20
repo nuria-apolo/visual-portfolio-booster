@@ -4,7 +4,7 @@ import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 
 const BASE_URL = "https://srtaserifa.es";
 const CONTACT_URL = `${BASE_URL}/contacto`;
-const PAGE_TITLE = "Contacto profesional — Srta Serifa | Núria López";
+const PAGE_TITLE = "Contacto profesional con Núria López | Srta Serifa";
 const PAGE_DESCRIPTION =
   "Contacta con Núria López para hablar de proyectos y oportunidades en diseño UX, producto digital, dirección de diseño y marca.";
 

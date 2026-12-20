@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
 const BASE_URL = "https://srtaserifa.es";
-const TITLE = "Diseño de imagen corporativa e identidad visual — Srta Serifa";
+const TITLE = "Imagen corporativa e identidad visual | Srta Serifa";
 const DESCRIPTION =
   "Diseño de imagen corporativa para empresas: identidad visual, logotipo y sistema gráfico preparados para comunicar con coherencia en cualquier soporte.";
 const OG_IMAGE = "/og-diseno-imagen-corporativa.png";

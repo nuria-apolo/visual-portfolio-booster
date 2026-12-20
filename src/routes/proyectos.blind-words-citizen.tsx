@@ -9,7 +9,7 @@ export const Route = createFileRoute("/proyectos/blind-words-citizen")({
   head: () => ({
     meta: [
       {
-        title: "Blind Words × Citizen: tipografía braille para Braille Nails",
+        title: "Blind Words × Citizen: tipografía braille | Srta Serifa",
       },
       {
         name: "description",
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/proyectos/blind-words-citizen")({
       },
       {
         property: "og:title",
-        content: "Blind Words × Citizen: tipografía braille para Braille Nails",
+        content: "Blind Words × Citizen: tipografía braille | Srta Serifa",
       },
       {
         property: "og:description",
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/proyectos/blind-words-citizen")({
       },
       {
         name: "twitter:title",
-        content: "Blind Words × Citizen: tipografía braille para Braille Nails",
+        content: "Blind Words × Citizen: tipografía braille | Srta Serifa",
       },
       {
         name: "twitter:description",

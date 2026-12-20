@@ -15,7 +15,7 @@ import anuariaAward from "@/assets/anuaria-award.png";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 
-const TITLE = "Núria López, Head of Design en Apolo | Srtaserifa";
+const TITLE = "Núria López, Head of Design en Apolo | Srta Serifa";
 const DESCRIPTION =
   "Conoce el trabajo de Núria López como Head of Design en Apolo, donde conecta dirección de diseño, estrategia de marca, experiencia de usuario y producto digital.";
 

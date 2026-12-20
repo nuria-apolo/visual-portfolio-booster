@@ -17,7 +17,7 @@ import { FeaturedProjectCards } from "@/components/PortfolioNavigation";
 import { SiteFooter, SocialLinks } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE, LINKEDIN_PROFILE_URL } from "@/lib/seo";
 
-const SITE_TITLE = "Srta Serifa · Núria López, Head of Design | UX, producto y marca";
+const SITE_TITLE = "Núria López, Head of Design · UX y marca | Srta Serifa";
 const SITE_DESCRIPTION =
   "Soy Núria López, Srta Serifa, Head of Design en Apolo. Diseño UX y producto digital, sistemas de marca y accesibilidad. Casos, publicaciones y contacto.";
 

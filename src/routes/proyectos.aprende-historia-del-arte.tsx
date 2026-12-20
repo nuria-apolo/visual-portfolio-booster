@@ -15,13 +15,14 @@ import { absoluteAssetUrl } from "@/lib/seo";
 export const Route = createFileRoute("/proyectos/aprende-historia-del-arte")({
   head: () => ({
     meta: [
-      { title: "Aprende Historia del Arte — Srta Serifa" },
+      { title: "Aprende Historia del Arte | Srta Serifa" },
       {
         name: "description",
         content:
           "Una plataforma gratuita para aprender Historia del Arte de una forma más clara, cercana y fácil de explorar.",
       },
-      { property: "og:title", content: "Aprende Historia del Arte — Srta Serifa" },
+      { property: "og:title", content: "Aprende Historia del Arte | Srta Serifa" },
+      { name: "twitter:title", content: "Aprende Historia del Arte | Srta Serifa" },
       {
         property: "og:description",
         content:

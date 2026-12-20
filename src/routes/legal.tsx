@@ -5,12 +5,13 @@ import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
 export const Route = createFileRoute("/legal")({
   head: () => ({
     meta: [
-      { title: "Textos legales — Srta Serifa" },
+      { title: "Textos legales | Srta Serifa" },
       {
         name: "description",
         content: "Información legal, privacidad, cookies y accesibilidad de srtaserifa.",
       },
-      { property: "og:title", content: "Textos legales — Srta Serifa" },
+      { property: "og:title", content: "Textos legales | Srta Serifa" },
+      { name: "twitter:title", content: "Textos legales | Srta Serifa" },
       {
         property: "og:description",
         content: "Información legal, privacidad, cookies y accesibilidad de srtaserifa.",

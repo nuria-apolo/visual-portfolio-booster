@@ -10,7 +10,7 @@ import { absoluteAssetUrl } from "@/lib/seo";
 
 const BASE_URL = "https://srtaserifa.es";
 const PATH = "/diseno-web-branding-illescas";
-const TITLE = "Diseño web y branding en Illescas — Srta Serifa";
+const TITLE = "Diseño web y branding en Illescas | Srta Serifa";
 const DESCRIPTION =
   "Diseño web, branding e identidad para empresas de Illescas y La Sagra que necesitan explicar mejor lo que hacen y crecer con coherencia.";
 const IMAGE_ALT =

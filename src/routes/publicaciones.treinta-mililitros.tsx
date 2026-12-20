@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { TREINTA_MILILITROS_KINDLE_URL } from "@/data/treinta-mililitros";
 import { absoluteAssetUrl } from "@/lib/seo";
 
-const TITLE = "Treinta mililitros: El amor en 23 preparaciones de café | Núria López";
+const TITLE = "Treinta mililitros: el amor en 23 cafés | Srta Serifa";
 const DESCRIPTION =
   "Treinta mililitros, de Núria López, reúne historias, recuerdos y conversaciones en torno al café. Descubre sus 23 preparaciones y compra la edición Kindle en Amazon.";
 const COVER = "/covers/treinta-mililitros-amazon.png";
