@@ -17,7 +17,7 @@ export function InkDrawing({ slug }: { slug: string }) {
   if (!drawing) return null;
   const [index, alt] = drawing;
   const backgroundPosition = `${(index % 2) * 100}% ${Math.floor(index / 2) * 100 / 3}%`;
-  return <span role="img" aria-label={alt} style={{ backgroundPosition }} />;
+  return <span role="img" aria-label={alt} style={{ backgroundPosition, filter: "url(#article-ink)" }} />;
 }
 
 export function ArticleArt({ article, color }: { article: typeof articles[number]; color?: string }) {

@@ -216,6 +216,18 @@ function RootComponent() {
         Saltar al contenido
       </a>
       <div className="portfolio-shell" ref={shell}>
+        <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+          <defs>
+            <filter id="article-ink" colorInterpolationFilters="sRGB">
+              {/* Render only black ink. Near-white paper becomes fully transparent. */}
+              <feColorMatrix type="matrix" values="
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                -0.23 -0.77 -0.08 1.04 0" />
+            </filter>
+          </defs>
+        </svg>
         <PortfolioNavigation pathname={pathname} />
         <div className={isProject ? "portfolio-reader" : undefined}>
           {isProject && <PortfolioProjectNavigation pathname={pathname} />}

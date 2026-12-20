@@ -9,7 +9,6 @@ const menu = [
   { href: "/sobre-mi", label: "Bio" },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/publicaciones", label: "Post" },
-  { href: "/tarjeta/", label: "Tarjeta" },
 ];
 
 export function PortfolioNavigation({ pathname }: { pathname: string }) {

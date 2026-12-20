@@ -1765,8 +1765,6 @@ body:has(.book-note[open]) {overflow:hidden}
   aspect-ratio:1;
   background-image:url("./assets/blog-tinta.webp");
   background-size:200% 400%;
-  mix-blend-mode:multiply;
-  filter:contrast(1.08);
 }
 @media (prefers-reduced-motion:no-preference) {
   .post-pick .article-art > span {transition:transform .35s ease}
