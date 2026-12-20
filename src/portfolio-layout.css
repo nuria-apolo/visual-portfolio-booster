@@ -985,3 +985,82 @@ body:has(.portfolio-shell) {
   from {opacity:0}
   to {opacity:1}
 }
+
+.home-blog {
+  container-type:inline-size;
+  scroll-margin-top:100px;
+  margin-top:var(--portfolio-gap);
+  padding:clamp(20px,3vw,46px);
+  border-radius:var(--portfolio-radius);
+  background:white;
+  display:grid;
+  grid-template-columns:31% 1fr;
+}
+.home-blog header a {font-size:clamp(12px,1.14cqw,17px)}
+.home-blog header a:hover {text-decoration:underline}
+.home-blog h2 {
+  margin-top:1.3cqw;
+  font:500 clamp(26px,2.7cqw,42px)/1.22 var(--font-sans)!important;
+  letter-spacing:-.025em!important;
+}
+.blog-folders {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5cqw 2cqw;
+  padding:4cqw 3cqw 3cqw;
+}
+.blog-folders a {font-size:clamp(15px,1.55cqw,23px);color:#424d5d}
+.blog-folder {
+  position:relative;
+  display:block;
+  aspect-ratio:1.13;
+  margin-bottom:5%;
+  isolation:isolate;
+}
+.blog-folder::before,.blog-folder::after {
+  content:"";
+  position:absolute;
+  background:#e5eaf1;
+  inset:21% 0 0;
+  border-radius:6%;
+}
+.blog-folder::after {inset:9% 61% 65% 0;border-radius:14% 20% 0 0;z-index:-1}
+.blog-folder img {
+  position:absolute;
+  width:72%;
+  left:14%;
+  top:4%;
+  transform:rotate(15deg);
+  border:clamp(2px,.24cqw,4px) solid white;
+  border-radius:6%;
+  box-shadow:0 0 5px #17223830;
+}
+.blog-folder img:nth-child(2) {left:3%;top:15%;transform:rotate(-12deg)}
+.blog-folder img:last-of-type {left:23%;top:20%;transform:none}
+.blog-folder span {
+  position:absolute;
+  inset:31% 0 0;
+  display:flex;
+  align-items:end;
+  justify-content:end;
+  padding:5% 7%;
+  border-radius:6% / 10%;
+  background:linear-gradient(165deg,#e9edf2,#f5f6f7);
+  box-shadow:inset 0 2px 1px #ffffffd9;
+  color:#56657a;
+  font-size:max(12px,.79em);
+}
+@media(prefers-reduced-motion:no-preference){
+  .blog-folder img,.blog-folder span {transition:translate .35s ease,rotate .35s ease}
+  .blog-folders a:is(:hover,:focus-visible) img {translate:0 -23%;rotate:5deg}
+  .blog-folders a:is(:hover,:focus-visible) img:nth-child(2) {translate:-4% -20%;rotate:-5deg}
+  .blog-folders a:is(:hover,:focus-visible) img:last-of-type {translate:3% -13%;rotate:2deg}
+  .blog-folders a:is(:hover,:focus-visible) .blog-folder span {translate:0 4%}
+}
+@media(max-width:900px){
+  .home-blog {grid-template-columns:1fr;gap:36px}
+  .blog-folders {padding:0;gap:7cqw 4cqw}
+}
+@media(max-width:590px){
+  .blog-folders {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

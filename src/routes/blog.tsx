@@ -1,3 +1,4 @@
+import { articleFilters, blogFilters } from "@/data/blogFilters";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -15,31 +16,12 @@ const BLOG_TOPICS = [
   "IA, tecnología y criterio",
 ] as const;
 
-const blogFilters = [
-  { label: "Estrategia", tone: "strategy" },
-  { label: "Sistemas", tone: "systems" },
-  { label: "IA", tone: "ai" },
-  { label: "Branding", tone: "branding" },
-  { label: "Marca", tone: "brand" },
-  { label: "Dirección", tone: "direction" },
-  { label: "Identidad", tone: "identity" },
-  { label: "Producto", tone: "product" },
-] as const;
-
-const articleFilters: Record<string, readonly string[]> = {
-  "posicionamiento-de-marca": ["Estrategia", "Branding", "Marca"],
-  "que-es-inteligencia-artificial": ["IA", "Estrategia", "Producto"],
-  "una-interfaz-tambien-es-branding": ["Branding", "Identidad", "Producto"],
-  "del-brand-system-al-design-system": ["Sistemas", "Branding", "Identidad", "Producto"],
-  "una-marca-digital-necesita-reglas-no-aplicaciones": ["Estrategia", "Sistemas", "Marca"],
-  "branding-y-producto-deberian-hablar-mas": ["Branding", "Marca", "Producto"],
-  "disenar-sistemas-no-pantallas": ["Sistemas", "Producto", "Dirección"],
-  "que-cambia-la-ia-en-el-trabajo-de-diseno": ["IA", "Estrategia", "Dirección"],
-};
-
 const ARTICLES_PER_PAGE = 6;
 
 export const Route = createFileRoute("/blog")({
+  validateSearch: (search): { categoria?: string } => ({
+    categoria: blogFilters.find(({ label }) => label === search.categoria)?.label,
+  }),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -95,7 +77,10 @@ export const Route = createFileRoute("/blog")({
 });
 
 function BlogIndexPage() {
-  const [activeFilter, setActiveFilter] = useState<string | null>(null);
+  const activeFilter = Route.useSearch().categoria ?? null;
+  const navigate = Route.useNavigate();
+  const setActiveFilter = (categoria: string | null) =>
+    void navigate({ search: { categoria: categoria ?? undefined }, resetScroll: false, replace: true });
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const normalizedQuery = normalizeSearchText(searchQuery.trim());

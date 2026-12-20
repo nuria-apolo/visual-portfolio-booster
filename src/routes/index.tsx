@@ -1,3 +1,4 @@
+import { HomeBlog } from "@/components/HomeBlog";
 import { useRouterState } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type CSSProperties } from "react";
@@ -330,6 +331,7 @@ function ConstructionPage() {
       </main>
       <FeaturedProjectCards />
       <Recognitions />
+      <HomeBlog />
       <SiteFooter variant="floating" />
     </>
   );
