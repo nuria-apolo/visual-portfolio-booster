@@ -1,5 +1,5 @@
 import {awards,mediaMentions,printPublications} from "@/data/recognitions";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import blind01 from "@/assets/blind-words-case/blind-01-retouched.webp";
 import blind02 from "@/assets/blind-words-case/blind-02-retouched.webp";
 import blind03 from "@/assets/blind-words-case/blind-03-retouched.webp";
@@ -77,6 +77,27 @@ function BrailleExample() {
   );
 }
 export function BlindWordsCaseStudy() {
+  useEffect(() => {
+    const hash = "#blind-media-title";
+    if (location.hash !== hash) return;
+
+    // Re-align after font layout unless the reader has started navigating.
+    const controller = new AbortController();
+    const { signal } = controller;
+    for (const event of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+      window.addEventListener(event, () => controller.abort(), { signal, passive: true });
+    }
+    void document.fonts.ready.then(() => {
+      requestAnimationFrame(() => {
+        if (!signal.aborted && location.hash === hash) {
+          document.querySelector(hash)?.scrollIntoView({ behavior: "instant" });
+        }
+        controller.abort();
+      });
+    });
+    return () => controller.abort();
+  }, []);
+
   return (
     <>
       <main className="ks-story ks-blind">

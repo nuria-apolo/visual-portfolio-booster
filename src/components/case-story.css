@@ -284,3 +284,7 @@
   width: auto;
   align-self: flex-start;
 }
+
+html:has(#blind-media-title:target) {
+  scroll-behavior: auto;
+}
