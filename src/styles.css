@@ -3211,7 +3211,7 @@ body:has(.construction-page) {
   overflow: hidden;
   aspect-ratio: 1.6;
   border-radius: 1.5rem;
-  background: #ececee;
+  background: var(--portfolio-canvas, #ececee);
   box-shadow: 0 1rem 2.5rem rgba(23, 23, 23, 0.07);
 }
 
@@ -3440,7 +3440,7 @@ body:has(.construction-page) {
   padding: 1.5rem;
   border-radius: 1.5rem;
   border: 1px solid rgba(23, 23, 23, 0.08);
-  background: #ececee;
+  background: var(--portfolio-canvas, #ececee);
   color: #171717;
   box-shadow: 0 18px 44px rgba(23, 23, 23, 0.12);
   animation: note-panel-float 6s ease-in-out infinite;
@@ -4060,7 +4060,7 @@ body:has(.construction-page) {
   align-content: space-between;
   padding: 1.25rem;
   border-radius: 1rem;
-  background: #ececee;
+  background: var(--portfolio-canvas, #ececee);
   color: inherit;
   text-decoration: none;
 }
@@ -4705,7 +4705,7 @@ body:has(.construction-page) {
   border: 1px solid transparent;
   border-radius: 999px;
   padding: 0.65rem 1.05rem;
-  background: #efefef;
+  background: var(--portfolio-canvas, #efefef);
   color: #171717;
   font-family: var(--font-sans);
   font-size: 0.9rem;
@@ -4734,7 +4734,7 @@ body:has(.construction-page) {
 }
 
 .projects-archive-filter-all {
-  background: #efefef;
+  background: var(--portfolio-canvas, #efefef);
 }
 
 .projects-archive-filter-all.is-active {
@@ -4760,7 +4760,7 @@ body:has(.construction-page) {
 }
 
 .projects-archive-filter-editorial {
-  background: #efefef;
+  background: var(--portfolio-canvas, #efefef);
 }
 
 .projects-archive-filter-digital {
@@ -4881,7 +4881,7 @@ body:has(.construction-page) {
   padding: clamp(28px, 4vw, 64px);
   border: 1px solid rgba(23, 23, 23, 0.08);
   border-radius: 30px;
-  background: #ececee;
+  background: var(--portfolio-canvas, #ececee);
   box-shadow: 0 20px 70px rgba(23, 23, 23, 0.07);
 }
 
@@ -4959,7 +4959,7 @@ body:has(.construction-page) {
 }
 
 .project-icon-media {
-  background: #ececee;
+  background: var(--portfolio-canvas, #ececee);
 }
 
 .project-icon-media::after {
@@ -5351,7 +5351,7 @@ body:has(.construction-page) {
   margin: 0;
   overflow: hidden;
   border-radius: 1.75rem;
-  background: #ececee;
+  background: var(--portfolio-canvas, #ececee);
   box-shadow: 0 24px 70px rgba(23, 23, 23, 0.1);
 }
 
@@ -5543,7 +5543,7 @@ body:has(.construction-page) {
   aspect-ratio: 1.45;
   overflow: hidden;
   border-radius: 1.25rem;
-  background: #ececee;
+  background: var(--portfolio-canvas, #ececee);
 }
 
 .case-study-related-media img {
@@ -7732,7 +7732,7 @@ body .book-breadcrumbs {
   place-items: center;
   border: 1px dashed rgb(23 23 23 / 0.2);
   border-radius: 1.25rem;
-  background: #ececee;
+  background: var(--portfolio-canvas, #ececee);
   color: rgb(23 23 23 / 0.46);
 }
 .karma-asset-placeholder::before {
@@ -9136,7 +9136,7 @@ textarea,
   min-height: 7rem;
   place-items: end start;
   padding: 1rem;
-  background: #f5f5f5;
+  background: var(--portfolio-canvas, #f5f5f5);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
 }

@@ -1,7 +1,6 @@
 /* Shared layout for the portfolio and its case studies. */
 body:has(.portfolio-shell) {
   --portfolio-canvas: #f0f0f0;
-  --portfolio-pill: #f5f5f5;
   --portfolio-line: rgb(23 23 23 / 9%);
   --portfolio-gap: clamp(9px, 1.15vw, 16px);
   --portfolio-gutter: clamp(11px, 2.15vw, 30px);
@@ -61,7 +60,7 @@ body:has(.portfolio-shell) {
   gap: 2px;
   padding: 4px;
   border-radius: 999px;
-  background: #ebebed;
+  background: var(--portfolio-canvas);
 }
 .portfolio-top nav a {
   display: inline-flex;
@@ -392,13 +391,13 @@ body:has(.portfolio-shell) {
   overflow: visible;
 }
 .portfolio-shell .projects-project-card {
-  background: #f7f7f7;
+  background: var(--portfolio-canvas);
   border-radius: 15px;
 }
 .portfolio-shell .projects-project-media {
   border-radius: 15px 15px 0 0;
   aspect-ratio: 1.7;
-  background: #efeff1;
+  background: var(--portfolio-canvas);
 }
 .portfolio-shell .projects-project-media img {
   object-fit: cover;
@@ -448,7 +447,7 @@ body:has(.portfolio-shell) {
   position: sticky;
   top: calc(57px + var(--portfolio-gap) * 2);
   padding: 10px;
-  background: #f7f7f7;
+  background: var(--portfolio-canvas);
 }
 .portfolio-project-back {
   display: inline-flex;
@@ -518,7 +517,7 @@ body:has(.portfolio-shell) {
   max-height: max(115px, calc(100svh - 365px));
   border: 1px solid var(--portfolio-line);
   border-radius: 13px;
-  background: #f7f7f7;
+  background: var(--portfolio-canvas);
 }
 .portfolio-reader .project-section-index-fixed a {
   color: #545454;
@@ -757,7 +756,7 @@ body:has(.portfolio-shell) {
   cursor: pointer;
 }
 .bio-drawing-replay:hover {
-  background: #f0f0f0;
+  background: var(--portfolio-canvas);
   color: #111;
 }
 
@@ -812,7 +811,7 @@ body:has(.portfolio-shell) {
 .compact-row > a img {transform: scale(1.45)}
 .compact-row:first-child .footer-sections a {
   text-decoration: none;
-  background: var(--portfolio-pill);
+  background: var(--portfolio-canvas);
   font-weight: 500;
   padding: 8px 14px;
   border-radius: 14px;
@@ -897,7 +896,7 @@ body:has(.portfolio-shell) {
 .recognitions article {
   display:flex;
   flex-direction:column;
-  background:#f6f6f6;
+  background: var(--portfolio-canvas);
   padding:clamp(15px,1.25cqw,21px);
   border-radius:16px;
   min-height:clamp(225px,19cqw,300px);
@@ -1248,7 +1247,7 @@ body:has(.portfolio-shell) {
   display:grid;gap:12px;margin:12px 0 0;width:100%;max-width:none;
 }
 .portfolio-shell main :is(.about-faq-list,.service-faq-list,.article-faq-list) > :is(article,details) {
-  background:var(--portfolio-pill);border:none;box-shadow:none;border-radius:clamp(18px,2vw,30px);
+  background:var(--portfolio-canvas);border:none;box-shadow:none;border-radius:clamp(18px,2vw,30px);
 }
 .portfolio-shell main :is(.about-faq-list,.service-faq-list,.article-faq-list) > :is(.is-open,[open]) {background:white}
 .portfolio-shell main :is(.service-faq,.about-faq,.article-faq) :is(summary,.about-faq-trigger) {
@@ -1260,7 +1259,7 @@ body:has(.portfolio-shell) {
 }
 .portfolio-shell main :is(.service-faq,.about-faq,.article-faq) :is(.about-faq-icon,.unified-faq-icon) {
   order:1;flex:0 0 clamp(34px,3.2vw,46px);width:auto;height:auto;aspect-ratio:1;
-  background:#eee;border:none;color:#303030;
+  background: white;border:none;color:#303030;
 }
 .portfolio-shell main :is(.about-faq-answer,.service-faq-list details,.article-faq-item) p {
   margin:0;padding:0 var(--faq-pad) var(--faq-pad);max-width:64ch;
@@ -1327,7 +1326,7 @@ body:has(.portfolio-shell) {
 .book-note::backdrop {background:#12131b42;backdrop-filter:blur(4px)}
 .book-note > div {padding:clamp(22px,4vw,36px);text-align:left}
 .book-note button {
-  float:right;background:#f1f1f1;border-radius:50%;width:40px;height:40px;
+  float:right;background: var(--portfolio-canvas);border-radius:50%;width:40px;height:40px;
   font-size:24px;cursor:pointer;margin:-6px -6px 6px 12px;
 }
 .book-note img {display:block;width:100%;height:clamp(128px,29svh,260px);object-fit:contain;margin:0 auto 20px}
@@ -1577,7 +1576,7 @@ body:has(.book-note[open]) {overflow:hidden}
 }
 .posts-signup {
   min-width:0;
-  background:var(--portfolio-pill);
+  background:var(--portfolio-canvas);
   border-radius:var(--portfolio-radius);
   padding:clamp(20px,2.1vw,32px);
   font-family:var(--font-sans);
@@ -1634,7 +1633,7 @@ body:has(.book-note[open]) {overflow:hidden}
 .posts-library a.book-action {color:#171717;text-decoration:underline;text-underline-offset:4px}
 .posts-library .note-panel-mark {width:42px;height:42px;border-radius:10px}
 .posts-library #note-panel-title {
-  width:fit-content;background:#eee;border-radius:10px;padding:5px 16px;
+  width:fit-content;background: var(--portfolio-canvas);border-radius:10px;padding:5px 16px;
   font:400 25px/1.26 var(--font-sans)!important;text-transform:uppercase;
 }
 .posts-library .note-panel-intro {margin:20px 0;font:400 15px/1.4 var(--font-sans)!important;color:#222}
@@ -1656,13 +1655,13 @@ body:has(.book-note[open]) {overflow:hidden}
 .posts-filters button {
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;padding:0 15px;font:500 15px/1.2 var(--font-sans);
-  cursor:pointer;background:#f7f7f7;border-radius:15px;letter-spacing:-.025em;color:#292929;
+  cursor:pointer;background: var(--portfolio-canvas);border-radius:15px;letter-spacing:-.025em;color:#292929;
 }
 .posts-filters button span {width:8px;height:8px;border-radius:50%}
 .posts-filters button[aria-pressed=true] {background:#171717;color:white}
 .posts-filters button[aria-pressed=false]:hover {background:#ebebed}
 .posts-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.post-pick {display:grid;container-type:inline-size;align-items:center;grid-template-columns:44% 1fr;background:#f7f7f7;border-radius:var(--portfolio-radius);overflow:hidden;text-decoration:none}
+.post-pick {display:grid;container-type:inline-size;align-items:center;grid-template-columns:44% 1fr;background: var(--portfolio-canvas);border-radius:var(--portfolio-radius);overflow:hidden;text-decoration:none}
 .pick-art {overflow:hidden;border-radius:var(--portfolio-radius);aspect-ratio:1;width:100%;align-self:center}
 .pick-art img {width:100%;height:100%;object-fit:contain}
 .pick-meta {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
@@ -1695,7 +1694,7 @@ body:has(.book-note[open]) {overflow:hidden}
 .portfolio-shell .blog-library main > .blog-catalog {padding:clamp(16px,2.25vw,34px)}
 .blog-tools {display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
 .blog-tools .posts-filters {margin:0}
-.blog-tools input {background:var(--portfolio-pill);border-radius:14px;padding:11px 16px;width:160px;font-size:14px}
+.blog-tools input {background:var(--portfolio-canvas);border-radius:14px;padding:11px 16px;width:160px;font-size:14px}
 #blog-results {scroll-margin-top:155px}
 .portfolio-shell .blog-library main > .blog-index-authority {padding:0;border:0;background:transparent}
 .blog-library .blog-index-guide-intro {border-radius:var(--portfolio-radius)}
@@ -1729,7 +1728,7 @@ body:has(.book-note[open]) {overflow:hidden}
 .decision-art span {font-size:15px}
 .decision-grid .decision-art h3 {font-size:clamp(28px,2.6vw,40px)}
 .decision-tags {display:flex;align-content:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:18px}
-.decision-tags span {background:var(--portfolio-pill);padding:8px 13px;border-radius:50px;font-size:14px;color:#555}
+.decision-tags span {background:var(--portfolio-canvas);padding:8px 13px;border-radius:50px;font-size:14px;color:#555}
 @media(max-width:900px){
   .decision-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .decision-photo,.decision-story {grid-row:auto}
@@ -1782,7 +1781,7 @@ body:has(.book-note[open]) {overflow:hidden}
   margin-bottom:var(--portfolio-gap);
 }
 .article-intro {display:flex;flex-direction:column;justify-content:center;align-items:start;gap:22px}
-.article-intro .pick-meta span,.article-page .article-aside {background:var(--portfolio-pill)}
+.article-intro .pick-meta span,.article-page .article-aside {background:var(--portfolio-canvas)}
 .article-intro time {font-size:14px;color:#666}
 .article-intro h1 {margin:0;font-size:clamp(40px,4.35vw,68px);line-height:1.04;text-wrap:balance}
 .article-intro .article-excerpt {margin:0;font-size:clamp(17px,1.4vw,21px);line-height:1.45;letter-spacing:-.02em}
@@ -1791,7 +1790,7 @@ body:has(.book-note[open]) {overflow:hidden}
 .article-page .article-aside {top:100px;border-radius:var(--portfolio-radius);border:none}
 .article-page .article-related {margin-top:var(--portfolio-gap)}
 .article-page #article-related-title {font:500 clamp(26px,2.6vw,40px)/1.2 var(--font-sans);margin:12px 0 26px;letter-spacing:-.04em}
-.return-blog {display:inline-flex;background:var(--portfolio-pill);border-radius:99px;padding:12px 20px;margin-top:24px;color:inherit;text-decoration:none}
+.return-blog {display:inline-flex;background:var(--portfolio-canvas);border-radius:99px;padding:12px 20px;margin-top:24px;color:inherit;text-decoration:none}
 @media(max-width:850px) {
   .article-page .article-hero,.article-page .article-layout {grid-template-columns:minmax(0,1fr)}
   .article-page .article-aside {position:static}
