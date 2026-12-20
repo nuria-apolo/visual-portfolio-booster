@@ -1,0 +1,11 @@
+{
+ "name":"srta-tarjeta",
+ "main":"worker.js",
+ "compatibility_date":"2026-08-08",
+ "workers_dev":false,
+ "preview_urls":false,
+ "routes":[{"pattern":"srtaserifa.es/tarjeta*","zone_name":"srtaserifa.es"}],
+ "triggers":{"crons":["*/10 * * * *"]},
+ "d1_databases":[{"binding":"DB","database_name":"srta-tarjeta-avisos","database_id":"91f6b145-a8fc-4c12-9c12-3ff39047747b"}],
+ "rules":[{"type":"Text","globs":["**/*.html","**/*.txt","**/*.css"],"fallthrough":true},{"type":"Data","globs":["**/*.png","**/*.jpg","**/*.webp","**/*.svg"],"fallthrough":true}]
+}

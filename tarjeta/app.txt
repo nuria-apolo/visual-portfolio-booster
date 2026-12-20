@@ -1,0 +1,190 @@
+const q = (s) => document.querySelector(s),
+  panel = q("aside"),
+  activate = q("section .cta"),
+  out = q("output");
+const inputs = [...document.querySelectorAll("input")];
+const ios =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+let registration,
+  subscription,
+  saved,
+  busy = false;
+let install;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  install = e;
+});
+q(".install").hidden = !!standalone;
+q(".install").onclick = async () => {
+  if (install) {
+    await install.prompt();
+    install = null;
+    return;
+  }
+  alert(
+    ios
+      ? "En Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». Si aparece «Abrir como app web», déjalo activado. Abre Srta Serifa desde el nuevo icono."
+      : "Abre el menú de tu navegador y elige «Instalar aplicación» o «Añadir a pantalla de inicio».",
+  );
+};
+const off = q(".off");
+q("nav button").onclick = async () => {
+  const url = "https://srtaserifa.es/tarjeta/";
+  try {
+    if (navigator.share) await navigator.share({ title: "Srta Serifa", url });
+    else prompt("Compartir tarjeta", url);
+  } catch (e) {
+    if (e.name !== "AbortError") prompt("Compartir tarjeta", url);
+  }
+};
+function close() {
+  panel.hidden = true;
+  q("main").inert = false;
+  q(".bell").focus();
+}
+q(".bell").onclick = () => {
+  panel.hidden = false;
+  q("main").inert = true;
+  inputs.forEach((x, i) => (x.checked = saved ? !!saved[i ? "project" : "article"] : true));
+  refresh();
+  q(".close").focus();
+};
+q(".close").onclick = close;
+panel.onclick = (e) => {
+  if (e.target === panel) close();
+};
+document.onkeydown = (e) => {
+  if (e.key === "Escape" && !panel.hidden) close();
+};
+inputs.forEach((x) => (x.onchange = () => refresh()));
+function refresh(message) {
+  const selected = inputs.some((x) => x.checked);
+  off.hidden = !saved;
+  off.disabled = busy;
+  inputs.forEach((x) => (x.disabled = busy));
+  q(".bell").lastChild.textContent = saved ? " Mis avisos" : " Recibir novedades";
+  activate.lastChild.textContent = busy
+    ? "Un momento…"
+    : saved
+      ? "Guardar preferencias"
+      : "Activar avisos";
+  activate.disabled = busy || !selected || !registration;
+  out.textContent =
+    message ||
+    (!selected
+      ? "Elige al menos un tema."
+      : saved
+        ? "Avisos activos en este dispositivo."
+        : "El navegador te pedirá permiso.");
+  if (ios && !standalone) {
+    activate.hidden = true;
+    out.textContent =
+      "En Safari, pulsa Compartir → Añadir a pantalla de inicio. Abre Srta Serifa desde ese icono para activar los avisos.";
+  } else if (
+    !("PushManager" in window) ||
+    !("Notification" in window) ||
+    !("serviceWorker" in navigator)
+  ) {
+    activate.hidden = true;
+    out.textContent = "Abre la tarjeta en un navegador compatible con avisos web.";
+  } else if (Notification.permission === "denied") {
+    activate.disabled = true;
+    out.textContent = "Permite los avisos en los ajustes del dispositivo.";
+  }
+}
+async function request(action, prefs = {}) {
+  const response = await fetch("./subscription", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, subscription, ...prefs }),
+  });
+  if (!response.ok) throw Error("No se pudo guardar");
+  if (action === "read") return response.json();
+}
+async function init() {
+  refresh();
+  if (!("serviceWorker" in navigator)) return;
+  try {
+    await navigator.serviceWorker.register("./sw.js");
+    registration = await navigator.serviceWorker.ready;
+    subscription = await registration.pushManager?.getSubscription();
+    if (subscription) saved = await request("read");
+    if (saved) inputs.forEach((x, i) => (x.checked = !!saved[i ? "project" : "article"]));
+    refresh();
+  } catch {
+    refresh("No se pudieron consultar tus preferencias. Vuelve a abrir la tarjeta.");
+  }
+}
+activate.onclick = async () => {
+  busy = true;
+  refresh();
+  let message;
+  try {
+    if (
+      Notification.permission !== "granted" &&
+      (await Notification.requestPermission()) !== "granted"
+    ) {
+      message = "No se han activado los avisos.";
+      return;
+    }
+    const key = Uint8Array.from(
+      atob(q("meta[name=push-key]").content.replace(/-/g, "+").replace(/_/g, "/")),
+      (c) => c.charCodeAt(0),
+    );
+    subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: key,
+    });
+    const prefs = { article: inputs[0].checked, project: inputs[1].checked };
+    await request("save", prefs);
+    message = saved ? "Preferencias guardadas." : "¡Listo! Te avisaré cuando publique algo nuevo.";
+    saved = prefs;
+  } catch {
+    message = "No se han guardado los cambios. Revisa los permisos y la conexión.";
+  } finally {
+    busy = false;
+    refresh(message);
+  }
+};
+off.onclick = async () => {
+  busy = true;
+  refresh();
+  let message;
+  try {
+    await request("remove");
+    saved = null;
+    await subscription.unsubscribe();
+    subscription = null;
+    message = "Avisos desactivados.";
+  } catch {
+    message = saved
+      ? "No se pudo cancelar. Vuelve a intentarlo."
+      : "Baja registrada. Revisa el permiso del navegador.";
+  } finally {
+    busy = false;
+    refresh(message);
+  }
+};
+init();
+
+// Keep the curated selections until a new page of the same kind goes live.
+async function updateStories() {
+  const response = await fetch("./latest");
+  if (!response.ok) return;
+  for (const { kind, url, title } of await response.json()) {
+    const link = q('[data-kind="' + kind + '"]');
+    if (!link || new URL(url).origin !== "https://srtaserifa.es") continue;
+    link.href = url;
+    const label = link.querySelector("small");
+    label.textContent = kind === "article" ? "Artículo" : "Proyecto";
+    label.parentElement.replaceChildren(label, document.createTextNode(title));
+    const badge = document.createElement("span");
+    badge.className = "new-story";
+    badge.setAttribute("aria-hidden", "true");
+    badge.textContent = kind === "article" ? "¶" : "✳";
+    link.firstElementChild.replaceWith(badge);
+  }
+}
+updateStories().catch(() => {});

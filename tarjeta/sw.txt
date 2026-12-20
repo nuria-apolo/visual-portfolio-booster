@@ -1,0 +1,22 @@
+self.addEventListener("install", (e) => e.waitUntil(self.skipWaiting()));
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("push", (event) => {
+  const { title, body, url } = event.data.json();
+  event.waitUntil(
+    self.registration
+      .showNotification(title, {
+        body,
+        icon: new URL("icon.png", self.registration.scope).href,
+        data: url,
+      })
+      .then(async () => {
+        for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true }))
+          c.postMessage({ received: title });
+      }),
+  );
+});
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = new URL(event.notification.data);
+  if (url.origin === "https://srtaserifa.es") event.waitUntil(self.clients.openWindow(url.href));
+});
