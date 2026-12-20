@@ -767,3 +767,85 @@ body:has(.portfolio-shell) {
     display: none;
   }
 }
+
+.compact-footer {
+  margin-top: var(--portfolio-gap);
+  background: white;
+  border-radius: var(--portfolio-radius);
+  padding: clamp(18px, 2.6vw, 36px);
+  display: grid;
+  gap: 20px;
+  color: #686868;
+  font: 400 14px/1.45 var(--font-sans);
+}
+.compact-row, .compact-footer nav, .compact-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.compact-row > a img {transform: scale(1.45)}
+.compact-row:first-child .footer-sections a {
+  background: #f5f5f5;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+.compact-social {gap:7px}
+.footer-actions {margin-left:auto;display:flex;align-items:center;gap:14px}
+@media(max-width:1120px){
+  .compact-row:first-child .footer-sections {order:1;width:100%;margin-top:5px;gap:6px}
+}
+@media(max-width:380px){
+  .footer-actions {gap:6px}
+  .compact-social {gap:4px}
+  .compact-social a {width:29px;height:29px}
+}
+.compact-social a {width:34px;height:34px}
+.compact-social svg {width:14px;height:14px}
+.compact-footer a:hover {color:#111}
+.compact-row:first-child .footer-sections a:hover {background:#ebebed}
+.compact-legal {justify-content:space-between;font-size:12px}
+.compact-legal small {font-size:inherit}
+.compact-legal nav a:not(:last-child)::after {content:","}
+@media(max-width:940px){
+  .compact-row:first-child .footer-sections a {padding:8px 11px}
+  .compact-footer {gap:16px}
+}
+#translation-widget:empty {display:none}
+@media(max-width:380px){.compact-social a{width:28px;height:28px}.compact-row:first-child{gap:4px}}
+
+.footer-languages {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font: 500 13px var(--font-sans);
+  cursor: pointer;
+  border-radius: 22px;
+}
+.footer-languages i {
+  display: block;
+  width: 46px;
+  padding: 3px;
+  background: #d3d3d7;
+  border-radius: 99px;
+  transition: background .2s;
+}
+.footer-languages i::after {
+  content: "";
+  display: block;
+  width: 21px;
+  height: 21px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform .2s ease;
+}
+.footer-languages[aria-checked=true] i {background: #46df70}
+.footer-languages[aria-checked=true] i::after {transform: translateX(19px)}
+.footer-languages[aria-checked=false] span:first-child,
+.footer-languages[aria-checked=true] span:last-child {color:#171717;font-weight:700}
+@media (prefers-reduced-motion:reduce) {
+  .footer-languages i, .footer-languages i::after {transition:none}
+}

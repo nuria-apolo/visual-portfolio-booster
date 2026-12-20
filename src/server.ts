@@ -38,6 +38,12 @@ function withSecurityHeaders(request: Request, response: Response): Response {
     headers.set(name, value);
   }
 
+  if (new URL(request.url).searchParams.get("lang") === "en" && headers.get("Content-Type")?.includes("text/html")) {
+    headers.set("Content-Security-Policy",securityHeaders["Content-Security-Policy"]
+      .replace("script-src 'self'", "script-src 'self' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com")
+      .replace("connect-src 'self'", "connect-src 'self' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com")
+      .replace("style-src 'self'", "style-src 'self' https://translate.googleapis.com https://www.gstatic.com"));
+  }
   if (headers.get("Content-Type")?.includes("text/html") && !headers.has("Cache-Control")) {
     headers.set("Cache-Control", "public, max-age=0, must-revalidate");
   }

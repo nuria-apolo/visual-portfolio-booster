@@ -14,7 +14,7 @@ const menu = [
 export function PortfolioNavigation({ pathname }: { pathname: string }) {
   return (
     <header className="portfolio-top">
-      <a aria-label="srtaserifa, inicio" className="portfolio-signature" href="/">
+      <a aria-label="srtaserifa, inicio" translate="no" className="portfolio-signature notranslate" href="/">
         <span>srtaserifa</span>
         <svg viewBox="0 0 40 40" aria-hidden="true">
           {Array.from({ length: 8 }, (_, i) => (
@@ -60,7 +60,7 @@ function MadridClock() {
   }, []);
   return (
     <span>
-      Madrid, España · <time>{time || "--:--"}</time>
+      Madrid, España · <time translate="no" className="notranslate">{time || "--:--"}</time>
     </span>
   );
 }
