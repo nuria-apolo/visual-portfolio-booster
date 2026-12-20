@@ -1,6 +1,7 @@
 /* Shared layout for the portfolio and its case studies. */
 body:has(.portfolio-shell) {
   --portfolio-canvas: #f0f0f0;
+  --portfolio-pill: #f5f5f5;
   --portfolio-line: rgb(23 23 23 / 9%);
   --portfolio-gap: clamp(9px, 1.15vw, 16px);
   --portfolio-gutter: clamp(11px, 2.15vw, 30px);
@@ -807,7 +808,7 @@ body:has(.portfolio-shell) {
 }
 .compact-row > a img {transform: scale(1.45)}
 .compact-row:first-child .footer-sections a {
-  background: #f5f5f5;
+  background: var(--portfolio-pill);
   font-weight: 500;
   padding: 8px 14px;
   border-radius: 14px;
@@ -1241,7 +1242,7 @@ body:has(.portfolio-shell) {
   display:grid;gap:12px;margin:12px 0 0;width:100%;max-width:none;
 }
 .portfolio-shell main :is(.about-faq-list,.service-faq-list,.article-faq-list) > :is(article,details) {
-  background:#f8f8f8;border:none;box-shadow:none;border-radius:clamp(18px,2vw,30px);
+  background:var(--portfolio-pill);border:none;box-shadow:none;border-radius:clamp(18px,2vw,30px);
 }
 .portfolio-shell main :is(.about-faq-list,.service-faq-list,.article-faq-list) > :is(.is-open,[open]) {background:white}
 .portfolio-shell main :is(.service-faq,.about-faq,.article-faq) :is(summary,.about-faq-trigger) {
