@@ -228,6 +228,11 @@
 .ks-art {
   --accent: #f5e1c9;
 }
+.ks-blind > figure img,
+.ks-blind .ks-pair figure img {
+  aspect-ratio: auto 1500 / 1060;
+}
+
 .ks-blind {
   --accent: #e0e5f6;
 }

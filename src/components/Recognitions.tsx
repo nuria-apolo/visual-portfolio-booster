@@ -137,7 +137,13 @@ export function Recognitions() {
               {group.links.map((item) => (
                 <li key={item.label}>
                   {"href" in item ? (
-                    <a href={item.href}>
+                    <a
+                      href={item.href}
+                      {...(/^https?:/.test(item.href) && {
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                      })}
+                    >
                       {item.label}
                       <span aria-hidden="true">↗</span>
                     </a>
