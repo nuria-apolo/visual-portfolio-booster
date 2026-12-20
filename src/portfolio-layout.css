@@ -1776,11 +1776,14 @@ body:has(.book-note[open]) {overflow:hidden}
 }
 .article-page .article-hero {
   display:grid;
-  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);
   gap:var(--portfolio-gap);
   max-width:none;
   padding:0;
   margin-bottom:var(--portfolio-gap);
+}
+@media (width > 850px) {
+  .article-hero > .article-intro {order:1}
 }
 .article-intro {display:flex;flex-direction:column;justify-content:center;align-items:start;gap:22px}
 .article-intro .pick-meta span,.article-page .article-aside {background:var(--portfolio-canvas)}
