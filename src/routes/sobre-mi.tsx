@@ -1,3 +1,5 @@
+import tactile from "@/assets/blind-words-case/blind-08-retouched.webp";
+import portrait from "@/assets/portrait-nuria-drawing-small.jpg";
 import { BioBooks } from "@/components/BioBooks";
 import { BioPhotos } from "@/components/BioPhotos";
 import museIcon from "@/assets/muse-badge.png";
@@ -334,6 +336,37 @@ function AboutPage() {
         </section>
         <BioPhotos />
         <BioBooks />
+        <section className="project-decisions" aria-labelledby="decisions-title">
+          <header>
+            <h2 id="decisions-title">Tres proyectos, tres decisiones<br /> que cambian <mark>cómo los usamos.</mark></h2>
+            <a href="/proyectos#projects-selected-title">Ver los casos ↗</a>
+          </header>
+          <div className="decision-grid">
+            <a className="decision-photo" href="/proyectos/blind-words">
+              <img src={tactile} alt="Detalle de una tarjeta táctil de Blind Words" />
+              <span>Blind Words ↗</span>
+              <div>
+                <h3>Leer con las manos</h3>
+                <p>Probé distintos relieves para que las letras y el braille compartieran el mismo papel.</p>
+              </div>
+            </a>
+            <a className="decision-story" href="/proyectos/karma-financiero">
+              <h3>Compartir piso y salir de viaje son dos formas distintas de repartir gastos.</h3>
+              <p>En Karma, cada grupo tiene su propio espacio. Así puedes cambiar con quién compartes los gastos y cómo los repartes.</p>
+              <span><img src={portrait} alt="" />Núria López · Diseño de producto</span>
+              <strong>Karma Financiero ↗</strong>
+            </a>
+            <a className="decision-art" href="/proyectos/aprende-historia-del-arte">
+              <span>Aprende Historia del Arte ↗</span>
+              <h3>2 formas de empezar</h3>
+              <p>Puedes entrar por una época o por ese cuadro que te hizo parar en el museo.</p>
+            </a>
+            <div className="decision-tags">
+              {["Accesibilidad", "Tipografía", "UX", "Producto", "Contenidos", "Educación"].map(tag => <span key={tag}>{tag}</span>)}
+            </div>
+          </div>
+        </section>
+
         <section className="about-faq" aria-labelledby="about-faq-title">
           <div className="about-faq-header">
             <p className="editorial-kicker">FAQ</p>

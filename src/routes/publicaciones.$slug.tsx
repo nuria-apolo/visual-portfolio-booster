@@ -1,3 +1,7 @@
+import { ArticleArt } from "@/components/ArticleArt";
+import { PostGrid, topicColor } from "@/components/PostGrid";
+import { articleFilters } from "@/data/blogFilters";
+import portrait from "@/assets/portrait-nuria-drawing-small.jpg";
 import { createFileRoute } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -21,6 +25,9 @@ function renderInlineLinks(text: string): ReactNode[] {
 }
 
 export const Route = createFileRoute("/publicaciones/$slug")({
+  validateSearch: (search): { categoria?: string } => ({
+    categoria: typeof search.categoria === "string" ? search.categoria : undefined,
+  }),
   head: ({ params }) => {
     const article = articleBySlug.get(params.slug);
     if (!article) return {};
@@ -137,6 +144,11 @@ export const Route = createFileRoute("/publicaciones/$slug")({
 
 function ArticlePage() {
   const { slug } = Route.useParams();
+  const { categoria } = Route.useSearch();
+  const filters = articleFilters[slug] ?? [];
+  const active = categoria && filters.includes(categoria) ? categoria : "";
+  const color = topicColor(active || filters[0]);
+  const blogUrl = active ? `/blog?categoria=${encodeURIComponent(active)}` : "/blog";
   const article = articleBySlug.get(slug);
   if (!article) return null;
 
@@ -151,37 +163,23 @@ function ArticlePage() {
       <main>
         <article className="article-page">
           <header className="article-hero">
-            <div className="article-meta">
-              <p className="editorial-kicker">
-                {article.category} · {article.readingTime}
-              </p>
+            <div className="article-intro">
               <nav className="book-breadcrumbs article-breadcrumbs" aria-label="Migas de pan">
                 <a href="/">Inicio</a>
                 <span aria-hidden="true">/</span>
-                <a href="/blog">Blog</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">{article.breadcrumbTitle ?? article.title}</span>
+                <a href={blogUrl}>Blog</a>
               </nav>
+              <div className="pick-meta">
+                <span><i className={color} />{article.category}</span>
+                <time dateTime={article.publishedAt}>
+                  {new Date(article.publishedAt).toLocaleDateString("es-ES", { dateStyle: "long", timeZone: "UTC" })}
+                </time>
+              </div>
+              <h1>{article.title}</h1>
+              <p className="article-excerpt">{article.excerpt}</p>
+              <a className="pick-author" href="/sobre-mi"><img src={portrait} alt="" />Núria López · {article.readingTime}</a>
             </div>
-            <h1>{article.title}</h1>
-            <p className="article-excerpt">{article.excerpt}</p>
-            <p className="article-byline">
-              Por Núria López ·{" "}
-              {new Date(`${article.publishedAt}T12:00:00`).toLocaleDateString("es-ES", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-            </p>
-            <figure className="article-hero-image">
-              <img
-                src={article.coverImage}
-                alt={article.coverAlt}
-                width={1672}
-                height={941}
-                fetchPriority="high"
-              />
-            </figure>
+            <ArticleArt article={article} color={color} />
           </header>
 
           <div className="article-layout">
@@ -241,19 +239,8 @@ function ArticlePage() {
           <section className="article-related" aria-labelledby="article-related-title">
             <p className="editorial-kicker">Seguir leyendo</p>
             <h2 id="article-related-title">Más sobre diseño, marca y sistemas</h2>
-            <div className="article-related-grid">
-              {relatedArticles.map((relatedArticle) => (
-                <a
-                  className="article-related-link"
-                  href={`/publicaciones/${relatedArticle.slug}`}
-                  key={relatedArticle.slug}
-                >
-                  <span>{relatedArticle.category}</span>
-                  <strong>{relatedArticle.title}</strong>
-                  <small>Leer artículo ↗</small>
-                </a>
-              ))}
-            </div>
+            <PostGrid selection={relatedArticles} topic="" tinted />
+            <a className="return-blog" href={blogUrl}>← Volver al blog</a>
           </section>
         </article>
       </main>

@@ -1,9 +1,8 @@
+import { NoteSignup, PostGrid, TopicFilters } from "@/components/PostGrid";
 import { useState } from "react";
 import { articleFilters } from "@/data/blogFilters";
 import { createFileRoute } from "@tanstack/react-router";
-import portraitNuria from "@/assets/portrait-nuria-drawing-small.jpg";
 import noteMark from "@/assets/note-mark.png";
-import { expertiseTags } from "@/data/expertise";
 import { SiteFooter } from "@/components/SiteFooter";
 import { articleBySlug, articles } from "@/data/articles";
 import { TREINTA_MILILITROS_KINDLE_URL } from "@/data/treinta-mililitros";
@@ -48,7 +47,6 @@ const highlights = [
 ].map(slug => articleBySlug.get(slug)!);
 
 const rankedArticles = [...highlights, ...articles.filter(article => !highlights.includes(article))];
-const postDate = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeZone: "UTC" });
 
 export const Route = createFileRoute("/publicaciones/")({
   head: () => ({
@@ -129,20 +127,7 @@ function PublicationsPage() {
               cuando todo empieza a mezclarse.
             </p>
           </div>
-          <aside className="posts-signup" aria-label="Suscripción a Note©">
-            <div className="posts-signature">
-              <img src={portraitNuria} alt="" />
-              <img src={noteMark} alt="" />
-              <span>Note©</span>
-            </div>
-            <p>¿Te envío mis próximas notas sobre diseño y tecnología?</p>
-            <form action="https://srtaserifa.substack.com/subscribe" method="get" target="_blank" rel="noreferrer">
-              <input type="email" name="email" autoComplete="email" required
-                placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" aria-describedby="note-confirm" />
-              <button type="submit">Suscribirme <span aria-hidden="true">↗</span></button>
-            </form>
-            <small id="note-confirm">Confirma tu suscripción en Substack.</small>
-          </aside>
+          <NoteSignup />
         </section>
         <section className="publication-layout posts-library" aria-label="Publicaciones y Note©">
           <div className="publication-books">
@@ -232,31 +217,8 @@ function PublicationsPage() {
             <h2 id="publication-topics-title">Escribo sobre</h2>
             <a href="/blog">Ver todo el blog ↗</a>
           </header>
-          <div className="posts-filters" role="group" aria-label="Filtrar artículos destacados por tema">
-            {expertiseTags.map(({label, color}) => (
-              <button type="button" key={label} aria-pressed={topic === label}
-                onClick={() => setTopic(topic === label ? "" : label)}>
-                <span aria-hidden="true" className={color} />{label}
-              </button>
-            ))}
-          </div>
-          <div className="posts-results" aria-live="polite">
-            {selection.map((article) => (
-              <a className="post-pick" key={article.slug} href={`/publicaciones/${article.slug}`}>
-                <div className="pick-art" style={{ backgroundImage: `url("${article.coverImage}")` }}>
-                  <img src={article.coverImage} alt={article.coverAlt} loading="lazy" />
-                </div>
-                <div className="pick-text">
-                  <div className="pick-meta">
-                    <span><i className={expertiseTags.find(tag => tag.label === (topic || articleFilters[article.slug]?.[0]))?.color} />{article.category}</span>
-                    <time dateTime={article.publishedAt}>{postDate.format(new Date(article.publishedAt))}</time>
-                  </div>
-                  <h3>{article.title}</h3>
-                  <div className="pick-author"><img src={portraitNuria} alt="" /> Núria López · {article.readingTime}</div>
-                </div>
-              </a>
-            ))}
-          </div>
+          <TopicFilters topic={topic} setTopic={setTopic} />
+          <PostGrid selection={selection} topic={topic} />
         </section>
       </main>
       <SiteFooter variant="floating" />

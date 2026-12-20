@@ -1,3 +1,4 @@
+import { NoteSignup, PostGrid, TopicFilters } from "@/components/PostGrid";
 import { articleFilters, blogFilters } from "@/data/blogFilters";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -16,7 +17,7 @@ const BLOG_TOPICS = [
   "IA, tecnología y criterio",
 ] as const;
 
-const ARTICLES_PER_PAGE = 6;
+const ARTICLES_PER_PAGE = 8;
 
 export const Route = createFileRoute("/blog")({
   validateSearch: (search): { categoria?: string } => ({
@@ -102,13 +103,14 @@ function BlogIndexPage() {
 
     return matchesFilter && matchesSearch;
   });
-  const featuredArticle = articles[0];
-  const hasActiveSearch = Boolean(searchQuery.trim() || activeFilter);
-  const archiveArticles = hasActiveSearch
-    ? visibleArticles
-    : visibleArticles.filter((article) => article.slug !== featuredArticle.slug);
-  const totalPages = Math.max(1, Math.ceil(archiveArticles.length / ARTICLES_PER_PAGE));
-  const paginatedArticles = archiveArticles.slice(
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+    const results = document.getElementById("blog-results");
+    results?.focus({ preventScroll: true });
+    results?.scrollIntoView({ block: "start" });
+  };
+  const totalPages = Math.max(1, Math.ceil(visibleArticles.length / ARTICLES_PER_PAGE));
+  const paginatedArticles = visibleArticles.slice(
     (currentPage - 1) * ARTICLES_PER_PAGE,
     currentPage * ARTICLES_PER_PAGE,
   );
@@ -120,174 +122,38 @@ function BlogIndexPage() {
   };
 
   return (
-    <div className="blog-index-page">
+    <div className="editorial-page blog-library">
       <main>
-        <section className="blog-index-hero">
-          <nav className="book-breadcrumbs" aria-label="Migas de pan">
-            <a href="/">Inicio</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Blog</span>
-          </nav>
-          <h1>Ideas para diseñar, pensar y construir.</h1>
-          <p>
-            Artículos sobre branding, producto digital, tecnología y los sistemas que ayudan a dar
-            forma a una marca con intención.
-          </p>
-          <div className="blog-index-explorer">
-            <form
-              className="blog-index-search"
-              role="search"
-              onSubmit={(event) => event.preventDefault()}
-            >
-              <label htmlFor="blog-search-input">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="6.5" />
-                  <path d="m16 16 4 4" />
-                </svg>
-                <input
-                  id="blog-search-input"
-                  type="search"
-                  aria-label="Buscar en los artículos"
-                  value={searchQuery}
-                  placeholder="Buscar artículos"
-                  onChange={(event) => {
-                    setSearchQuery(event.target.value);
-                    setCurrentPage(1);
-                  }}
-                />
-              </label>
-              {searchQuery ? (
-                <button
-                  className="blog-index-search-clear"
-                  type="button"
-                  aria-label="Limpiar búsqueda"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setCurrentPage(1);
-                  }}
-                >
-                  ×
-                </button>
-              ) : null}
-            </form>
-
-            <div className="blog-index-filters" aria-label="Filtrar artículos por tema">
-              <button
-                className={`blog-index-filter blog-index-filter-all ${activeFilter === null ? "is-active" : ""}`}
-                type="button"
-                aria-pressed={activeFilter === null}
-                onClick={() => {
-                  setActiveFilter(null);
-                  setCurrentPage(1);
-                }}
-              >
-                Todos
-              </button>
-              {blogFilters.map((filter) => {
-                const isActive = activeFilter === filter.label;
-                return (
-                  <button
-                    className={`blog-index-filter blog-index-filter-${filter.tone} ${isActive ? "is-active" : ""}`}
-                    type="button"
-                    aria-pressed={isActive}
-                    key={filter.label}
-                    onClick={() => {
-                      setActiveFilter(filter.label);
-                      setCurrentPage(1);
-                    }}
-                  >
-                    {filter.label}
-                  </button>
-                );
-              })}
-            </div>
+        <section className="editorial-hero posts-hero">
+          <div>
+            <nav className="book-breadcrumbs publications-breadcrumbs" aria-label="Migas de pan">
+              <a href="/">Inicio</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Blog</span>
+            </nav>
+            <h1>Ideas para diseñar,<br /> pensar y construir.</h1>
           </div>
+          <NoteSignup />
         </section>
-
-        {!hasActiveSearch ? (
-          <section className="blog-index-featured" aria-label="Lectura destacada">
-            <article className="blog-index-featured-main">
-              <a
-                className="blog-index-featured-image"
-                href={`/publicaciones/${featuredArticle.slug}`}
-              >
-                <img
-                  src={featuredArticle.coverImage}
-                  alt={featuredArticle.coverAlt}
-                  width={1200}
-                  height={630}
-                  decoding="async"
-                />
-              </a>
-              <div className="blog-index-featured-copy">
-                <p className="editorial-kicker">
-                  Lectura destacada · {featuredArticle.readingTime}
-                </p>
-                <h3>
-                  <a href={`/publicaciones/${featuredArticle.slug}`}>{featuredArticle.title}</a>
-                </h3>
-                <p>{featuredArticle.excerpt}</p>
-                <a
-                  className="blog-index-featured-link"
-                  href={`/publicaciones/${featuredArticle.slug}`}
-                >
-                  Leer artículo <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-          </section>
-        ) : null}
-
-        <section className="blog-index-archive" aria-label="Archivo de artículos">
-          <div className="blog-index-results-summary" aria-live="polite">
-            <p>
-              {archiveArticles.length} {archiveArticles.length === 1 ? "artículo" : "artículos"}
-              {hasActiveSearch
-                ? archiveArticles.length === 1
-                  ? " encontrado"
-                  : " encontrados"
-                : " en el archivo"}
-            </p>
-            {hasActiveSearch ? (
-              <button type="button" onClick={resetArchive}>
-                Limpiar filtros
-              </button>
-            ) : null}
+        <section className="blog-catalog" aria-label="Archivo de artículos">
+          <div className="blog-tools">
+            <TopicFilters topic={activeFilter ?? ""} setTopic={value => {
+              setActiveFilter(value || null);
+              setCurrentPage(1);
+            }} />
+            <input type="search" placeholder="Buscar" aria-label="Buscar artículos"
+              value={searchQuery} onChange={event => {
+                setSearchQuery(event.target.value);
+                setCurrentPage(1);
+              }} />
           </div>
-
-          {paginatedArticles.length > 0 ? (
-            <section className="blog-index-grid" aria-label="Artículos del blog">
-              {paginatedArticles.map((article) => (
-                <article className="blog-index-card" key={article.slug}>
-                  <a href={`/publicaciones/${article.slug}`} className="blog-index-image-link">
-                    <img
-                      src={article.coverImage}
-                      alt={article.coverAlt}
-                      width={1200}
-                      height={630}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </a>
-                  <div className="blog-index-card-copy">
-                    <p className="editorial-kicker">
-                      {article.category} · {article.readingTime}
-                    </p>
-                    <h3>
-                      <a href={`/publicaciones/${article.slug}`}>{article.title}</a>
-                    </h3>
-                    <p>{article.excerpt}</p>
-                    <a className="blog-index-read-link" href={`/publicaciones/${article.slug}`}>
-                      Leer artículo <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </section>
+          <p id="blog-results" className="sr-only" tabIndex={-1}>Artículos, página {currentPage}</p>
+          {paginatedArticles.length ? (
+            <PostGrid heading="h2" tinted selection={paginatedArticles} topic={activeFilter ?? ""} />
           ) : (
             <div className="blog-index-empty" role="status">
               <p className="editorial-kicker">Sin coincidencias</p>
-              <h3>No hay artículos que encajen con esta búsqueda.</h3>
+              <h2>No hay artículos que encajen con esta búsqueda.</h2>
               <p>Prueba otra palabra o vuelve a consultar el archivo completo.</p>
               <button type="button" onClick={resetArchive}>
                 Ver todos los artículos
@@ -295,13 +161,13 @@ function BlogIndexPage() {
             </div>
           )}
 
-          {totalPages > 1 ? (
+          {visibleArticles.length >= ARTICLES_PER_PAGE ? (
             <nav className="blog-index-pagination" aria-label="Paginación de artículos">
               <button
                 type="button"
                 aria-label="Página anterior"
                 disabled={currentPage === 1}
-                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                onClick={() => goToPage(currentPage - 1)}
               >
                 ←
               </button>
@@ -311,7 +177,7 @@ function BlogIndexPage() {
                   type="button"
                   aria-current={page === currentPage ? "page" : undefined}
                   key={page}
-                  onClick={() => setCurrentPage(page)}
+                  onClick={() => goToPage(page)}
                 >
                   {String(page).padStart(2, "0")}
                 </button>
@@ -320,7 +186,7 @@ function BlogIndexPage() {
                 type="button"
                 aria-label="Página siguiente"
                 disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                onClick={() => goToPage(currentPage + 1)}
               >
                 →
               </button>

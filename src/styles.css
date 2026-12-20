@@ -3285,7 +3285,7 @@ body:has(.construction-page) {
   text-align: center;
 }
 
-.blog-index-empty h3 {
+.blog-index-empty h2 {
   max-width: 36rem;
   margin-top: 1rem;
   font-family: var(--font-display);
@@ -8642,72 +8642,74 @@ textarea,
   cursor: text;
 }
 
-/* Editorial type scale: desktop baseline. Design values are treated as CSS px. */
-body {
-  font-size: 16px;
-  line-height: 1.4;
-}
+/* Shared editorial scale. Layered overrides keep type independent of the
+   specificity of the legacy page styles, including their important rules. */
+@layer editorial-type {
+  :root {
+    --type-h1: 3.625rem;
+    --type-h2: 2.125rem;
+    --type-h3: 1.875rem;
+    --type-h4: 1.625rem;
+    --type-action: 1.125rem;
+    --type-body: 1rem;
+    --type-label: .875rem;
+  }
 
-h1,
-h1[class] {
-  font-family: var(--font-display);
-  font-size: 58px !important;
-  font-weight: 400 !important;
-  line-height: 1 !important;
-}
+  @media (max-width: 720px) {
+    :root {
+      --type-h1: clamp(2.25rem, 11vw, 2.875rem);
+      --type-h2: clamp(1.625rem, 7.5vw, 1.875rem);
+      --type-h3: 1.5rem;
+      --type-h4: 1.375rem;
+      --type-action: 1rem;
+    }
+  }
 
-h2,
-h2[class] {
-  font-family: var(--font-sans);
-  font-size: 38px !important;
-  font-weight: 400 !important;
-  line-height: 1.2 !important;
-}
-
-h3,
-h3[class] {
-  font-family: var(--font-sans);
-  font-size: 30px !important;
-  font-weight: 400 !important;
-  line-height: 1.2 !important;
-}
-
-h4,
-h4[class] {
-  font-family: var(--font-sans);
-  font-size: 26px !important;
-  font-weight: 400 !important;
-  line-height: 1.2 !important;
-}
-
-.book-breadcrumbs,
-.case-study-breadcrumb,
-.karma-breadcrumb {
-  font-family: var(--font-sans);
-  color: #828282;
-  font-size: 14px !important;
-  line-height: 1.4 !important;
-  text-transform: uppercase;
-}
-
-h2.editorial-kicker,
-.editorial-kicker,
-.editorial-section-label {
-  font-family: var(--font-sans);
-  font-size: 16px !important;
-  line-height: 1.4 !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-h2.editorial-kicker {
-  color: #828282 !important;
-}
-
-.article-meta .editorial-kicker {
-  color: #828282 !important;
-  font-size: 14px !important;
-  line-height: 1.4 !important;
+  body {font:400 var(--type-body)/1.4 var(--font-sans)}
+  :where(h1,h2,h3,h4,.case-title) {
+    overflow-wrap:anywhere;
+    letter-spacing:-.03em !important;
+  }
+  :where(h1) {font:400 var(--type-h1)/1 var(--font-display) !important}
+  :where(h2) {font:500 var(--type-h2)/1.2 var(--font-sans) !important}
+  :where(h3,.case-title) {font:500 var(--type-h3)/1.2 var(--font-sans) !important}
+  :where(h4) {font:400 var(--type-h4)/1.2 var(--font-sans) !important}
+  :where(main p, .construction-body, .compact-copy, .decision-grid p,
+    .recognitions article li, .article-section li, .editorial-prose li) {
+    font-family:var(--font-sans) !important;
+    font-size:var(--type-body) !important;
+    line-height:1.4 !important;
+  }
+  :where(.selected-copy > p) {font:500 var(--type-h2)/1.2 var(--font-sans) !important}
+  :where(.portfolio-top nav a, .footer-sections a, .site-float-menu-link,
+    .about-hero-button, .project-button, .role-projects-more, .article-aside-button,
+    .karma-project-link, .note-panel-subscribe, .posts-signup button, .selected-link,
+    .posts-picks header a, .project-decisions header a, .return-blog, .book-action,
+    .service-cta a, .blog-index-guide-links a, main a.rounded-full,
+    .ks-facts a, .ks-question a, .ks-next a, .ks-switch button, .citizen-article-cta,
+    .cuerpos-article-actions a, .services-area-pill, .portfolio-project-back,
+    .posts-filters button, .blog-index-empty button, .projects-archive-filters button) {
+    font:400 var(--type-action)/1.4 var(--font-sans) !important;
+  }
+  :where(.book-breadcrumbs, .case-study-breadcrumb, .karma-breadcrumb,
+    .editorial-kicker, .editorial-section-label, .case-study-kicker, .case-study-section-label,
+    .ks-facts dt, .legal-kicker, .not-found-kicker, .citizen-article-kicker, .project-eyebrow,
+    .cases-kicker, .home-blog header > a, .bio-story section > span, .bio-photos > span,
+    .note-panel-kicker, #books-title, #publication-topics-title, #recognitions-title,
+    #projects-selected-title, .selected-copy > h3) {
+    font:400 var(--type-label)/1.4 var(--font-sans) !important;
+    text-transform:uppercase !important;
+    letter-spacing:normal !important;
+    color:#828282 !important;
+  }
+  :where(.book-breadcrumbs,.case-study-breadcrumb,.karma-breadcrumb) :is(a,span) {
+    font:inherit !important;
+    color:inherit !important;
+  }
+  .blog-index-guide-intro .editorial-kicker {color:#bdbdbd !important}
+  @media(max-width:400px) {
+    .portfolio-top nav a {font-size:clamp(.8125rem,4vw,1rem) !important}
+  }
 }
 
 .site-float-menu-link,
@@ -8753,46 +8755,6 @@ h2.editorial-kicker {
 }
 
 @media (max-width: 720px) {
-  h1,
-  h1[class] {
-    font-size: 46px !important;
-    line-height: 1.05 !important;
-  }
-
-  h2,
-  h2[class] {
-    font-size: 30px !important;
-    line-height: 1.2 !important;
-  }
-
-  h3,
-  h3[class] {
-    font-size: 24px !important;
-    line-height: 1.2 !important;
-  }
-
-  h4,
-  h4[class] {
-    font-size: 22px !important;
-    line-height: 1.2 !important;
-  }
-
-  .site-footer h2 {
-    font-size: 16px !important;
-  }
-
-  .book-breadcrumbs,
-  .case-study-breadcrumb,
-  .karma-breadcrumb {
-    font-size: 14px !important;
-  }
-
-  h2.editorial-kicker,
-  .editorial-kicker,
-  .editorial-section-label {
-    font-size: 14px !important;
-  }
-
   .site-float-menu-link,
   .about-hero-button,
   .project-button,

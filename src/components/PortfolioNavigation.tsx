@@ -167,7 +167,11 @@ export function FeaturedProjectCards() {
                   <span className="case-ai"><span aria-hidden="true">✦</span> Proyecto con IA</span>
                 )}
               </div>
-              <h4>{project.title}</h4>
+              {i < cases.length ? (
+                <h3 className="case-title">{project.title}</h3>
+              ) : (
+                <div className="case-title">{project.title}</div>
+              )}
               <p>{project.category}</p>
             </a>
           ))}
