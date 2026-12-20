@@ -1,4 +1,7 @@
+import { useState } from "react";
+import { articleFilters } from "@/data/blogFilters";
 import { createFileRoute } from "@tanstack/react-router";
+import portraitNuria from "@/assets/portrait-nuria-drawing-small.jpg";
 import noteMark from "@/assets/note-mark.png";
 import { expertiseTags } from "@/data/expertise";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -37,50 +40,14 @@ const notePosts = [
   },
 ] as const;
 
-const editorialPaths = [
-  {
-    label: "Estrategia de marca",
-    title: "Elegir una dirección antes de diseñar",
-    criterion:
-      "Posicionamiento, relato y criterios para que la marca tome decisiones con una dirección reconocible.",
-    articleSlugs: [
-      "posicionamiento-de-marca",
-      "una-marca-digital-necesita-reglas-no-aplicaciones",
-      "branding-y-producto-deberian-hablar-mas",
-    ],
-    serviceHref: "/branding-estrategico",
-    serviceLabel: "Branding estratégico",
-  },
-  {
-    label: "Sistemas de marca y producto",
-    title: "Convertir la intención en reglas compartidas",
-    criterion:
-      "Identidad digital, componentes y comportamientos que ayudan a sostener una experiencia coherente.",
-    articleSlugs: [
-      "del-brand-system-al-design-system",
-      "una-interfaz-tambien-es-branding",
-      "disenar-sistemas-no-pantallas",
-    ],
-    serviceHref: "/consultoria-de-diseno",
-    serviceLabel: "Consultoría de diseño",
-  },
-  {
-    label: "IA, tecnología y criterio",
-    title: "Usar la tecnología cuando mejora una decisión",
-    criterion:
-      "IA aplicada al trabajo de diseño para investigar, explorar y construir sin perder contexto ni responsabilidad.",
-    articleSlugs: ["que-es-inteligencia-artificial", "que-cambia-la-ia-en-el-trabajo-de-diseno"],
-    serviceHref: "/consultoria-inteligencia-artificial",
-    serviceLabel: "Consultoría de IA",
-  },
-] as const;
+const highlights = [
+  "que-cambia-la-ia-en-el-trabajo-de-diseno",
+  "del-brand-system-al-design-system",
+  "posicionamiento-de-marca",
+].map(slug => articleBySlug.get(slug)!);
 
-const editorialPathCards = editorialPaths.map((path) => ({
-  ...path,
-  featuredArticles: path.articleSlugs
-    .map((slug) => articleBySlug.get(slug))
-    .filter((article): article is (typeof articles)[number] => Boolean(article)),
-}));
+const rankedArticles = [...highlights, ...articles.filter(article => !highlights.includes(article))];
+const postDate = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeZone: "UTC" });
 
 export const Route = createFileRoute("/publicaciones/")({
   head: () => ({
@@ -109,7 +76,7 @@ export const Route = createFileRoute("/publicaciones/")({
           inLanguage: "es-ES",
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: articles.map((article, index) => ({
+            itemListElement: highlights.map((article, index) => ({
               "@type": "ListItem",
               position: index + 1,
               url: `https://srtaserifa.es/publicaciones/${article.slug}`,
@@ -140,24 +107,45 @@ export const Route = createFileRoute("/publicaciones/")({
 });
 
 function PublicationsPage() {
+  const [topic, setTopic] = useState("");
+  const selection = topic
+    ? rankedArticles.filter(article => articleFilters[article.slug]?.includes(topic)).slice(0, 3)
+    : highlights;
+
   return (
     <div className="editorial-page">
       <main>
-        <section className="editorial-hero">
-          <nav className="book-breadcrumbs publications-breadcrumbs" aria-label="Migas de pan">
-            <a href="/">Inicio</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Publicaciones</span>
-          </nav>
-          <h1>Lo que escribo y comparto.</h1>
-          <p className="publication-hero-body">
-            Escribo sobre diseño, marca, producto digital, tecnología y los sistemas que aparecen
-            cuando todo empieza a mezclarse.
-          </p>
+        <section className="editorial-hero posts-hero">
+          <div>
+            <nav className="book-breadcrumbs publications-breadcrumbs" aria-label="Migas de pan">
+              <a href="/">Inicio</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Publicaciones</span>
+            </nav>
+            <h1>Lo que escribo y comparto.</h1>
+            <p className="publication-hero-body">
+              Escribo sobre diseño, marca, producto digital, tecnología y los sistemas que aparecen
+              cuando todo empieza a mezclarse.
+            </p>
+          </div>
+          <aside className="posts-signup" aria-label="Suscripción a Note©">
+            <div className="posts-signature">
+              <img src={portraitNuria} alt="" />
+              <img src={noteMark} alt="" />
+              <span>Note©</span>
+            </div>
+            <p>¿Te envío mis próximas notas sobre diseño y tecnología?</p>
+            <form action="https://srtaserifa.substack.com/subscribe" method="get" target="_blank" rel="noreferrer">
+              <input type="email" name="email" autoComplete="email" required
+                placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" aria-describedby="note-confirm" />
+              <button type="submit">Suscribirme <span aria-hidden="true">↗</span></button>
+            </form>
+            <small id="note-confirm">Confirma tu suscripción en Substack.</small>
+          </aside>
         </section>
-        <section className="publication-layout" aria-label="Publicaciones y Note©">
+        <section className="publication-layout posts-library" aria-label="Publicaciones y Note©">
           <div className="publication-books">
-            <p className="editorial-kicker publication-section-kicker">Libros</p>
+            <p className="editorial-kicker publication-section-kicker">Mis publicaciones</p>
             <div className="publication-grid">
               <article className="publication-card">
                 <a href="/publicaciones/treinta-mililitros" className="publication-card-cover-link">
@@ -172,21 +160,7 @@ function PublicationsPage() {
                     </span>
                   </span>
                 </a>
-                <div className="publication-card-meta">
-                  <div>
-                    <p className="editorial-kicker">Disponible en Kindle</p>
-                    <h2>Treinta mililitros</h2>
-                    <a
-                      className="publication-path-service"
-                      href={TREINTA_MILILITROS_KINDLE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Comprar Treinta mililitros en Amazon (edición Kindle)"
-                    >
-                      Comprar en Amazon <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </div>
+                <a className="book-action" href={TREINTA_MILILITROS_KINDLE_URL} target="_blank" rel="noreferrer">Comprar en Kindle ↗</a>
               </article>
 
               <article className="publication-card">
@@ -202,12 +176,7 @@ function PublicationsPage() {
                     </span>
                   </span>
                 </div>
-                <div className="publication-card-meta">
-                  <div>
-                    <p className="editorial-kicker">Próximamente en Amazon</p>
-                    <h2>Diseñar con inteligencia artificial</h2>
-                  </div>
-                </div>
+                <span className="book-action">Próximamente</span>
               </article>
             </div>
           </div>
@@ -232,76 +201,61 @@ function PublicationsPage() {
               diseño se escribe y se piensa. Porque escribir también es diseñar: ordenar el
               pensamiento, traducir lo invisible, dar forma a lo que aún no existe.
             </p>
-            <a
-              className="note-panel-subscribe"
-              href="https://srtaserifa.substack.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Suscribirme a Note© <span aria-hidden="true">↗</span>
-            </a>
-            <p className="note-panel-kicker publication-notes-kicker">Últimas notas</p>
-            <div className="note-panel-list">
-              {notePosts.map((post) => (
-                <a
-                  key={post.title}
-                  href={post.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="note-panel-row"
-                >
-                  <span>{post.issue}</span>
-                  <span className="note-panel-row-copy">
-                    <strong>{post.title}</strong>
-                    <small>{post.subtitle}</small>
-                  </span>
-                  <time className="note-panel-date" dateTime={post.dateTime}>
-                    {post.date}
-                  </time>
-                </a>
-              ))}
+            <div className="latest-notes">
+              <p className="note-panel-kicker publication-notes-kicker">Últimas notas</p>
+              <div className="note-panel-list">
+                {notePosts.map((post) => (
+                  <a
+                    key={post.title}
+                    href={post.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="note-panel-row"
+                  >
+                    <span>{post.issue}</span>
+                    <span className="note-panel-row-copy">
+                      <strong>{post.title}</strong>
+                      <small>{post.subtitle}</small>
+                    </span>
+                    <time className="note-panel-date" dateTime={post.dateTime}>
+                      {post.date}
+                    </time>
+                  </a>
+                ))}
+              </div>
             </div>
           </aside>
         </section>
-        <section className="publication-topics" aria-labelledby="publication-topics-title">
-          <h2 id="publication-topics-title" className="editorial-kicker">
-            Escribo sobre
-          </h2>
-          <div className="publication-topics-tags" aria-label="Temas de las publicaciones">
-            {expertiseTags.map((tag) => (
-              <span
-                className={`construction-tag-inner expertise-pill ${tag.color}`}
-                key={tag.label}
-              >
-                {tag.label}
-              </span>
+        <section className="posts-picks" aria-labelledby="publication-topics-title">
+          <header>
+            <h2 id="publication-topics-title">Escribo sobre</h2>
+            <a href="/blog">Ver todo el blog ↗</a>
+          </header>
+          <div className="posts-filters" role="group" aria-label="Filtrar artículos destacados por tema">
+            {expertiseTags.map(({label, color}) => (
+              <button type="button" key={label} aria-pressed={topic === label}
+                onClick={() => setTopic(topic === label ? "" : label)}>
+                <span aria-hidden="true" className={color} />{label}
+              </button>
             ))}
           </div>
-          <div className="publication-paths" aria-label="Recorridos de lectura por tema">
-            {editorialPathCards.map((path) => (
-              <article className="publication-path-card" key={path.label}>
-                <div className="publication-path-summary">
-                  <p className="editorial-kicker">{path.label}</p>
-                  <h3>{path.title}</h3>
-                  <p>{path.criterion}</p>
+          <div className="posts-results" aria-live="polite">
+            {selection.map((article, index) => (
+              <a className="post-pick" key={article.slug} href={`/publicaciones/${article.slug}`}>
+                <div className="pick-art">
+                  <img src={article.coverImage} alt={article.coverAlt} loading="lazy" />
                 </div>
-                <ul>
-                  {path.featuredArticles.map((article) => (
-                    <li key={article.slug}>
-                      <a href={`/publicaciones/${article.slug}`}>
-                        <span>
-                          {article.title}
-                          <small>Artículo · {article.readingTime}</small>
-                        </span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <a className="publication-path-service" href={path.serviceHref}>
-                  {path.serviceLabel} <span aria-hidden="true">↗</span>
-                </a>
-              </article>
+                <div className="pick-text">
+                  <div className="pick-meta">
+                    <span><i className={expertiseTags.find(tag => tag.label === (topic || articleFilters[article.slug]?.[0]))?.color} />{article.category}</span>
+                    <time dateTime={article.publishedAt}>{postDate.format(new Date(article.publishedAt))}</time>
+                  </div>
+                  <h3>{article.title}</h3>
+                  {index === 0 && <p>{article.excerpt}</p>}
+                  <div className="pick-author"><img src={portraitNuria} alt="" /> Núria López · {article.readingTime}</div>
+                  <small>{articleFilters[article.slug]?.map(label => `{\u00a0${label}\u00a0}`).join(" ")}</small>
+                </div>
+              </a>
             ))}
           </div>
         </section>
