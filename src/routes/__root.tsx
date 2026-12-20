@@ -8,7 +8,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -192,6 +192,20 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const shell = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = shell.current!;
+    let previous = Math.max(0, window.scrollY);
+    node.removeAttribute("data-scrolling-down");
+    const onScroll = () => {
+      const current = Math.max(0, window.scrollY);
+      if (current === previous) return;
+      node.toggleAttribute("data-scrolling-down", current > previous);
+      previous = current;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
   const isProject = /^\/proyectos\/[^/]+/.test(pathname) &&
     !["/proyectos/karma-financiero", "/proyectos/aprende-historia-del-arte", "/proyectos/blind-words"].includes(pathname);
 
@@ -201,7 +215,7 @@ function RootComponent() {
       <a className="skip-link" href="#main-content">
         Saltar al contenido
       </a>
-      <div className="portfolio-shell">
+      <div className="portfolio-shell" ref={shell}>
         <PortfolioNavigation pathname={pathname} />
         <div className={isProject ? "portfolio-reader" : undefined}>
           {isProject && <PortfolioProjectNavigation pathname={pathname} />}

@@ -44,6 +44,7 @@ const highlights = [
   "que-cambia-la-ia-en-el-trabajo-de-diseno",
   "del-brand-system-al-design-system",
   "posicionamiento-de-marca",
+  "disenar-sistemas-no-pantallas",
 ].map(slug => articleBySlug.get(slug)!);
 
 const rankedArticles = [...highlights, ...articles.filter(article => !highlights.includes(article))];
@@ -109,7 +110,7 @@ export const Route = createFileRoute("/publicaciones/")({
 function PublicationsPage() {
   const [topic, setTopic] = useState("");
   const selection = topic
-    ? rankedArticles.filter(article => articleFilters[article.slug]?.includes(topic)).slice(0, 3)
+    ? rankedArticles.filter(article => articleFilters[article.slug]?.includes(topic)).slice(0, highlights.length)
     : highlights;
 
   return (
@@ -240,9 +241,9 @@ function PublicationsPage() {
             ))}
           </div>
           <div className="posts-results" aria-live="polite">
-            {selection.map((article, index) => (
+            {selection.map((article) => (
               <a className="post-pick" key={article.slug} href={`/publicaciones/${article.slug}`}>
-                <div className="pick-art">
+                <div className="pick-art" style={{ backgroundImage: `url("${article.coverImage}")` }}>
                   <img src={article.coverImage} alt={article.coverAlt} loading="lazy" />
                 </div>
                 <div className="pick-text">
@@ -251,9 +252,7 @@ function PublicationsPage() {
                     <time dateTime={article.publishedAt}>{postDate.format(new Date(article.publishedAt))}</time>
                   </div>
                   <h3>{article.title}</h3>
-                  {index === 0 && <p>{article.excerpt}</p>}
                   <div className="pick-author"><img src={portraitNuria} alt="" /> Núria López · {article.readingTime}</div>
-                  <small>{articleFilters[article.slug]?.map(label => `{\u00a0${label}\u00a0}`).join(" ")}</small>
                 </div>
               </a>
             ))}

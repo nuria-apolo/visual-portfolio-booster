@@ -811,6 +811,7 @@ body:has(.portfolio-shell) {
 }
 .compact-row > a img {transform: scale(1.45)}
 .compact-row:first-child .footer-sections a {
+  text-decoration: none;
   background: var(--portfolio-pill);
   font-weight: 500;
   padding: 8px 14px;
@@ -1346,6 +1347,24 @@ body:has(.book-note[open]) {overflow:hidden}
   .book-spine::after {content:"";position:absolute;inset:99% 0 auto;height:2.2cqw;background:inherit}
 }
 
+/* Difumina el contenido en el hueco superior del menú de escritorio. */
+@media screen and (min-width: 681px) and (forced-colors: none) {
+  .portfolio-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: calc(var(--portfolio-gap) + 44px);
+    opacity: 0;
+    z-index: 30;
+    pointer-events: none;
+    background: linear-gradient(to bottom, white var(--portfolio-gap), transparent);
+  }
+  .portfolio-shell[data-scrolling-down]::before {opacity:1}
+  @media (prefers-reduced-motion:no-preference) {
+    .portfolio-shell::before {transition:opacity .16s ease}
+  }
+}
+
 /* Degradado inferior fijo, por debajo de la navegación flotante. */
 @media screen and (forced-colors: none) {
   .portfolio-shell::after {
@@ -1645,9 +1664,18 @@ body:has(.book-note[open]) {overflow:hidden}
 .posts-filters button[aria-pressed=false]:hover {background:#ebebed}
 .posts-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .post-pick {display:grid;grid-template-columns:44% 1fr;background:#f7f7f7;border-radius:16px;overflow:hidden;text-decoration:none}
-.post-pick:first-child {grid-column:1/-1;grid-template-columns:calc(22% - 3.52px) 1fr}
 .pick-art {position:relative;overflow:hidden;border-radius:16px;min-height:100%;aspect-ratio:1;width:100%}
-.pick-art img {position:absolute;width:100%;height:100%;object-fit:cover}
+/* Extend the cover’s upper and lower edges around the uncropped artwork. */
+.pick-art::before,.pick-art::after {
+  content:"";
+  position:absolute;
+  inset:-5px;
+  background-image:inherit;
+  background-size:100% 2000%;
+  filter:blur(3px);
+}
+.pick-art::after {background-position:bottom;clip-path:inset(50% 0 0)}
+.pick-art img {position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain}
 .pick-meta {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .pick-meta span {background:white;border-radius:16px;display:flex;align-items:center;gap:7px;padding:8px 11px;font-size:12px}
 .pick-meta time {white-space:nowrap}
@@ -1655,18 +1683,15 @@ body:has(.book-note[open]) {overflow:hidden}
 .pick-text {padding:clamp(16px,1.6vw,28px);display:flex;flex-direction:column;gap:14px;align-items:start}
 .pick-text time,.pick-author {color:#626262;font-size:13px}
 .post-pick .pick-text h3 {font:500 clamp(20px,1.65vw,26px)/1.18 var(--font-sans)!important;letter-spacing:-.035em!important;margin:0}
-.post-pick:first-child .pick-text h3 {font-size:clamp(24px,2.2vw,36px)!important}
-.pick-text p {max-width:70ch;margin:0}
 .pick-author {display:flex;align-items:center;gap:8px}
 .pick-author img {width:28px;height:28px;border-radius:50%}
-.pick-text small {font-size:12px;line-height:1.6}
 @media (prefers-reduced-motion:no-preference) {
   .pick-art img {transition:transform .4s}
-  .post-pick:is(:hover,:focus-visible) .pick-art img {transform:scale(1.05)}
+  .post-pick:is(:hover,:focus-visible) .pick-art img {transform:scale(1.015)}
 }
 @media(max-width:1000px){
   .portfolio-shell .editorial-page main > .posts-library,.posts-results {grid-template-columns:1fr}
-  .post-pick,.post-pick:first-child {grid-template-columns:36% 1fr}
+  .post-pick {grid-template-columns:36% 1fr}
 }
 @media(max-width:620px){
   .posts-library .publication-grid {width:100%;padding-bottom:0}
@@ -1675,6 +1700,6 @@ body:has(.book-note[open]) {overflow:hidden}
   .posts-filters button {padding:0 10px;font-size:14px}
   .posts-picks header {flex-wrap:wrap;gap:8px}
   .posts-picks header a {padding:0 13px;font-size:13px}
-  .post-pick,.post-pick:first-child {grid-template-columns:1fr}
+  .post-pick {grid-template-columns:1fr}
   .pick-art {aspect-ratio:1.65}
 }
