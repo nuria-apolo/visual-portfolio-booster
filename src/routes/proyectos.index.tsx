@@ -1,3 +1,5 @@
+import karmaLaptop from "@/assets/karma-hero-photo-lima.png";
+import blindKiosk from "@/assets/blind-words-case/blind-once-kiosk-concept.jpg";
 import karmaHome from "@/assets/karma-home.jpg";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -18,13 +20,24 @@ import bocapalo from "@/assets/bocapalo-identidad-2016.png";
 import yorokobuBlindWords from "@/assets/yorokobu-blind-words-portada-2019.jpg";
 import davidGrabe from "@/assets/david-grabe-portada-2020.png";
 import { personalProjects } from "@/data/featured-projects";
-import { expertiseTags } from "@/data/expertise";
+
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
 const TITLE = "Proyectos de UX, producto digital y marca | Srtaserifa";
 const DESCRIPTION =
   "Casos de diseño de producto, experiencia de usuario y accesibilidad de Núria López, junto a un archivo de proyectos de identidad, marca y diseño editorial.";
+
+const workAreas = [
+  ["Estrategia", "#faca42", "/branding-estrategico"],
+  ["Sistemas", "#f5f5f5", "/diseno-imagen-corporativa"],
+  ["IA", "#d5f380", "/consultoria-inteligencia-artificial"],
+  ["Branding", "#f58258", "/branding-estrategico"],
+  ["Marca", "#78d8a8", "/diseno-imagen-corporativa"],
+  ["Dirección", "#edbadc", "/consultoria-de-diseno"],
+  ["Identidad", "#c5b2fb", "/diseno-imagen-corporativa"],
+  ["Producto", "#9dceff", "/desarrollo-web-empresas#diseno-ux"],
+] as const;
 
 const heroPanels = [
   { title: "Blind Words", image: personalProjects.find(p => p.title === "Blind Words")!.image },
@@ -316,45 +329,31 @@ function ProjectsPage() {
             </div>
           </header>
 
-          <section aria-labelledby="projects-selected-title" className="projects-grid-section">
-            <div className="projects-gallery-heading">
-              <h2 id="projects-selected-title">CASOS SELECCIONADOS</h2>
-            </div>
-            <div className="projects-project-rail">
-              <div className="projects-project-stack">
-                {personalProjects.map((project, index) => (
-                  <article
-                    key={project.num}
-                    id={`proyecto-${project.num}`}
-                    className={`projects-project-card ${index === 0 ? "projects-project-card-featured" : ""}`}
-                  >
-                    <a
-                      href={project.href}
-                      className={`projects-project-media group ${project.isIcon ? "project-icon-media" : ""} ${project.title === "Karma Financiero" ? "project-karma-media" : ""} ${project.title === "Aprende Historia del Arte" ? "project-aprende-media" : ""} ${project.title === "Blind Words" ? "project-blind-media" : ""}`}
-                      aria-label={`Ver proyecto: ${project.title}`}
-                    >
-                      <img
-                        src={project.image}
-                        alt={project.alt}
-                        loading={index === 0 ? "eager" : "lazy"}
-                      />
-                    </a>
-                    <div className="projects-project-copy">
-                      <span className="project-eyebrow">{project.category}</span>
-                      <h2>{project.title}</h2>
-                      <div className="project-featured-description">
-                        {project.copy.map((paragraph) => (
-                          <p key={paragraph}>{paragraph}</p>
-                        ))}
-                      </div>
-                      <a href={project.href} className="project-button">
-                        Ver caso <span aria-hidden="true">↗</span>
-                      </a>
+          <section aria-labelledby="projects-selected-title" className="selected-cases">
+            <h2 id="projects-selected-title">Casos seleccionados</h2>
+            {personalProjects.map(project => {
+              const karma = project.title === "Karma Financiero";
+              const blind = project.title === "Blind Words";
+              return (
+                <article key={project.num} id={`proyecto-${project.num}`} className="selected-case">
+                  <a href={project.href} aria-label={`Ver caso: ${project.title}`}>
+                    <div className="selected-visual">
+                      <img src={karma ? karmaLaptop : blind ? blindKiosk : project.image}
+                        alt={karma ? "Panel de Karma Financiero en un portátil" : blind ? "Propuesta de Blind Words para un quiosco de la ONCE" : project.alt}
+                        loading={karma ? "eager" : "lazy"} />
+                      {!blind && <span className="case-ai"><span aria-hidden="true">✦</span> Proyecto con IA</span>}
                     </div>
-                  </article>
-                ))}
-              </div>
-            </div>
+                    <div className="selected-copy">
+                      <h3>{project.title}</h3>
+                      <p>{karma ? project.copy[0] : blind
+                        ? "¿Puede una misma pieza leerse con los ojos y con las manos?"
+                        : "¿Cómo explorar la historia del arte a partir de una sola pregunta?"}</p>
+                      <span className="selected-link">Ver caso ↗</span>
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
           </section>
           <section className="projects-archive" aria-labelledby="projects-archive-title">
             <div className="projects-gallery-heading projects-archive-heading">
@@ -395,33 +394,20 @@ function ProjectsPage() {
             </div>
           </section>
           <section className="projects-expertise" aria-labelledby="projects-expertise-title">
-            <div className="projects-expertise-copy">
+            <div>
               <p className="editorial-kicker">Áreas de trabajo</p>
-              <h2 id="projects-expertise-title">Ey, también trabajo por aquí.</h2>
-              <p className="projects-expertise-intro">
-                El diseño rara vez ocurre dentro de una sola disciplina.
-              </p>
-              <p>
-                Estrategia, sistemas, IA, branding, marca, dirección, identidad y producto forman
-                parte de una misma práctica. Son distintos puntos de entrada para pensar, diseñar y
-                construir.
-              </p>
+              <h2 id="projects-expertise-title">Ey, también<br /> trabajo por aquí.</h2>
             </div>
-            <div className="projects-expertise-tags" aria-label="Áreas de especialización">
-              {expertiseTags.map((tag) => {
-                const className = `construction-tag-inner expertise-pill ${tag.color}`;
-
-                return tag.href ? (
-                  <a className={className} href={tag.href} key={tag.label}>
-                    {tag.label}
-                  </a>
-                ) : (
-                  <button className={className} type="button" key={tag.label}>
-                    {tag.label}
-                  </button>
-                );
-              })}
-            </div>
+            <p className="work-intro">
+              El diseño rara vez ocurre dentro de una sola disciplina. Estrategia, sistemas, IA,
+              branding, marca, dirección, identidad y producto forman parte de una misma práctica.
+              Son distintos puntos de entrada para pensar, diseñar y construir.
+            </p>
+            <nav className="work-tags" aria-label="Áreas de especialización">
+              {workAreas.map(([label, color, href]) => (
+                <a key={label} href={href} style={{ backgroundColor: color }}>{label}</a>
+              ))}
+            </nav>
           </section>
         </main>
 

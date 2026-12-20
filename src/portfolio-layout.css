@@ -1410,3 +1410,138 @@ body:has(.book-note[open]) {overflow:hidden}
   .project-showcase .project-page-title {font-size:clamp(38px,8vw,52px)!important}
   .project-panels {height:min(78vw,390px)}
 }
+
+/* Casos seleccionados en Proyectos */
+.selected-cases {
+  --inset:clamp(16px,2vw,32px);
+  container-type:inline-size;
+  background:white;
+  border-radius:var(--portfolio-radius);
+  margin-bottom:var(--portfolio-gap);
+  padding:var(--inset);
+  isolation:isolate;
+}
+.portfolio-shell .selected-cases h2,
+.portfolio-shell .selected-copy h3 {
+  margin:0;
+  text-transform:uppercase;
+  font:400 clamp(12px,1.12cqw,18px)/1.3 var(--font-sans)!important;
+  letter-spacing:-.02em;
+}
+.selected-cases h2 {scroll-margin-top:110px}
+.selected-case {
+  margin-top:2.4cqw;
+  scroll-margin-top:120px;
+  --paper:#e4f780;
+}
+.selected-case + .selected-case {margin-top:7cqw;--paper:#e5b097}
+.selected-case:last-child {--paper:#cacacc}
+.selected-case > a {
+  display:grid;
+  grid-template-columns:65% 35%;
+  min-height:38cqw;
+  color:#171717;
+  border:0;
+  box-shadow:0 6px 14px -6px #13182014,0 18px 36px -16px #13182026;
+  background:var(--paper);
+  border-radius:var(--portfolio-radius);
+  text-decoration:none;
+}
+.selected-visual {position:relative;overflow:hidden;border-radius:inherit}
+.selected-visual img {position:absolute;inset:-2px;width:calc(100% + 4px);max-width:none;height:calc(100% + 4px);object-fit:cover;border:0}
+.selected-case:first-of-type img {object-position:center 14%;}
+.selected-visual .case-ai {top:1.9cqw;left:1.9cqw}
+.selected-copy {display:flex;flex-direction:column;align-items:flex-start;padding:3.8cqw 3.4cqw 2.8cqw}
+.portfolio-shell .selected-copy p {
+  margin:1cqw 0 2cqw;
+  font:500 2.65cqw/1.23 var(--font-sans)!important;
+  letter-spacing:-.035em!important;
+}
+.selected-link {
+  margin-top:auto;
+  border-radius:999px;
+  background:#222;
+  color:white;
+  font:400 clamp(14px,1.3cqw,20px)/1.2 var(--font-sans)!important;
+  padding:.8em 1.4em;
+}
+.selected-case a:is(:hover,:focus-visible) .selected-link {background:black}
+@media (prefers-reduced-motion:no-preference) {
+  .selected-case {position:sticky;top:clamp(92px,12vh,120px)}
+  .selected-case + .selected-case {rotate:-1.5deg}
+  .selected-case:nth-of-type(even) {rotate:1deg}
+  .selected-case:focus-within {z-index:1}
+}
+@container (max-width:740px) {
+  .selected-case {margin-top:24px;top:var(--case-top,92px)}
+  .selected-case > a {grid-template-columns:100%}
+  .selected-visual {aspect-ratio:1.72}
+  .selected-visual .case-ai {top:12px;left:12px}
+  .selected-copy {padding:20px}
+  .portfolio-shell .selected-copy p {font-size:clamp(21px,5.8cqw,30px)!important;margin:8px 0 22px}
+}
+@media (max-height:570px) {
+  .selected-case {position:relative;top:auto}
+}
+
+@media (max-width:640px) { .selected-cases {--case-top:18px} }
+
+.portfolio-shell .projects-expertise {
+  container-type:inline-size;
+  background:#fff;
+  border-radius:var(--portfolio-radius);
+  margin:0;
+  padding:clamp(20px,2.1vw,32px) clamp(20px,2.1vw,32px) clamp(28px,3vw,46px);
+  display:grid;
+  grid-template-columns:26% 1fr;
+  align-items:start;
+}
+.projects-expertise .editorial-kicker {
+  margin:.4em 0 .8em;
+  font:400 clamp(12px,1.14cqw,17px)/1.3 var(--font-sans)!important;
+  letter-spacing:0!important;
+  color:#111;
+}
+.portfolio-shell #projects-expertise-title {
+  margin:0;
+  font:500 clamp(26px,2.76cqw,42px)/1.24 var(--font-sans)!important;
+  letter-spacing:-.03em!important;
+  scroll-margin-top:135px;
+}
+.portfolio-shell .projects-expertise .work-intro {
+  grid-column:1/-1;
+  max-width:max(44cqw,440px);
+  margin:1.55em 0 0;
+  font:400 clamp(15px,1.2cqw,18px)/1.32 var(--font-sans)!important;
+  color:#171717;
+}
+.work-tags {
+  grid-area:1/2;
+  display:flex;
+  flex-wrap:wrap;
+  gap:1cqw;
+}
+.portfolio-shell .work-tags a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:auto;
+  min-height:44px;
+  padding:0.95em .85em;
+  border-radius:999px;
+  text-transform:uppercase;
+  text-decoration:none;
+  font:650 clamp(12px,1.24cqw,19px)/1.2 var(--font-sans)!important;
+  letter-spacing:-.035em;
+  color:#171717;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .work-tags a {transition:transform .2s ease}
+  .work-tags a:is(:hover,:focus-visible) {transform:translateY(-3px)}
+}
+@media(max-width:1050px) {
+  .portfolio-shell .projects-expertise {display:block}
+  .portfolio-shell .projects-expertise .work-intro {max-width:62ch;margin-top:16px}
+  .work-tags {margin-top:24px;gap:8px}
+  .portfolio-shell .work-tags a {flex:0 auto;padding-inline:1.25em}
+}
