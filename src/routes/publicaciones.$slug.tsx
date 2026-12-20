@@ -212,8 +212,7 @@ function ArticlePage() {
                 </section>
               ))}
               <section className="article-faq" aria-labelledby="article-faq-title">
-                <p className="editorial-kicker">Preguntas frecuentes</p>
-                <h2 id="article-faq-title">Lo esencial, en breve</h2>
+                <h2 id="article-faq-title" className="editorial-kicker">Preguntas frecuentes</h2>
                 <div className="article-faq-list">
                   {article.faq.map((item) => (
                     <details className="article-faq-item" key={item.question}>

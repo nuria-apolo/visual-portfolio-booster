@@ -1232,7 +1232,13 @@ body:has(.portfolio-shell) {
   padding:clamp(22px,3vw,46px);
   border-radius:var(--portfolio-radius);
 }
-.portfolio-shell .article-faq {grid-template-columns:1fr!important;gap:12px!important}
+.portfolio-shell main .article-faq {
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  padding:2rem 0 0;
+  border-radius:0;
+}
+.portfolio-shell main .article-faq h2.editorial-kicker {margin:0}
 .portfolio-shell :is(.about-faq,.service-faq,.article-faq) :is(.about-faq-header,.service-section-heading) {
   display:block;margin:0;text-align:left;
 }
