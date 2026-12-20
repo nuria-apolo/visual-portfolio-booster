@@ -1273,8 +1273,9 @@ body:has(.portfolio-shell) {
   overflow:hidden;
 }
 .bio-books #books-title {margin:0;text-transform:uppercase}
-.book-shelf {overflow-x:auto;scrollbar-width:thin}
+.book-shelf {overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .book-row {
+  overflow:clip;
   display:flex;
   align-items:flex-end;
   min-width:900px;
