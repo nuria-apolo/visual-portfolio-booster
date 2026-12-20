@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type CSSProperties } from "react";
-import portraitNuria from "@/assets/portrait-nuria-bio-blue-small.webp";
+import portraitNuria from "@/assets/portrait-nuria-drawing-small.jpg";
 import apoloIcon from "@/assets/apolo.svg";
 import karmaIcon from "@/assets/karma.svg";
 import srtaIcon from "@/assets/srta.svg";
@@ -10,6 +10,7 @@ import postVibe from "@/assets/post-vibe.jpg";
 import postHabitat from "@/assets/post-habitat.jpg";
 import postPortfolio from "@/assets/post-portfolio.jpg";
 import { projects } from "@/data/projects";
+import { FeaturedProjectCards } from "@/components/PortfolioNavigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE, LINKEDIN_PROFILE_URL } from "@/lib/seo";
 
@@ -200,12 +201,12 @@ function ConstructionPage() {
             <span className="construction-portrait-shell rounded-full">
               <img
                 src={portraitNuria}
-                alt="Retrato de Núria López"
-                width={240}
-                height={240}
+                alt="Retrato ilustrado de Núria López"
+                width={192}
+                height={192}
                 fetchPriority="high"
                 decoding="async"
-                className="construction-portrait size-10 rounded-full object-cover object-[50%_32%] shadow-[0_3px_12px_rgba(0,0,0,.16)] sm:size-12"
+                className="construction-portrait size-10 rounded-full object-cover shadow-[0_3px_12px_rgba(0,0,0,.16)] sm:size-12"
               />
             </span>
             <span className="construction-intro-right">
@@ -366,6 +367,7 @@ function ConstructionPage() {
         </div>
 
       </main>
+      <FeaturedProjectCards />
       <SiteFooter variant="floating" />
     </>
   );

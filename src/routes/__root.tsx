@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -11,7 +12,8 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SiteFooter } from "@/components/SiteFooter";
-import { FloatingSiteMenu } from "@/components/FloatingSiteMenu";
+import { PortfolioNavigation, PortfolioProjectNavigation } from "@/components/PortfolioNavigation";
+import layoutCss from "../portfolio-layout.css?url";
 import { LINKEDIN_PROFILE_URL } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -110,6 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         sizes: "256x256",
       },
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: layoutCss },
       {
         rel: "preload",
         href: "/fonts/space-grotesk-latin-400.woff2",
@@ -188,6 +191,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isProject = /^\/proyectos\/[^/]+/.test(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -195,11 +200,15 @@ function RootComponent() {
       <a className="skip-link" href="#main-content">
         Saltar al contenido
       </a>
-      <div id="main-content" tabIndex={-1}>
-        <Outlet />
+      <div className="portfolio-shell">
+        <PortfolioNavigation pathname={pathname} />
+        <div className={isProject ? "portfolio-reader" : undefined}>
+          {isProject && <PortfolioProjectNavigation pathname={pathname} />}
+          <div id="main-content" tabIndex={-1}>
+            <Outlet />
+          </div>
+        </div>
       </div>
-      <div className="site-bottom-blur" aria-hidden="true" />
-      <FloatingSiteMenu />
     </QueryClientProvider>
   );
 }

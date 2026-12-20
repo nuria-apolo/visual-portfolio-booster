@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import apoloIcon from "@/assets/apolo.svg";
+import karmaApp from "@/assets/karma-app.png";
 import karmaIcon from "@/assets/karma.svg";
 import srtaIcon from "@/assets/srta.svg";
 import aprendeHistoriaArteIcon from "@/assets/aprende-historia-arte.png";
-import aprendeHistoriaArteMockup from "@/assets/aprende-historia-arte-mockup-home.webp";
-import karmaApp from "@/assets/karma-app.png";
 import potestadPackaging from "@/assets/potestad-packaging-2018.png";
 import extravagantBranding from "@/assets/extravagant-branding-2020.png";
 import dioinaType from "@/assets/dioina-type-2015.png";
@@ -21,7 +20,7 @@ import albarizo from "@/assets/albarizo-packaging-2015.png";
 import bocapalo from "@/assets/bocapalo-identidad-2016.png";
 import yorokobuBlindWords from "@/assets/yorokobu-blind-words-portada-2019.jpg";
 import davidGrabe from "@/assets/david-grabe-portada-2020.png";
-import { projects } from "@/data/projects";
+import { personalProjects } from "@/data/featured-projects";
 import { expertiseTags } from "@/data/expertise";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
@@ -44,71 +43,6 @@ const personalProjectTags = [
   { kind: "pill", label: "Producto", color: "bg-[#8dceff]" },
   { kind: "icon", label: "Aprende Historia del Arte", image: aprendeHistoriaArteIcon },
 ] as const;
-
-type PersonalProject = {
-  num: string;
-  title: string;
-  category: string;
-  copy: string[];
-  state: string;
-  href?: string;
-  image: string;
-  alt: string;
-  isIcon?: boolean;
-};
-
-const blindWordsProject = projects.find((project) => project.title === "Blind Words");
-
-const personalProjects: PersonalProject[] = [
-  {
-    num: "01",
-    title: "Karma Financiero",
-    category: "Diseño de producto · UX · Fintech",
-    copy: [
-      "¿Cómo saber qué es de cada uno, qué se comparte y cuánto queda por pagar?",
-      "Diseñé Karma alrededor de espacios compartidos, cada uno con sus participantes y sus acuerdos de reparto. El caso explica cómo esa decisión se convirtió en un flujo para apuntar un gasto y entender el balance.",
-    ],
-    state: "En construcción",
-    href: "/proyectos/karma-financiero",
-    image: karmaApp,
-    alt: "Pantalla de acceso de Karma Financiero",
-  },
-  {
-    num: "02",
-    title: "Aprende Historia del Arte",
-    category: "Arquitectura de información · Diseño de contenidos · Educación",
-    copy: [
-      "Una plataforma gratuita para aprender Historia del Arte. Su navegación permite empezar por una obra o por una época y seguir aprendiendo a partir de lo que te llama la atención.",
-    ],
-    state: "Activo",
-    href: "/proyectos/aprende-historia-del-arte",
-    image: aprendeHistoriaArteMockup,
-    alt: "Portada actual de Aprende Historia del Arte en una tablet sobre un asiento naranja",
-  },
-  blindWordsProject
-    ? {
-        num: "03",
-        title: blindWordsProject.title,
-        category: "Investigación · Accesibilidad · Tipografía",
-        copy: [
-          "¿Puede una misma pieza leerse con los ojos y con las manos? Una investigación que conecta el alfabeto latino y el braille mediante tipografía, pruebas de relieve y prototipos editoriales.",
-        ],
-        state: "Finalizado",
-        href: "/proyectos/blind-words",
-        image: blindWordsProject.image,
-        alt: blindWordsProject.alt,
-      }
-    : {
-        num: "03",
-        title: "Blind Words",
-        category: "Contenido pendiente de completar",
-        copy: ["Descripción pendiente de completar."],
-        state: "Contenido pendiente de completar",
-        image: karmaIcon,
-        alt: "",
-        isIcon: !blindWordsProject,
-      },
-];
 
 const archiveFilters = [
   { label: "Todas", tone: "all" },
@@ -353,40 +287,12 @@ export const Route = createFileRoute("/proyectos/")({
 });
 
 function ProjectsPage() {
-  const projectsRailRef = useRef<HTMLDivElement>(null);
-  const [projectsRailHasNext, setProjectsRailHasNext] = useState(true);
   const [archiveFilter, setArchiveFilter] = useState<ArchiveFilter>("Todas");
 
   const visibleArchiveProjects =
     archiveFilter === "Todas"
       ? archiveProjects
       : archiveProjects.filter((project) => project.areas.includes(archiveFilter));
-
-  const moveProjects = (direction: number) => {
-    const rail = projectsRailRef.current;
-    if (!rail) return;
-
-    rail.scrollBy({
-      left: direction * rail.clientWidth * 0.62,
-      behavior: "smooth",
-    });
-  };
-
-  const updateProjectsRailFade = useCallback((rail: HTMLDivElement) => {
-    const edgeThreshold = 8;
-    setProjectsRailHasNext(rail.scrollLeft < rail.scrollWidth - rail.clientWidth - edgeThreshold);
-  }, []);
-
-  useEffect(() => {
-    const rail = projectsRailRef.current;
-    if (!rail) return;
-
-    const resizeObserver = new ResizeObserver(() => updateProjectsRailFade(rail));
-    updateProjectsRailFade(rail);
-    resizeObserver.observe(rail);
-
-    return () => resizeObserver.disconnect();
-  }, [updateProjectsRailFade]);
 
   return (
     <div className="projects-page">
@@ -445,29 +351,9 @@ function ProjectsPage() {
           <section aria-labelledby="projects-selected-title" className="projects-grid-section">
             <div className="projects-gallery-heading">
               <h2 id="projects-selected-title">CASOS SELECCIONADOS</h2>
-              <div className="projects-gallery-controls" aria-label="Navegar por proyectos">
-                <button
-                  type="button"
-                  onClick={() => moveProjects(-1)}
-                  aria-label="Proyectos anteriores"
-                >
-                  <span aria-hidden="true">←</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => moveProjects(1)}
-                  aria-label="Proyectos siguientes"
-                >
-                  <span aria-hidden="true">→</span>
-                </button>
-              </div>
             </div>
-            <div className={`projects-project-rail${projectsRailHasNext ? " has-next" : ""}`}>
-              <div
-                className="projects-project-stack"
-                ref={projectsRailRef}
-                onScroll={(event) => updateProjectsRailFade(event.currentTarget)}
-              >
+            <div className="projects-project-rail">
+              <div className="projects-project-stack">
                 {personalProjects.map((project, index) => (
                   <article
                     key={project.num}
