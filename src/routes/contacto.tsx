@@ -78,6 +78,9 @@ function ContactPage() {
           >
             srtaserifa@icloud.com ↗
           </a>
+          <a className="mt-4 inline-flex min-h-12 items-center px-5 underline underline-offset-4" href="/tarjeta/">
+            Guarda mi tarjeta ↗
+          </a>
         </header>
 
         <section

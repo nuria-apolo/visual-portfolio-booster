@@ -199,6 +199,7 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
               </a>
             ))}
             <a href="/contacto">Contacto</a>
+            <a href="/tarjeta/">Guarda mi tarjeta ↗</a>
           </nav>
           <div className="footer-actions">
             <SocialLinks className="compact-social" />
@@ -302,6 +303,7 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
               Behance
             </a>
             <a href="/contacto">Contacto</a>
+            <a href="/tarjeta/">Guarda mi tarjeta ↗</a>
           </div>
         </div>
       </div>

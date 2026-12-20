@@ -76,6 +76,15 @@ function LegalPage() {
               durante los plazos legales aplicables para atender posibles responsabilidades.
             </p>
             <p>
+              Si activas los avisos de la tarjeta, Núria López utiliza la dirección de entrega y
+              los datos técnicos de tu suscripción, la fecha y los temas que elijas para enviarte
+              novedades con tu consentimiento. Cloudflare aloja el registro y el servicio de
+              notificaciones de tu navegador entrega los avisos. Puedes cambiar los temas o retirar
+              tu consentimiento en «Mis avisos» de la <a href="/tarjeta/">tarjeta</a>. Al darte de baja
+              desde la tarjeta o cuando el servicio indique que la suscripción ha caducado, se elimina
+              el registro.
+            </p>
+            <p>
               No se venden ni se ceden datos personales con fines comerciales. Podrán intervenir
               proveedores técnicos de correo y alojamiento necesarios para prestar el servicio. No se
               elaboran perfiles ni se toman decisiones automatizadas.
