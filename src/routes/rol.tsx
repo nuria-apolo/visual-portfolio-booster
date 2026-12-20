@@ -1,3 +1,4 @@
+import {apoloAwards} from "@/data/recognitions";
 import { createFileRoute } from "@tanstack/react-router";
 import apoloOffice from "@/assets/apolo-office.png";
 import boutiqueDelMar from "@/assets/boutique-del-mar.png";
@@ -88,15 +89,7 @@ const apoloProjects: ApoloProject[] = [
   },
 ] as const;
 
-const awards = [
-  { year: "02", name: "Laus", icon: lausAward },
-  { year: "02", name: "Clap", icon: clapAward },
-  { year: "06", name: "Brandor", icon: brandorAward },
-  { year: "02", name: "Arcapack", icon: arcapackAward },
-  { year: "04", name: "Pelikanor", icon: pelikanorAward },
-  { year: "07", name: "Anuaria", icon: anuariaAward },
-] as const;
-
+const icons = {Laus:lausAward,Clap:clapAward,Brandor:brandorAward,Arcapack:arcapackAward,Pelikanor:pelikanorAward,Anuaria:anuariaAward};
 function RolePage() {
   return (
     <div className="editorial-page">
@@ -172,15 +165,15 @@ function RolePage() {
             Ver más ↗
           </a>
         </section>
-        <section className="role-awards" aria-labelledby="role-awards-title">
+        <section id="premios" className="role-awards" aria-labelledby="role-awards-title">
           <h2 id="role-awards-title">Premios en Apolo</h2>
           <div className="role-awards-list">
-            {awards.map(({ year, name, icon }) => (
+            {apoloAwards.map(({ count, name }) => (
               <article className="role-award-row" key={name}>
-                <span className="role-award-year">{year}</span>
+                <span className="role-award-year">{String(count).padStart(2,"0")}</span>
                 <span className="role-award-name">{name}</span>
-                {icon ? (
-                  <img className="role-award-icon" src={icon} alt="" aria-hidden="true" />
+                {icons[name] ? (
+                  <img className="role-award-icon" src={icons[name]} alt="" aria-hidden="true" />
                 ) : null}
               </article>
             ))}

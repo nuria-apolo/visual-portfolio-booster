@@ -127,9 +127,10 @@ export function FeaturedProjectCards() {
   return (
     <section className="portfolio-home-projects" aria-labelledby="featured-projects-title">
       <header>
-        <h2 id="featured-projects-title">Casos seleccionados</h2>
+        <div className="cases-kicker">Casos seleccionados</div>
         <MadridClock />
       </header>
+      <h2 id="featured-projects-title">(IA) Inteligencia <br />Artesanal</h2>
       <div
         className="case-window"
         ref={viewport}
@@ -148,7 +149,13 @@ export function FeaturedProjectCards() {
               tabIndex={i >= cases.length ? -1 : undefined}
               aria-hidden={i >= cases.length || undefined}
             >
-              <img src={project.image} alt="" draggable={false} />
+              <div className="case-cover">
+                <img src={project.image} alt="" draggable={false} />
+                {(project.href === "/proyectos/karma-financiero" ||
+                  project.href === "/proyectos/aprende-historia-del-arte") && (
+                  <span className="case-ai"><span aria-hidden="true">✦</span> Proyecto con IA</span>
+                )}
+              </div>
               <h4>{project.title}</h4>
               <p>{project.category}</p>
             </a>

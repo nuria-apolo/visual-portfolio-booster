@@ -232,7 +232,34 @@ body:has(.portfolio-shell) {
   gap:6px;
   font-size:clamp(12px,1.14cqw,17px);
 }
-.portfolio-home-projects h2 {text-transform:uppercase; font:inherit !important;letter-spacing:-.02em !important}
+.cases-kicker {text-transform:uppercase;letter-spacing:-.02em}
+.portfolio-home-projects h2 {
+  margin-top: clamp(18px, 2cqw, 30px);
+  font: 500 clamp(28px, 2.7cqw, 42px)/1.2 var(--font-sans) !important;
+  letter-spacing: -.025em !important;
+  scroll-margin-top: 145px;
+}
+.case-cover {
+  position: relative;
+  transition:transform 420ms cubic-bezier(.2,.7,.25,1);
+  transform-origin:center bottom;
+}
+.case-ai {
+  position: absolute;
+  inset: clamp(12px,1.25cqw,20px) auto auto clamp(12px,1.25cqw,20px);
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  font: 500 clamp(11px,.88cqw,14px)/1.25 var(--font-sans);
+  padding: .3em .72em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: linear-gradient(#fff9ff,#fff9ff) padding-box,linear-gradient(105deg,#ffb464,#ff7cce,#aa55ff) border-box;
+  color: #a425bd;
+  pointer-events: none;
+}
+.case-ai span {color:#b059fa;text-shadow:0 0 5px #cb8cff}
+
 .portfolio-home-projects header span::after {
   content:"";
   display:inline-block;
@@ -255,7 +282,7 @@ body:has(.portfolio-shell) {
 .case-window {
   overflow:clip;
   margin-right:calc(-1 * var(--pad));
-  padding-top:8.5cqw;
+  padding-top:4cqw;
 }
 .portfolio-home-cards {
   display:flex;
@@ -276,8 +303,6 @@ body:has(.portfolio-shell) {
   height:36.5cqw;
   object-fit:cover;
   border-radius:clamp(12px,1.25cqw,20px);
-  transition:transform 420ms cubic-bezier(.2,.7,.25,1);
-  transform-origin:center bottom;
 }
 .portfolio-card:nth-child(even) img {height:27.5cqw}
 .portfolio-card:nth-child(4n) img {object-position:top}
@@ -295,8 +320,8 @@ body:has(.portfolio-shell) {
 @media (hover:hover) and (pointer:fine) {
   .portfolio-card:not(:hover,:focus-visible) p {opacity:0; transform:translateY(6px)}
   .portfolio-card:is(:hover,:focus-visible) {z-index:1}
-  .portfolio-card:is(:hover,:focus-visible) img {transform:scale(1.075)}
-  .portfolio-card:first-child img {transform-origin:left bottom}
+  .portfolio-card:is(:hover,:focus-visible) .case-cover {transform:scale(1.075)}
+  .portfolio-card:first-child .case-cover {transform-origin:left bottom}
 }
 @container (max-width: 860px) {
   .portfolio-card {flex-basis: max(45cqw,270px); padding-right:10px}
@@ -648,7 +673,7 @@ body:has(.portfolio-shell) {
     animation: none;
     opacity: 1;
   }
-  .portfolio-card img, .portfolio-card p {
+  .case-cover, .portfolio-card p {
     transition: none;
   }
 }
@@ -849,3 +874,45 @@ body:has(.portfolio-shell) {
 @media (prefers-reduced-motion:reduce) {
   .footer-languages i, .footer-languages i::after {transition:none}
 }
+
+.recognitions {
+  margin-top:var(--portfolio-gap);
+  padding:clamp(20px,3vw,46px);
+  border-radius:var(--portfolio-radius);
+  background:white;
+  container-type:inline-size;
+}
+.recognitions h2 {
+  text-transform:uppercase;
+  font:400 clamp(12px,1.14cqw,17px)/1.4 var(--font-sans) !important;
+  letter-spacing:-.02em !important;
+  margin-bottom:clamp(20px,2.2cqw,34px);
+}
+.recognitions > div {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(8px,.6cqw,12px);
+}
+.recognitions article {
+  display:flex;
+  flex-direction:column;
+  background:#f6f6f6;
+  padding:clamp(15px,1.25cqw,21px);
+  border-radius:16px;
+  min-height:clamp(225px,19cqw,300px);
+  color:#262626;
+  font-size:clamp(13px,1cqw,15px);
+  transition:background .22s;
+}
+.recognitions article:is(:hover,:focus-within){background:#eaeaea}
+.recognitions h3 {font:500 1em/1.35 var(--font-sans)!important;letter-spacing:-.02em!important}
+.recognitions strong {font:500 clamp(46px,4cqw,64px)/1 var(--font-sans);letter-spacing:-.05em;margin:10px 0 5px}
+.recognitions article > span {color:#626262;margin-bottom:24px}
+.recognitions ul {margin-top:auto}
+.recognitions li {padding:4px 0}
+.recognitions li+li {border-top:1px solid #0001}
+.recognitions a {display:flex;justify-content:space-between;gap:6px}
+.recognitions a:hover {text-decoration:underline;text-underline-offset:3px}
+#recognitions-title,#premios,#blind-media-title {scroll-margin-top:100px}
+@container(max-width:980px){.recognitions > div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:520px){.recognitions > div{grid-template-columns:1fr}.recognitions article{min-height:0;font-size:14px}}

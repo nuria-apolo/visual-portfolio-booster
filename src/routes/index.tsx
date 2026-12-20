@@ -11,6 +11,7 @@ import postVibe from "@/assets/post-vibe.jpg";
 import postHabitat from "@/assets/post-habitat.jpg";
 import postPortfolio from "@/assets/post-portfolio.jpg";
 import { projects } from "@/data/projects";
+import {Recognitions} from "@/components/Recognitions";
 import { FeaturedProjectCards } from "@/components/PortfolioNavigation";
 import { SiteFooter, SocialLinks } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE, LINKEDIN_PROFILE_URL } from "@/lib/seo";
@@ -328,6 +329,7 @@ function ConstructionPage() {
 
       </main>
       <FeaturedProjectCards />
+      <Recognitions />
       <SiteFooter variant="floating" />
     </>
   );
