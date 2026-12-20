@@ -2,6 +2,7 @@ import { buildPushPayload } from "@block65/webcrypto-web-push";
 import html from "./card.html";
 import sw from "./sw.txt";
 import icon from "./icon.png";
+import push from "./push.js";
 import app from "./app.txt";
 import css from "./style.css";
 import portrait from "../src/assets/portrait-nuria-drawing.jpg";
@@ -18,6 +19,7 @@ const assets = {
   "karma.svg": [karma, "image/svg+xml"],
   "style.css": [css, "text/css"],
   "sw.js": [sw, "application/javascript"],
+  "push.js": [push, "application/javascript"],
   "app.js": [app, "application/javascript"],
 };
 function reply(body, type = "text/plain", status = 200, extra = {}) {
@@ -211,6 +213,7 @@ export default {
     if (req.method === "POST" && route === "subscription") return manage(req, env);
     if (!["GET", "HEAD"].includes(req.method)) return bad();
     if (Object.hasOwn(assets, route)) return reply(...assets[route]);
+    if (route === "push-key") return reply(env.PUB);
     if (route === "contacto.vcf")
       return reply(
         [
@@ -256,7 +259,7 @@ export default {
       );
     }
     if (route !== "") return reply("", "text/plain", 404);
-    return reply(html.replace("VAPID_PUBLIC_KEY", env.PUB), "text/html; charset=utf-8", 200, {
+    return reply(html, "text/html; charset=utf-8", 200, {
       "Content-Security-Policy":
         "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
     });

@@ -1,3 +1,4 @@
+import { NewsSignup } from "./NewsSignup";
 import { useEffect, useState } from "react";
 import srtaFooterLogo from "@/assets/srta-footer.svg";
 import { useRouterState } from "@tanstack/react-router";
@@ -184,9 +185,15 @@ function LanguageLinks() {
 }
 
 export function SiteFooter({ variant = "light" }: SiteFooterProps) {
+  const showNews = useRouterState({
+    select: ({location}) => /^\/(publicaciones|proyectos)\/[^/]+\/?$/.test(location.pathname)
+      && !location.pathname.startsWith("/publicaciones/treinta-mililitros"),
+  });
   const isDark = variant === "dark";
   if (variant === "floating")
     return (
+      <>
+      {showNews && <NewsSignup />}
       <footer className="compact-footer">
         <div className="compact-row">
           <a href="/" aria-label="Inicio de Srta Serifa">
@@ -248,6 +255,7 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
         </div>
         <div id="translation-widget" />
       </footer>
+      </>
     );
 
   return (

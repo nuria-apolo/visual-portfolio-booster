@@ -1,0 +1,65 @@
+.portfolio-shell .news-signup {
+  margin: var(--portfolio-gap) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: clamp(22px, 3vw, 44px);
+  border-radius: var(--portfolio-radius);
+  background: white;
+  border: 1px solid var(--portfolio-line);
+  color: #171717;
+  font: 400 16px/1.45 var(--font-sans);
+  text-align: left;
+}
+.news-signup > div {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.news-signup .news-title {
+  font: 500 var(--type-h2)/1.2 var(--font-sans);
+  letter-spacing: -0.035em;
+  margin: 0;
+  color: #171717;
+}
+.news-signup .news-copy {
+  margin: 10px 0 0;
+  color: #555;
+  font: 400 16px/1.45 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.news-signup .news-help {
+  display: inline-block;
+  margin-top: 12px;
+  color: #171717;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.news-signup .news-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 99px;
+  background: #171717;
+  color: white;
+  padding: 14px 23px;
+  font: 500 16px/1.3 var(--font-sans);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  text-decoration: none;
+}
+.news-signup .news-action:hover {
+  background: #393939;
+}
+.news-signup .news-action:disabled {
+  opacity: 0.65;
+}
+@media (max-width: 540px) {
+  .news-signup .news-action {
+    width: 100%;
+    padding-inline: 10px;
+  }
+}

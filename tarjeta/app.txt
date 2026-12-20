@@ -1,3 +1,4 @@
+import { channel, current, subscribe, preferences } from "./push.js";
 const q = (s) => document.querySelector(s),
   panel = q("aside"),
   activate = q("section .cta"),
@@ -7,8 +8,7 @@ const ios =
   /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
-let registration,
-  subscription,
+let subscription,
   saved,
   busy = false;
 let install;
@@ -44,12 +44,56 @@ function close() {
   q("main").inert = false;
   q(".bell").focus();
 }
-q(".bell").onclick = () => {
+const bell = q(".bell"),
+  info = q(".channel-info"),
+  email = q(".email-note"),
+  help = q(".ios-help");
+function renderButton(message) {
+  const mode = channel();
+  const fallback = !saved && mode !== "push";
+  email.hidden = !fallback;
+  bell.hidden = fallback;
+  bell.disabled = busy;
+  help.hidden = mode !== "ios";
+  bell.lastChild.textContent = busy ? " Un momento…" : saved ? " Mis avisos" : " Recibir novedades";
+  info.textContent =
+    message ||
+    (saved
+      ? ""
+      : fallback
+        ? (mode === "blocked" ? "Avisos bloqueados. " : "") +
+          "Recibe NOTE© por correo a través de Substack."
+        : "Avisos de nuevos artículos y proyectos. Puedes darte de baja cuando quieras.");
+}
+function openSettings() {
   panel.hidden = false;
   q("main").inert = true;
-  inputs.forEach((x, i) => (x.checked = saved ? !!saved[i ? "project" : "article"] : true));
+  inputs[0].checked = !!saved.article;
+  inputs[1].checked = !!saved.project;
   refresh();
   q(".close").focus();
+}
+bell.onclick = async () => {
+  if (saved) {
+    openSettings();
+    return;
+  }
+  busy = true;
+  renderButton();
+  let message;
+  try {
+    const result = await subscribe();
+    if (result) {
+      ({ saved, subscription } = result);
+      message = "Avisos activos. En «Mis avisos» puedes elegir los temas.";
+    } else if (channel() === "push")
+      message = "No se han activado los avisos. Puedes volver a intentarlo.";
+  } catch {
+    message = "No se han podido activar los avisos. Revisa la conexión y vuelve a intentarlo.";
+  } finally {
+    busy = false;
+    renderButton(message);
+  }
 };
 q(".close").onclick = close;
 panel.onclick = (e) => {
@@ -64,57 +108,32 @@ function refresh(message) {
   off.hidden = !saved;
   off.disabled = busy;
   inputs.forEach((x) => (x.disabled = busy));
-  q(".bell").lastChild.textContent = saved ? " Mis avisos" : " Recibir novedades";
-  activate.lastChild.textContent = busy
-    ? "Un momento…"
-    : saved
-      ? "Guardar preferencias"
-      : "Activar avisos";
-  activate.disabled = busy || !selected || !registration;
+  activate.lastChild.textContent = busy ? "Un momento…" : "Guardar preferencias";
+  activate.disabled = busy || !selected;
   out.textContent =
-    message ||
-    (!selected
-      ? "Elige al menos un tema."
-      : saved
-        ? "Avisos activos en este dispositivo."
-        : "El navegador te pedirá permiso.");
-  if (ios && !standalone) {
-    activate.hidden = true;
-    out.textContent =
-      "En Safari, pulsa Compartir → Añadir a pantalla de inicio. Abre Srta Serifa desde ese icono para activar los avisos.";
-  } else if (
-    !("PushManager" in window) ||
-    !("Notification" in window) ||
-    !("serviceWorker" in navigator)
-  ) {
-    activate.hidden = true;
-    out.textContent = "Abre la tarjeta en un navegador compatible con avisos web.";
-  } else if (Notification.permission === "denied") {
-    activate.disabled = true;
-    out.textContent = "Permite los avisos en los ajustes del dispositivo.";
-  }
-}
-async function request(action, prefs = {}) {
-  const response = await fetch("./subscription", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ action, subscription, ...prefs }),
-  });
-  if (!response.ok) throw Error("No se pudo guardar");
-  if (action === "read") return response.json();
+    message || (!selected ? "Elige al menos un tema." : "Avisos activos en este dispositivo.");
 }
 async function init() {
-  refresh();
-  if (!("serviceWorker" in navigator)) return;
-  try {
-    await navigator.serviceWorker.register("./sw.js");
-    registration = await navigator.serviceWorker.ready;
-    subscription = await registration.pushManager?.getSubscription();
-    if (subscription) saved = await request("read");
-    if (saved) inputs.forEach((x, i) => (x.checked = !!saved[i ? "project" : "article"]));
-    refresh();
-  } catch {
-    refresh("No se pudieron consultar tus preferencias. Vuelve a abrir la tarjeta.");
+  renderButton();
+  if (channel() === "push" && Notification.permission === "granted") {
+    busy = true;
+    renderButton();
+    try {
+      const result = await current();
+      if (result) ({ saved, subscription } = result);
+    } catch {
+      info.textContent = "No se pudieron consultar tus preferencias.";
+    } finally {
+      busy = false;
+      renderButton();
+    }
+  }
+  if (location.hash === "#avisos") {
+    if (saved) openSettings();
+    else if (!help.hidden) {
+      help.open = true;
+      help.scrollIntoView({ block: "center" });
+    }
   }
 }
 activate.onclick = async () => {
@@ -122,27 +141,12 @@ activate.onclick = async () => {
   refresh();
   let message;
   try {
-    if (
-      Notification.permission !== "granted" &&
-      (await Notification.requestPermission()) !== "granted"
-    ) {
-      message = "No se han activado los avisos.";
-      return;
-    }
-    const key = Uint8Array.from(
-      atob(q("meta[name=push-key]").content.replace(/-/g, "+").replace(/_/g, "/")),
-      (c) => c.charCodeAt(0),
-    );
-    subscription = await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: key,
-    });
     const prefs = { article: inputs[0].checked, project: inputs[1].checked };
-    await request("save", prefs);
-    message = saved ? "Preferencias guardadas." : "¡Listo! Te avisaré cuando publique algo nuevo.";
+    await preferences(subscription, "save", prefs);
     saved = prefs;
+    message = "Preferencias guardadas.";
   } catch {
-    message = "No se han guardado los cambios. Revisa los permisos y la conexión.";
+    message = "No se han guardado los cambios. Revisa tu conexión.";
   } finally {
     busy = false;
     refresh(message);
@@ -151,24 +155,20 @@ activate.onclick = async () => {
 off.onclick = async () => {
   busy = true;
   refresh();
-  let message;
   try {
-    await request("remove");
+    await preferences(subscription, "remove");
     saved = null;
-    await subscription.unsubscribe();
+    await subscription.unsubscribe().catch(() => {});
     subscription = null;
-    message = "Avisos desactivados.";
-  } catch {
-    message = saved
-      ? "No se pudo cancelar. Vuelve a intentarlo."
-      : "Baja registrada. Revisa el permiso del navegador.";
-  } finally {
     busy = false;
-    refresh(message);
+    renderButton("Avisos desactivados.");
+    close();
+  } catch {
+    busy = false;
+    refresh("No se pudo cancelar. Vuelve a intentarlo.");
   }
 };
 init();
-
 // Keep the curated selections until a new page of the same kind goes live.
 async function updateStories() {
   const response = await fetch("./latest");

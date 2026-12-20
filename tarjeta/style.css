@@ -553,3 +553,7 @@ button:disabled {
 [data-kind="project"] .new-story {
   background: #8dceff;
 }
+.email-note{display:flex;justify-content:center;align-items:center;font:500 16px space;height:50px;border:0}
+.channel-info,.ios-help{font:14px/1.35 space;letter-spacing:-.02em;color:#555;margin:0 auto 15px;max-width:305px}
+.channel-info:empty{display:none}
+.ios-help summary{color:#171717;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-bottom:8px}
