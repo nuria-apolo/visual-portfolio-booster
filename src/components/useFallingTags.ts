@@ -29,24 +29,25 @@ export function useFallingTags() {
         const stacked = getComputedStyle(card).gridTemplateColumns.split(" ").length === 1;
         const left = stacked ? bounds.left + card.clientLeft - box.left : 0;
         const right = bounds.left + card.clientLeft + card.clientWidth - box.left;
-        const floor = bounds.top + card.clientTop + card.clientHeight - box.top;
+        const ceiling = bounds.top + card.clientTop - box.top;
+        const floor = ceiling + card.clientHeight;
         const width = right - left;
-        field.style.clipPath = `inset(0 ${box.width-right}px ${box.height-floor}px ${left}px)`;
+        field.style.clipPath = `inset(${ceiling}px ${box.width-right}px ${box.height-floor}px ${left}px)`;
         field.dataset.physics = "on";
         const engine = Engine.create({ enableSleeping: true, positionIterations: 10 });
         engine.gravity.y = 1.65;
         const wall = { isStatic: true, restitution: 0.42 };
         Composite.add(engine.world, [
           Bodies.rectangle(left + width/2, floor + 30, width + 120, 60, wall),
-          Bodies.rectangle(left - 30, 0, 60, floor * 3, wall),
-          Bodies.rectangle(right + 30, 0, 60, floor * 3, wall),
+          Bodies.rectangle(left - 30, ceiling + card.clientHeight/2, 60, card.clientHeight + 400, wall),
+          Bodies.rectangle(right + 30, ceiling + card.clientHeight/2, 60, card.clientHeight + 400, wall),
         ]);
         const pieces = tags.map((tag) => {
           const w = tag.offsetWidth, h = tag.offsetHeight;
           const style = getComputedStyle(tag);
           const fraction = (parseFloat(style.getPropertyValue("--pile-x")) + 50) / 100;
           const x = left + w/2 + fraction * (width - w);
-          const body = Bodies.rectangle(x, -h, w, h, {
+          const body = Bodies.rectangle(x, ceiling - Math.hypot(w, h)/2, w, h, {
             chamfer: { radius: h * (tag.classList.contains("construction-tag-icon") ? .25 : .49) },
             restitution: .53, friction: .46, frictionAir: .009,
           });
@@ -122,7 +123,7 @@ export function useFallingTags() {
               const halfW = (body.bounds.max.x - body.bounds.min.x) / 2;
               const halfH = (body.bounds.max.y - body.bounds.min.y) / 2;
               const x = Math.max(left + halfW, Math.min(right - halfW, drag.x));
-              const y = Math.max(halfH, Math.min(floor - halfH, drag.y));
+              const y = Math.max((stacked ? 0 : ceiling) + halfH, Math.min(floor - halfH, drag.y));
               // Drive velocity, not position, so neighbouring bodies still collide.
               Body.setVelocity(body, Matter.Vector.mult(
                 { x: x - body.position.x, y: y - body.position.y },
@@ -144,6 +145,8 @@ export function useFallingTags() {
             tick++;
           }
           for (const { tag, body, w, h } of pieces) {
+            // On narrow screens the falling pieces pass behind the introduction.
+            tag.style.opacity = stacked ? String(Math.min(1, Math.max(.15, .15 + body.position.y / h))) : "";
             tag.style.transform = `translate(${body.position.x-w/2}px,${body.position.y-h/2}px) rotate(${body.angle}rad)`;
           }
           if (drag?.active || (tick < until && (count < pieces.length || pieces.some(p => !p.body.isSleeping)))) {
@@ -161,7 +164,10 @@ export function useFallingTags() {
         events.abort();
         delete field.dataset.physics;
         field.style.removeProperty("clip-path");
-        tags.forEach(tag => tag.style.removeProperty("transform"));
+        tags.forEach(tag => {
+          tag.style.removeProperty("transform");
+          tag.style.removeProperty("opacity");
+        });
       };
     };
     function reset() { stop(); void start(); }
