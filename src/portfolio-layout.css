@@ -1828,3 +1828,36 @@ body:has(.book-note[open]) {overflow:hidden}
 }
 .construction-tags[data-physics] .construction-tag * {cursor:inherit}
 .construction-tags[data-physics] .construction-tag[data-dragging] {cursor:grabbing;z-index:20}
+
+.web-service .service-hero {
+  max-width:none;
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:var(--portfolio-gap);
+  padding:0;
+  margin-bottom:var(--portfolio-gap);
+}
+.web-service-copy {
+  background:white;
+  border-radius:var(--portfolio-radius);
+  padding:clamp(22px,3.8vw,56px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.web-service .service-hero-workspace {
+  width:100%;
+  margin:0;
+  border-radius:var(--portfolio-radius);
+  box-shadow:none;
+}
+.web-service .service-hero-workspace img {height:100%;object-fit:cover}
+.web-service .about-skill-card span {min-width:0;overflow-wrap:anywhere}
+.web-service #proyectos-web {scroll-margin-top:100px}
+.web-service .about-hero-button {max-width:100%;white-space:normal;text-align:center}
+@media(max-width:900px){
+  .web-service .service-hero {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){
+  .web-service .about-skills-grid {grid-template-columns:minmax(0,1fr)}
+}

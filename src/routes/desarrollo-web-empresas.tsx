@@ -13,32 +13,36 @@ import { absoluteAssetUrl } from "@/lib/seo";
 
 const TITLE = "Diseño UX y desarrollo web para empresas | Srta Serifa";
 const DESCRIPTION =
-  "Diseño UX y desarrollo web para empresas. Arquitectura de la información, recorridos de usuario y prototipos para crear o mejorar una web o producto digital.";
+  "Diseño y desarrollo web para empresas. Creo webs corporativas y rediseño las que ya existen, desde el mapa de contenidos hasta el desarrollo front-end.";
 const BASE_URL = "https://srtaserifa.es";
 const OG_IMAGE = "/og-desarrollo-web-empresas.png";
 const OG_IMAGE_ALT =
   "Interfaz conceptual de una herramienta de diseño web con lienzo, capas y paneles de propiedades";
 
+const budgetEmail = "mailto:srtaserifa@icloud.com?subject=" +
+  encodeURIComponent("Presupuesto para un proyecto web") + "&body=" +
+  encodeURIComponent("Hola, Núria.\n\nTe cuento un poco sobre mi empresa y el proyecto.\n\nWeb actual (si la hay): \nQué queremos conseguir: \nQué necesitamos que haga la web: \nFecha prevista, si la tenemos: ");
+
 const services = [
   [
     "01",
-    "Dirección digital",
-    "Aterrizar objetivos, públicos y prioridades antes de abrir Figma o escribir código.",
+    "Mapa de la web",
+    "Organizo los servicios, los casos y las páginas de contacto en un mapa que tu equipo puede revisar antes de diseñar.",
   ],
   [
     "02",
-    "Identidad y sistema",
-    "Convertir una marca en reglas visuales que funcionen también en una interfaz, una web y un producto.",
+    "Diseño de interfaz",
+    "Adapto la tipografía, el color y el tono de tu marca a los menús, las páginas y los formularios.",
   ],
   [
     "03",
-    "Diseño UX y de producto",
-    "Identificar puntos de fricción, organizar la información, diseñar los recorridos y probarlos con un prototipo antes de construir.",
+    "Prototipo navegable",
+    "Puedes probar desde el móvil cómo llegaría un cliente a un servicio, qué información encontraría y cómo pediría presupuesto.",
   ],
   [
     "04",
-    "Construcción web",
-    "Llevar el diseño a una web rápida, responsive y preparada para crecer con el proyecto.",
+    "Desarrollo front-end",
+    "Construyo las páginas y los componentes reutilizables. Reviso la navegación con teclado, los enlaces y la adaptación a distintos tamaños de pantalla.",
   ],
 ] as const;
 
@@ -108,6 +112,18 @@ const tools = [
 
 const faqs = [
   [
+    "¿Cuánto cuesta desarrollar una web para mi empresa?",
+    "Para preparar un presupuesto reviso cuántos tipos de página necesitas, si ya tienes textos e identidad visual y qué funciones hay que desarrollar. Por ejemplo, añadir diez servicios con la misma plantilla requiere un trabajo distinto a crear un buscador con filtros y fichas propias.",
+  ],
+  [
+    "¿Cuánto tarda en estar lista la web?",
+    "Depende del contenido disponible, las funcionalidades y quién tiene que validar cada fase. Si tienes una fecha de lanzamiento, podemos acordar qué páginas son imprescindibles para ese día y cuáles pueden esperar.",
+  ],
+  [
+    "¿Puedes rediseñar mi web sin empezar de cero?",
+    "Sí. Primero reviso contigo qué páginas funcionan y dónde se atascan las visitas. Si el problema está en el menú o en el formulario de contacto, podemos empezar por ahí y conservar el resto.",
+  ],
+  [
     "¿Qué tipo de webs puedes ayudar a crear?",
     "Trabajo en webs corporativas, portfolios, proyectos editoriales y productos digitales que necesitan una dirección de diseño clara y una ejecución cuidada.",
   ],
@@ -116,8 +132,8 @@ const faqs = [
     "Puedo acompañar el proyecto desde la estrategia y el diseño hasta la construcción front-end. El alcance se define según el punto de partida, el equipo y las necesidades del proyecto.",
   ],
   [
-    "¿Trabajas con empresas y equipos internos?",
-    "Sí. Puedo incorporarme como apoyo de dirección de diseño, colaborar con un equipo existente o llevar una parte concreta del proyecto.",
+    "¿Puedes colaborar con nuestra empresa de desarrollo web?",
+    "Sí. Puedo encargarme del diseño UX y preparar con vuestro equipo técnico los prototipos, los componentes y los estados de cada pantalla. También puedo revisar la implementación antes de publicar.",
   ],
   [
     "¿Cómo empieza una colaboración?",
@@ -188,9 +204,10 @@ export const Route = createFileRoute("/desarrollo-web-empresas")({
 
 function DesarrolloWebEmpresasPage() {
   return (
-    <div className="editorial-page service-page">
+    <div className="editorial-page service-page web-service">
       <main>
         <header className="service-hero">
+          <div className="web-service-copy">
           <div className="service-topline">
             <nav className="book-breadcrumbs" aria-label="Migas de pan">
               <a href="/">Inicio</a>
@@ -201,19 +218,21 @@ function DesarrolloWebEmpresasPage() {
           </div>
           <h1>Diseño UX y desarrollo web para empresas.</h1>
           <p className="editorial-lede">
-            Cuando alguien llega a tu web, tiene que entender qué ofreces y saber cómo seguir.
-            Trabajo la navegación, el contenido y la interfaz para que ese recorrido sea claro.
+            Diseño webs corporativas y rediseño las que se han quedado pequeñas.
+            Trabajo contigo para que quien llegue a tu web entienda qué haces, encuentre
+            el servicio que necesita y sepa cómo pedírtelo.
           </p>
           <div className="about-hero-actions">
             <a
               className="about-hero-button about-hero-button-primary"
-              href="mailto:srtaserifa@icloud.com"
+              href={budgetEmail}
             >
-              Cuéntame tu proyecto ↗
+              Pedir presupuesto ↗
             </a>
-            <a className="about-hero-button" href="#proceso">
-              Ver cómo trabajo ↓
+            <a className="about-hero-button" href="#proyectos-web">
+              Ver proyectos ↓
             </a>
+          </div>
           </div>
           <div className="service-hero-workspace">
             <img
@@ -229,21 +248,21 @@ function DesarrolloWebEmpresasPage() {
 
         <section className="service-intro" aria-labelledby="service-intro-title">
           <div>
-            <p className="editorial-kicker">Por qué esta página</p>
-            <h2 id="service-intro-title">La parte difícil no suele ser publicar una web.</h2>
+            <p className="editorial-kicker">El punto de partida</p>
+            <h2 id="service-intro-title">¿Qué te preguntan siempre antes de contratarte?</h2>
           </div>
           <p>
-            Es tomar decisiones: qué debe entender una persona al llegar, qué contenido merece
-            ocupar espacio, cómo se expresa una marca en digital y qué tiene que pasar después. Mi
-            trabajo une estrategia, identidad, producto y construcción para resolver esas decisiones
-            con criterio.
+            Si cada semana te llaman para preguntar si trabajas con empresas de su sector,
+            quizá el primer cambio sea enseñar un proyecto parecido junto al servicio que
+            buscan. Antes de rehacer una web, me interesa saber qué conversaciones se repiten
+            en tu equipo y qué podría resolver mejor la página.
           </p>
         </section>
 
         <section id="diseno-ux" className="service-section" aria-labelledby="service-services-title">
           <div className="service-section-heading">
-            <p className="editorial-kicker">Qué puedo aportar</p>
-            <h2 id="service-services-title">Del diseño UX al desarrollo web.</h2>
+            <p className="editorial-kicker">Alcance del proyecto</p>
+            <h2 id="service-services-title">¿Qué puede incluir el servicio de desarrollo web?</h2>
           </div>
           <div className="service-card-grid">
             {services.map(([number, title, text]) => (
@@ -264,7 +283,7 @@ function DesarrolloWebEmpresasPage() {
           <div className="service-section-heading">
             <p className="editorial-kicker">El proceso</p>
             <h2 id="service-process-title">
-              De la primera pregunta a una web que puede salir al mundo.
+              Cómo trabajaremos juntos.
             </h2>
           </div>
           <ol className="service-process-list">
@@ -282,21 +301,19 @@ function DesarrolloWebEmpresasPage() {
         </section>
 
         <section className="service-proof" aria-labelledby="service-proof-title">
-          <p className="editorial-kicker">Experiencia relacionada</p>
-          <h2 id="service-proof-title">Diseñar también es construir el contexto.</h2>
+          <p className="editorial-kicker">Diseño y desarrollo</p>
+          <h2 id="service-proof-title">¿Ya tienes un equipo técnico?</h2>
           <p>
-            En proyectos como <a href="/proyectos/karma-financiero">Karma Financiero</a> y{" "}
-            <a href="/proyectos/aprende-historia-del-arte">Aprende Historia del Arte</a>, el diseño
-            no termina en la interfaz: incluye la propuesta, la arquitectura, el contenido y la
-            forma en que el producto se presenta a las personas. Por eso el trabajo puede empezar en{" "}
-            <a href="/consultoria-de-diseno">dirección de diseño</a> o apoyarse en una base de
-            <a href="/branding-estrategico"> branding estratégico</a>.
-          </p>
+            Si ya trabajas con una empresa de desarrollo web, puedo ocuparme de la{" "}
+            <a href="/consultoria-de-diseno">dirección de diseño</a> y preparar los prototipos
+            con quienes van a programarlos. Si también necesitas revisar cómo se presenta
+            tu empresa, podemos empezar por el <a href="/branding-estrategico">branding estratégico</a>.
+                    </p>
         </section>
 
         <section className="service-tools" aria-labelledby="service-tools-title">
           <p className="editorial-kicker" id="service-tools-title">
-            Tools
+            Herramientas
           </p>
           <ul className="about-skills-grid">
             {tools.map(([icon, name, description]) => (
@@ -316,11 +333,11 @@ function DesarrolloWebEmpresasPage() {
           </ul>
         </section>
 
-        <section className="service-projects" aria-labelledby="service-projects-title">
+        <section id="proyectos-web" className="service-projects" aria-labelledby="service-projects-title">
           <div className="service-section-heading">
             <p className="editorial-kicker">Proyectos relacionados</p>
             <h2 id="service-projects-title">
-              Ideas que también han tenido que convertirse en producto.
+              Dos proyectos y dos formas de organizar la información.
             </h2>
           </div>
           <div className="service-projects-grid">
@@ -329,7 +346,7 @@ function DesarrolloWebEmpresasPage() {
                 <img src={karmaApp} alt="Pantalla de acceso de Karma Financiero" loading="lazy" />
               </div>
               <div className="service-project-copy">
-                <p className="editorial-kicker">Brand system · Digital product</p>
+                <p className="editorial-kicker">Cómo separar los gastos personales de los compartidos</p>
                 <h3>Karma Financiero</h3>
                 <span>Ver proyecto ↗</span>
               </div>
@@ -343,7 +360,7 @@ function DesarrolloWebEmpresasPage() {
                 />
               </div>
               <div className="service-project-copy">
-                <p className="editorial-kicker">Editorial · Education · Digital product</p>
+                <p className="editorial-kicker">Cómo explorar el arte a partir de una pregunta</p>
                 <h3>Aprende Historia del Arte</h3>
                 <span>Ver proyecto ↗</span>
               </div>
@@ -371,12 +388,12 @@ function DesarrolloWebEmpresasPage() {
 
         <section className="service-cta" aria-labelledby="service-cta-title">
           <p className="editorial-kicker">Siguiente paso</p>
-          <h2 id="service-cta-title">¿Tienes una web que debería explicar mejor lo que haces?</h2>
+          <h2 id="service-cta-title">¿Qué necesita tu próxima web?</h2>
           <a
             className="about-hero-button about-hero-button-primary"
-            href="mailto:srtaserifa@icloud.com"
+            href={budgetEmail}
           >
-            Hablemos del proyecto ↗
+            Pedir presupuesto por correo ↗
           </a>
         </section>
       </main>
