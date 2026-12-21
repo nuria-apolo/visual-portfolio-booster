@@ -96,25 +96,39 @@ function ProjectReel() {
   );
 }
 
-function prepareEmail(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const body = [
-    "Hola, Núria.",
-    "",
-    data.get("message"),
-    "",
-    data.get("name"),
-    data.get("email"),
-    data.get("source") && `Te conocí por ${data.get("source")}.`,
-  ]
-    .filter((line) => line !== null)
-    .join("\n");
-  window.location.href = `mailto:srtaserifa@icloud.com?subject=${encodeURIComponent(String(data.get("topic")))}&body=${encodeURIComponent(body)}`;
-}
-
 function ContactPage() {
   const { tema } = Route.useSearch();
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "limited">("idle");
+  const pending = useRef(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending.current) return;
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    pending.current = true;
+    setStatus("sending");
+    try {
+      const result = await fetch("/tarjeta/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+      });
+      if (result.status === 204) {
+        form.reset();
+        setStatus("sent");
+      } else {
+        setStatus(result.status === 429 ? "limited" : "error");
+      }
+    } catch {
+      setStatus("error");
+    } finally {
+      pending.current = false;
+    }
+  }
+
   return (
     <div className="editorial-page">
       <main>
@@ -139,15 +153,29 @@ function ContactPage() {
         </header>
         <div className="contact-layout">
           <ProjectReel />
-          <form className="contact-form" onSubmit={prepareEmail} method="post">
+          <form
+            className="contact-form"
+            onSubmit={submit}
+            method="post"
+            action="/tarjeta/contacto"
+            onChange={() => !pending.current && setStatus("idle")}
+          >
+            <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
             <label>
               Nombre y apellidos
-              <input name="name" autoComplete="name" required placeholder="Tu nombre" />
+              <input
+                name="name"
+                maxLength={120}
+                autoComplete="name"
+                required
+                placeholder="Tu nombre"
+              />
             </label>
             <label>
               Correo electrónico
               <input
                 name="email"
+                maxLength={254}
                 type="email"
                 autoComplete="email"
                 required
@@ -180,16 +208,29 @@ function ContactPage() {
               Mensaje
               <textarea
                 name="message"
+                maxLength={5000}
                 rows={5}
                 required
                 placeholder="Cuéntame qué necesitas, en qué punto estás y qué fechas tienes en mente."
               />
             </label>
-            <button type="submit">Preparar correo ↗</button>
+            <button type="submit" disabled={status === "sending"}>
+              {status === "sending" ? "Enviando…" : "Enviar mensaje ↗"}
+            </button>
+            <div role="status" aria-live="polite">
+              {status === "sent" && "Mensaje enviado. ¡Gracias por escribirme!"}
+              {status === "limited" &&
+                "Has alcanzado el límite de envíos. Inténtalo más tarde o escríbeme por correo."}
+              {status === "error" &&
+                "No se ha podido confirmar el envío. Revisa los datos o escríbeme directamente por correo."}
+            </div>
             <small>
-              Se abrirá tu aplicación de correo para revisar y enviar el mensaje a{" "}
-              <a href="mailto:srtaserifa@icloud.com">srtaserifa@icloud.com</a>.{" "}
-              <a href="/tarjeta/">Guardar mi tarjeta ↗</a>
+              Usaré tus datos para responder a tu consulta.{" "}
+              <a href="/legal#privacidad">Privacidad</a>
+              <br />
+              También puedes escribirme a{" "}
+              <a href="mailto:srtaserifa@icloud.com">srtaserifa@icloud.com</a> o{" "}
+              <a href="/tarjeta/">guardar mi tarjeta ↗</a>.
             </small>
           </form>
         </div>

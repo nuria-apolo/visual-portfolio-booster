@@ -28,6 +28,85 @@ const digest = async (value) =>
     (b) => b.toString(16).padStart(2, "0"),
   ).join("");
 const reply = (status) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
+async function countRequests(db, ip) {
+  const limit = await db
+    .prepare(
+      "INSERT INTO email_limits VALUES (?,1,unixepoch()+3600) ON CONFLICT(fingerprint) DO UPDATE SET hits=CASE WHEN expires<unixepoch() THEN 1 ELSE hits+1 END,expires=CASE WHEN expires<unixepoch() THEN unixepoch()+3600 ELSE expires END RETURNING hits",
+    )
+    .bind(ip)
+    .first();
+  return limit;
+}
+
+const contactTopics = [
+  "Imagen corporativa",
+  "Branding estratégico",
+  "Diseño y desarrollo web",
+  "UX y producto digital",
+  "Consultoría de diseño",
+  "Inteligencia artificial",
+  "Otra propuesta",
+];
+
+export async function contact(req, env) {
+  if (req.method !== "POST") return reply(405);
+  if (req.headers.get("Origin") !== new URL(req.url).origin) return reply(403);
+  if (req.headers.get("Content-Type") !== "application/json") return reply(415);
+  if (!(Number(req.headers.get("Content-Length")) <= 32768)) return reply(413);
+  const raw = await req.text();
+  if (raw.length > 32768) return reply(413);
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return reply(400);
+  }
+  if (!data || data.website) return reply(400);
+  const field = (key) => (typeof data[key] === "string" ? data[key].trim() : "");
+  const name = field("name"),
+    email = field("email"),
+    message = field("message");
+  const topic = field("topic"),
+    source = field("source");
+  if (
+    !name ||
+    name.length > 120 ||
+    /[\r\n]/.test(name) ||
+    !message ||
+    message.length > 5000 ||
+    email.length > 254 ||
+    !/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email) ||
+    !contactTopics.includes(topic) ||
+    !["", "Google", "Redes sociales", "Una recomendación", "Otro medio"].includes(source)
+  )
+    return reply(400);
+  if (!enabled(env)) return reply(503);
+  try {
+    const key = await digest(
+      env.RESEND_API_KEY + ":contact:" + req.headers.get("CF-Connecting-IP"),
+    );
+    if ((await countRequests(env.DB, key)).hits > 5) return reply(429);
+    const text =
+      [name, email, topic, source && "Origen: " + source].filter(Boolean).join("\n") +
+      "\n\n" +
+      message;
+    const id = await digest(JSON.stringify([text, Math.floor(Date.now() / 300000)]));
+    const result = await send(
+      env,
+      {
+        to: [replyAddress],
+        reply_to: [email],
+        subject: "Contacto web · " + topic,
+        text,
+      },
+      "contact-" + id,
+    );
+    return reply(result?.id ? 204 : 502);
+  } catch {
+    return reply(502);
+  }
+}
+
 async function confirm(env, token) {
   const db = env.DB;
   const hash = await digest(token);
@@ -120,12 +199,7 @@ export async function signup(req, env) {
       return reply(400);
     const db = env.DB;
     const ip = await digest(env.RESEND_API_KEY + ":" + req.headers.get("CF-Connecting-IP"));
-    const limit = await db
-      .prepare(
-        "INSERT INTO email_limits VALUES (?,1,unixepoch()+3600) ON CONFLICT(fingerprint) DO UPDATE SET hits=CASE WHEN expires<unixepoch() THEN 1 ELSE hits+1 END,expires=CASE WHEN expires<unixepoch() THEN unixepoch()+3600 ELSE expires END RETURNING hits",
-      )
-      .bind(ip)
-      .first();
+    const limit = await countRequests(db, ip);
     if (limit.hits > 10) return reply(429);
     const token = (crypto.randomUUID() + crypto.randomUUID()).replaceAll("-", "");
     const result = await db

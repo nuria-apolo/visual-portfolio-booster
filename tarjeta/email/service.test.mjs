@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
-import { signup, processEmail, unsubscribe } from "./service.mjs";
+import { contact, signup, processEmail, unsubscribe } from "./service.mjs";
 function setup(t) {
   const sql = new DatabaseSync(":memory:");
   for (const f of ["../schema.sql", "schema.sql", "consent.sql"])
@@ -151,4 +151,45 @@ test("El historial no almacena direcciones ni enlaces y caduca tras la baja", as
   sql.exec("UPDATE consent_events SET expires=unixepoch()-1");
   await processEmail(env);
   assert.equal(sql.prepare("SELECT count(*) n FROM consent_events").get().n, 0);
+});
+
+test("Contacto solo envía al buzón de Núria y permite responder al visitante", async (t) => {
+  const { env, calls, sql } = setup(t);
+  const fields = {
+    name: "Prueba",
+    email: "test@example.org",
+    topic: "Imagen corporativa",
+    message: "Hola, ¿podemos hablar?",
+  };
+  const submit = (extra = {}, origin = "https://srtaserifa.es") =>
+    contact(
+      new Request("https://srtaserifa.es/tarjeta/contacto", {
+        method: "POST",
+        headers: { Origin: origin, "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, ...extra }),
+      }),
+      env,
+    );
+  assert.equal((await submit({}, "https://example.org")).status, 403);
+  for (const extra of [
+    { website: "spam" },
+    { message: " " },
+    { email: "foo@bar.com\nbcc:bad" },
+    { topic: "otra" },
+    { message: "a".repeat(5001) },
+  ]) {
+    assert.equal((await submit(extra)).status, 400);
+  }
+  assert.equal(calls.length, 0);
+  assert.equal((await submit({ to: "bad@example.org" })).status, 204);
+  assert.deepEqual(calls[0].body.to, ["srtaserifa@icloud.com"]);
+  assert.deepEqual(calls[0].body.reply_to, [fields.email]);
+  assert.ok(calls[0].body.text.includes(fields.message));
+  assert.equal(sql.prepare("SELECT count(*) n FROM email_pending").get().n, 0);
+  for (let i = 0; i < 4; i++) await submit();
+  assert.equal((await submit()).status, 429);
+  assert.equal(calls.length, 5);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 500 }));
+  sql.exec("DELETE FROM email_limits");
+  assert.equal((await submit()).status, 502);
 });

@@ -1963,3 +1963,4 @@ body:has(.book-note[open]) {overflow:hidden}
   min-height:clamp(200px,28vw,440px);
 }
 .web-service .branding-hero-workspace img {min-height:0;height:auto;object-fit:contain;transform:none}
+.contact-form [role="status"]:empty {display:none}

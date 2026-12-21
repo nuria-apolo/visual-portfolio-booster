@@ -5,7 +5,7 @@ import { subscribers } from "./email/subscribers.mjs";
 import adminPage from "./email/subscribers.html";
 import adminScript from "./email/subscribers.txt";
 import { buildPushPayload } from "@block65/webcrypto-web-push";
-import { enabled, signup, processEmail, unsubscribe } from "./email/service.mjs";
+import { contact, enabled, signup, processEmail, unsubscribe } from "./email/service.mjs";
 import pen from "./email/pluma.png";
 import emailPage from "./email/page.html";
 import emailForm from "./email/form.txt";
@@ -287,6 +287,7 @@ export default {
         headers,
       );
     }
+    if (route === "contacto") return contact(req, env);
     if (route === "baja" && req.method === "POST") return unsubscribe(req, env);
     if (route === "correo" && req.method === "POST") return signup(req, env);
     if (req.method === "POST" && route === "subscription") return manage(req, env);

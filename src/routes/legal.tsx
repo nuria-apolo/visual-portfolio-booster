@@ -66,9 +66,10 @@ function LegalPage() {
           <div>
             <h2>Privacidad</h2>
             <p>
-              La responsable del tratamiento es Núria López. Si escribes a través del correo
-              electrónico, se tratarán los datos que incluyas para responder a tu consulta,
+              La responsable del tratamiento es Núria López. Si escribes por correo electrónico o desde el formulario de contacto, se tratarán los datos que incluyas para responder a tu consulta,
               gestionar una posible colaboración o mantener la comunicación solicitada.
+              El formulario utiliza Cloudflare para procesar la solicitud y limitar envíos abusivos,
+              y Resend para hacerme llegar tu mensaje. El envío no te suscribe a las novedades.
             </p>
             <p>
               La base jurídica será la adopción de medidas precontractuales cuando la consulta esté
