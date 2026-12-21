@@ -1,0 +1,43 @@
+const form = document.querySelector("form");
+const field = form.querySelector("input");
+const message = document.querySelector("output");
+async function submit(action) {
+  const buttons = document.querySelectorAll("button");
+  buttons.forEach((b) => (b.disabled = true));
+  message.textContent = "Un momento…";
+  try {
+    const res = await fetch("/tarjeta/suscriptores/acceso", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, ...(action === "verify" ? { code: field.value } : {}) }),
+      cache: "no-store",
+      redirect: "error",
+    });
+    if (res.status === 204) {
+      field.value = "";
+      location.replace("/tarjeta/suscriptores");
+      return;
+    }
+    if (res.status === 202)
+      message.textContent =
+        "Código enviado al correo de administración. Revisa también el correo no deseado.";
+    else if (res.status === 429)
+      message.textContent =
+        "Usa el último código si sigue vigente. Solo se puede solicitar uno cada 10 minutos y tres por hora.";
+    else if (res.status === 401 || res.status === 400)
+      message.textContent =
+        "Código incorrecto, agotado o caducado. Tienes cinco intentos por código.";
+    else throw Error();
+    field.focus();
+    field.select();
+  } catch {
+    message.textContent = "No se pudo completar la solicitud. Inténtalo más tarde.";
+  } finally {
+    buttons.forEach((b) => (b.disabled = false));
+  }
+}
+form.onsubmit = (e) => {
+  e.preventDefault();
+  submit("verify");
+};
+document.querySelector("#send").onclick = () => submit("send");

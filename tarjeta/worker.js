@@ -1,4 +1,7 @@
-import { allowed, subscribers } from "./email/subscribers.mjs";
+import { allowed, auth } from "./email/admin.mjs";
+import loginPage from "./email/login.html";
+import loginScript from "./email/login.txt";
+import { subscribers } from "./email/subscribers.mjs";
 import adminPage from "./email/subscribers.html";
 import adminScript from "./email/subscribers.txt";
 import { buildPushPayload } from "@block65/webcrypto-web-push";
@@ -228,7 +231,19 @@ export default {
     try {
       await discover(env);
     } finally {
-      await Promise.all([deliver(env), processEmail(env)]);
+      await Promise.all([
+        deliver(env),
+        processEmail(env),
+        env.DB.batch([
+          env.DB.prepare("DELETE FROM admin_sessions WHERE expires<=unixepoch()"),
+          env.DB.prepare(
+            "UPDATE admin_challenge SET proof=NULL WHERE expires<=unixepoch() AND proof IS NOT NULL",
+          ),
+          env.DB.prepare(
+            "DELETE FROM admin_challenge WHERE period<=unixepoch()-3600 AND expires<=unixepoch()",
+          ),
+        ]),
+      ]);
     }
   },
   async fetch(req, env) {
@@ -236,13 +251,20 @@ export default {
     if (pathname === "/tarjeta") return Response.redirect(new URL("/tarjeta/", req.url), 302);
     if (!pathname.startsWith("/tarjeta/")) return reply("", "text/plain", 404);
     const route = pathname.slice("/tarjeta/".length);
+    if (route === "suscriptores/acceso") return auth(req, env);
+    if (route === "suscriptores/acceso.js" && req.method === "GET")
+      return reply(loginScript, "application/javascript");
     if (route === "suscriptores" || route === "suscriptores/panel.js") {
       const headers = {
         "X-Robots-Tag": "noindex, nofollow",
         "Content-Security-Policy":
           "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       };
-      if (!(await allowed(req, env))) return reply("", "text/plain", 403, headers);
+      if (!(await allowed(req, env))) {
+        if (req.method === "GET" && route === "suscriptores")
+          return reply(loginPage, "text/html; charset=utf-8", 200, headers);
+        return reply("", "text/plain", 403, headers);
+      }
       if (req.method === "GET") {
         return route === "suscriptores"
           ? reply(adminPage, "text/html; charset=utf-8", 200, headers)

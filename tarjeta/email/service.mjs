@@ -7,7 +7,7 @@ export function enabled(env) {
 }
 const secret = () => (crypto.randomUUID() + crypto.randomUUID()).replaceAll("-", "");
 const valid = (token) => typeof token === "string" && /^[a-f0-9]{64}$/.test(token);
-async function send(env, body, id) {
+export async function send(env, body, id) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {

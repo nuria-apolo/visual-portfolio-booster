@@ -159,11 +159,14 @@ function LegalPage() {
               <a href="https://policies.google.com/technologies/cookies?hl=es">cookies</a>.
             </p>
             <p>
-              Cloudflare puede usar cookies técnicas de seguridad para comprobar solicitudes y
-              proteger el acceso al panel privado, como <code>CF_Authorization</code> durante la
-              sesión autorizada. Puedes borrar las cookies y el almacenamiento desde los ajustes de
-              privacidad del navegador. Si los bloqueas, algunas funciones pueden dejar de estar
-              disponibles.
+              Cloudflare puede usar cookies técnicas de seguridad para comprobar solicitudes. El
+              panel privado envía a la administradora un código de un solo uso por Resend, válido
+              durante 10 minutos. Tras verificarlo, la cookie técnica{" "}
+              <code>__Host-serifa-panel</code>
+              mantiene la sesión durante un máximo de 24 horas o hasta cerrarla. Limitamos los
+              intentos por código y los envíos por hora para evitar abusos. Puedes borrar las
+              cookies y el almacenamiento desde los ajustes de privacidad del navegador. Si los
+              bloqueas, algunas funciones pueden dejar de estar disponibles.
             </p>
           </div>
         </section>

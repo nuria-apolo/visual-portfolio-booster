@@ -27,6 +27,10 @@ async function load() {
       cache: "no-store",
       redirect: "error",
     });
+    if (res.status === 403) {
+      location.reload();
+      return;
+    }
     if (!res.ok) throw Error();
     const data = await res.json();
     if (generation !== current) return;
@@ -93,3 +97,22 @@ window.addEventListener("pagehide", () => {
   input.value = "";
 });
 window.addEventListener("pageshow", load);
+
+document.querySelector("#logout").onclick = async () => {
+  generation++;
+  clearTimeout(timer);
+  clearList();
+  input.value = "";
+  try {
+    const r = await fetch("/tarjeta/suscriptores/acceso", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "logout" }),
+      redirect: "error",
+    });
+    if (!r.ok) throw Error();
+    location.replace("/tarjeta/suscriptores");
+  } catch {
+    statusBox.textContent = "No se pudo cerrar la sesión. Inténtalo de nuevo.";
+  }
+};

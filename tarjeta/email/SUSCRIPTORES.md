@@ -1,24 +1,15 @@
-# Suscriptores
+# Panel de suscriptores
 
-La ruta de lectura `/tarjeta/suscriptores` muestra las altas confirmadas de
-`email_members`. Los totales son globales. Una persona puede estar en ambos temas.
-Las búsquedas se envían en el cuerpo de la petición para evitar direcciones en la URL.
+La ruta `/tarjeta/suscriptores` muestra el formulario público de acceso. La consulta de altas
+y el script del panel requieren una sesión válida. El correo de administración no se toma del cliente.
+La búsqueda se envía en el cuerpo de la petición para evitar correos en las URL.
 
-## Activación del panel
+Aplicar `email/admin.sql` en la base D1 de la tarjeta y configurar en el Worker los secretos
+`SUBSCRIBERS_ADMIN` (único destinatario), `PANEL_SECRET` (32 bytes aleatorios en hexadecimal)
+y `RESEND_API_KEY`. Mantener habilitado el remitente verificado. La rotación de la clave
+del panel invalida las sesiones y códigos anteriores. No guardar secretos en Git.
 
-1. Crear una aplicación de Cloudflare Access para `srtaserifa.es/tarjeta/suscriptores*`
-   que cubra también `/tarjeta/suscriptores/panel.js`. Permitir solo la identidad de
-   administración elegida. Comprobar que la protección no se extiende a la página de
-   alta ni a los enlaces de baja.
-2. Configurar en el Worker `srta-tarjeta` los secretos `ACCESS_ISSUER`
-   (origen HTTPS del equipo de Access sin barra final), `ACCESS_AUD` (etiqueta AUD
-   de esa aplicación) y `SUBSCRIBERS_ADMIN` (correo autorizado). No guardar los
-   valores en Git. La ruta devuelve 403 si no se puede validar la sesión.
-3. Tras el despliegue autorizado, verificar la redirección al inicio de sesión desde
-   una ventana privada, el rechazo de otra identidad y la consulta desde la cuenta
-   autorizada. Contrastar el total con `SELECT count(*) FROM email_members`.
-   Confirmar que el formulario público sigue accesible y que el panel no se almacena en caché.
-
-Desde la raíz se ejecutan las pruebas locales con `node --test tarjeta/email/*.test.mjs`.
-Usan datos ficticios y una firma de prueba local. La configuración de Access en producción
-requiere verificación independiente.
+Se admite un código de seis cifras a la vez durante diez minutos, cinco intentos por código y
+tres envíos por hora para todo el panel. Las sesiones duran 24 horas como máximo. El cierre
+invalida la sesión actual. El proceso programado elimina los registros vencidos cada diez minutos.
+Las pruebas con `node --test tarjeta/email/*.test.mjs` usan una base y envíos simulados.
