@@ -120,37 +120,39 @@ export const Route = createFileRoute("/consultoria-inteligencia-artificial")({
 
 function AiConsultingLanding() {
   return (
-    <div className="editorial-page service-page ai-consulting-landing">
+    <div className="editorial-page service-page web-service ai-consulting-landing">
       <main>
         <header className="service-hero">
-          <div className="service-topline">
-            <nav className="book-breadcrumbs" aria-label="Migas de pan">
-              <a href="/">Inicio</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Consultoría de IA</span>
-            </nav>
-            <p className="editorial-section-label">IA · estrategia · producto digital</p>
+          <div className="web-service-copy">
+            <div className="service-topline">
+              <nav className="book-breadcrumbs" aria-label="Migas de pan">
+                <a href="/">Inicio</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Consultoría de IA</span>
+              </nav>
+              <p className="editorial-section-label">IA · estrategia · producto digital</p>
+            </div>
+
+            <h1>Consultoría de inteligencia artificial para productos que siguen siendo humanos.</h1>
+            <p className="editorial-lede">
+              Convierto la IA en decisiones, recorridos y sistemas digitales que las personas pueden
+              entender y usar. Sin añadir tecnología por añadirla: empezando por el problema, el
+              contexto y el valor que merece ser construido.
+            </p>
+
+            <div className="about-hero-actions">
+              <a
+                className="about-hero-button about-hero-button-primary"
+                href="mailto:srtaserifa@icloud.com"
+              >
+                Hablemos de tu caso ↗
+              </a>
+              <a className="about-hero-button" href="#enfoque">
+                Ver el enfoque ↓
+              </a>
+            </div>
+
           </div>
-
-          <h1>Consultoría de inteligencia artificial para productos que siguen siendo humanos.</h1>
-          <p className="editorial-lede">
-            Convierto la IA en decisiones, recorridos y sistemas digitales que las personas pueden
-            entender y usar. Sin añadir tecnología por añadirla: empezando por el problema, el
-            contexto y el valor que merece ser construido.
-          </p>
-
-          <div className="about-hero-actions">
-            <a
-              className="about-hero-button about-hero-button-primary"
-              href="mailto:srtaserifa@icloud.com"
-            >
-              Hablemos de tu caso ↗
-            </a>
-            <a className="about-hero-button" href="#enfoque">
-              Ver el enfoque ↓
-            </a>
-          </div>
-
           <div className="service-hero-workspace ai-consulting-hero-workspace">
             <img
               src={aiConsultingHero}

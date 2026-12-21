@@ -157,37 +157,39 @@ export const Route = createFileRoute("/diseno-web-branding-illescas")({
 
 function IllescasLanding() {
   return (
-    <div className="editorial-page service-page illescas-landing">
+    <div className="editorial-page service-page web-service illescas-landing">
       <main>
         <header className="service-hero">
-          <div className="service-topline">
-            <nav className="book-breadcrumbs" aria-label="Migas de pan">
-              <a href="/">Inicio</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Illescas</span>
-            </nav>
-            <p className="editorial-section-label">Diseño web · branding · producto digital</p>
+          <div className="web-service-copy">
+            <div className="service-topline">
+              <nav className="book-breadcrumbs" aria-label="Migas de pan">
+                <a href="/">Inicio</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Illescas</span>
+              </nav>
+              <p className="editorial-section-label">Diseño web · branding · producto digital</p>
+            </div>
+
+            <h1>Diseño web y branding para empresas que crecen en Illescas.</h1>
+            <p className="editorial-lede">
+              Sistemas de marca y productos digitales para compañías de Illescas y La Sagra que
+              necesitan explicar mejor lo que hacen, diferenciarse y convertir oportunidades en
+              relaciones duraderas.
+            </p>
+
+            <div className="about-hero-actions">
+              <a
+                className="about-hero-button about-hero-button-primary"
+                href="mailto:srtaserifa@icloud.com"
+              >
+                Hablemos de tu proyecto ↗
+              </a>
+              <a className="about-hero-button" href="#enfoque">
+                Ver el enfoque ↓
+              </a>
+            </div>
+
           </div>
-
-          <h1>Diseño web y branding para empresas que crecen en Illescas.</h1>
-          <p className="editorial-lede">
-            Sistemas de marca y productos digitales para compañías de Illescas y La Sagra que
-            necesitan explicar mejor lo que hacen, diferenciarse y convertir oportunidades en
-            relaciones duraderas.
-          </p>
-
-          <div className="about-hero-actions">
-            <a
-              className="about-hero-button about-hero-button-primary"
-              href="mailto:srtaserifa@icloud.com"
-            >
-              Hablemos de tu proyecto ↗
-            </a>
-            <a className="about-hero-button" href="#enfoque">
-              Ver el enfoque ↓
-            </a>
-          </div>
-
           <div className="service-hero-workspace illescas-hero-workspace">
             <img
               src={illescasBusinessHero}

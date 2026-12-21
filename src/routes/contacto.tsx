@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl, HOME_OG_IMAGE } from "@/lib/seo";
@@ -9,6 +10,7 @@ const PAGE_DESCRIPTION =
   "Contacta con Núria López para hablar de proyectos y oportunidades en diseño UX, producto digital, dirección de diseño y marca.";
 
 export const Route = createFileRoute("/contacto")({
+  validateSearch: (search) => ({ tema: search.tema === "identidad" ? "identidad" : undefined }),
   head: () => ({
     meta: [
       { title: PAGE_TITLE },
@@ -45,115 +47,153 @@ export const Route = createFileRoute("/contacto")({
   component: ContactPage,
 });
 
-function ContactPage() {
+const topics = [
+  "Imagen corporativa",
+  "Branding estratégico",
+  "Diseño y desarrollo web",
+  "UX y producto digital",
+  "Consultoría de diseño",
+  "Inteligencia artificial",
+  "Otra propuesta",
+];
+
+function ProjectReel() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const media = video.current;
+    if (!media || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    void media.play().catch(() => setPlaying(false));
+  }, []);
   return (
-    <div className="editorial-page min-h-screen bg-[#f7f7f7] text-[#171713]">
-      <main className="mx-auto w-full max-w-[1440px] px-5 pb-32 pt-28 sm:px-10 lg:px-16 lg:pb-40 lg:pt-36">
-        <header className="border-b border-black/15 pb-16 lg:pb-24">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <nav className="book-breadcrumbs" aria-label="Migas de pan">
-              <a href="/">Inicio</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Contacto</span>
-            </nav>
-            <p className="editorial-section-label">Contacto · Srta Serifa</p>
-          </div>
+    <div className="contact-reel">
+      <video
+        ref={video}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/media/proyectos-contacto.jpg"
+        src="/media/proyectos-contacto.mp4"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        aria-label="Selección de proyectos de diseño digital, identidad y packaging"
+      />
+      <button
+        type="button"
+        aria-label={playing ? "Pausar vídeo" : "Reproducir vídeo"}
+        onClick={() =>
+          video.current?.paused
+            ? void video.current.play().catch(() => setPlaying(false))
+            : video.current?.pause()
+        }
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d={playing ? "M5 3h3v14H5zM12 3h3v14h-3z" : "M5 3l12 7-12 7z"} />
+        </svg>
+      </button>
+    </div>
+  );
+}
 
-          <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.55fr)] lg:items-end lg:gap-20">
-            <div>
-              <p className="editorial-kicker">Empecemos por el contexto</p>
-              <h1 className="mt-5 max-w-[900px] font-display text-[clamp(3.6rem,8vw,8.5rem)] leading-[0.86] tracking-[-0.055em] text-balance">
-                Cuéntame qué tienes entre manos.
-              </h1>
-            </div>
-            <p className="max-w-[34rem] text-lg leading-relaxed text-black/65 lg:pb-2">
-              Si estás formando un equipo de UX o producto, quieres mejorar una experiencia digital
-              o necesitas dar forma a una marca, cuéntame qué te gustaría resolver.
-            </p>
-          </div>
+function prepareEmail(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  const body = [
+    "Hola, Núria.",
+    "",
+    data.get("message"),
+    "",
+    data.get("name"),
+    data.get("email"),
+    data.get("source") && `Te conocí por ${data.get("source")}.`,
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
+  window.location.href = `mailto:srtaserifa@icloud.com?subject=${encodeURIComponent(String(data.get("topic")))}&body=${encodeURIComponent(body)}`;
+}
 
-          <a
-            className="mt-14 inline-flex min-h-14 items-center rounded-full bg-black px-7 py-4 text-base font-medium text-white transition hover:-translate-y-0.5 hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black lg:mt-20"
-            href="mailto:srtaserifa@icloud.com"
-          >
-            srtaserifa@icloud.com ↗
-          </a>
-          <a className="mt-4 inline-flex min-h-12 items-center px-5 underline underline-offset-4" href="/tarjeta/">
-            Guarda mi tarjeta ↗
-          </a>
-        </header>
-
-        <section
-          className="grid gap-14 border-b border-black/15 py-16 md:grid-cols-3 lg:gap-20 lg:py-24"
-          aria-label="Cómo plantear una colaboración"
-        >
-          <article>
-            <p className="editorial-kicker">01 · Antes de escribir</p>
-            <h2 className="mt-5 font-display text-4xl leading-none tracking-[-0.035em]">
-              Cuatro datos bastan para empezar.
-            </h2>
-            <p className="mt-6 leading-relaxed text-black/65">
-              Cuéntame el contexto, el objetivo, el alcance aproximado y las fechas o condicionantes
-              relevantes.
-            </p>
-          </article>
-
-          <article>
-            <p className="editorial-kicker">02 · La propuesta</p>
-            <h2 className="mt-5 font-display text-4xl leading-none tracking-[-0.035em]">
-              El alcance se construye a medida.
-            </h2>
-            <p className="mt-6 leading-relaxed text-black/65">
-              No trabajo con paquetes ni tarifas fijas publicadas. La propuesta depende del
-              problema, las necesidades y la forma de colaboración.
-            </p>
-          </article>
-
-          <article>
-            <p className="editorial-kicker">03 · Cuando encaja Apolo</p>
-            <h2 className="mt-5 font-display text-4xl leading-none tracking-[-0.035em]">
-              Algunos retos piden un equipo más amplio.
-            </h2>
-            <p className="mt-6 leading-relaxed text-black/65">
-              Los proyectos de marca que necesitan estrategia, producción o perfiles complementarios
-              pueden canalizarse a través de{" "}
-              <a
-                className="underline decoration-black/30 underline-offset-4 hover:decoration-black"
-                href="https://universoapolo.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Apolo
-              </a>
-              .
-            </p>
-          </article>
-        </section>
-
-        <section className="grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:py-24">
+function ContactPage() {
+  const { tema } = Route.useSearch();
+  return (
+    <div className="editorial-page">
+      <main>
+        <header className="contact-heading">
           <div>
-            <p className="editorial-kicker">Mientras tanto</p>
-            <h2 className="mt-5 max-w-3xl font-display text-[clamp(2.8rem,5vw,5.5rem)] leading-[0.92] tracking-[-0.045em] text-balance">
-              Puedes conocer el trabajo antes de plantear el siguiente paso.
-            </h2>
+            <nav className="book-breadcrumbs" aria-label="Migas de pan">
+              <a href="/">Inicio</a> / <span aria-current="page">Contacto</span>
+            </nav>
+            <h1>
+              Cuéntame qué
+              <br /> tienes entre manos.
+            </h1>
           </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <a
-              className="inline-flex min-h-12 items-center rounded-full border border-black/20 px-6 py-3 font-medium transition hover:border-black hover:bg-white"
-              href="/servicios"
-            >
+          <div className="about-hero-actions">
+            <a className="about-hero-button" href="/servicios">
               Ver servicios ↗
             </a>
-            <a
-              className="inline-flex min-h-12 items-center rounded-full border border-black/20 px-6 py-3 font-medium transition hover:border-black hover:bg-white"
-              href="/proyectos"
-            >
+            <a className="about-hero-button" href="/proyectos">
               Ver proyectos ↗
             </a>
           </div>
-        </section>
+        </header>
+        <div className="contact-layout">
+          <ProjectReel />
+          <form className="contact-form" onSubmit={prepareEmail} method="post">
+            <label>
+              Nombre y apellidos
+              <input name="name" autoComplete="name" required placeholder="Tu nombre" />
+            </label>
+            <label>
+              Correo electrónico
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                placeholder="nombre@empresa.com"
+              />
+            </label>
+            <label>
+              ¿De qué hablamos?
+              <select name="topic" required defaultValue={tema ? topics[0] : ""}>
+                <option value="" disabled>
+                  Elige un tema
+                </option>
+                {topics.map((topic) => (
+                  <option key={topic}>{topic}</option>
+                ))}
+              </select>
+            </label>
+            <fieldset>
+              <legend>
+                ¿Cómo me conociste? <small>(opcional)</small>
+              </legend>
+              {["Google", "Redes sociales", "Una recomendación", "Otro medio"].map((source) => (
+                <label key={source}>
+                  <input type="radio" name="source" value={source} />
+                  {source}
+                </label>
+              ))}
+            </fieldset>
+            <label>
+              Mensaje
+              <textarea
+                name="message"
+                rows={5}
+                required
+                placeholder="Cuéntame qué necesitas, en qué punto estás y qué fechas tienes en mente."
+              />
+            </label>
+            <button type="submit">Preparar correo ↗</button>
+            <small>
+              Se abrirá tu aplicación de correo para revisar y enviar el mensaje a{" "}
+              <a href="mailto:srtaserifa@icloud.com">srtaserifa@icloud.com</a>.{" "}
+              <a href="/tarjeta/">Guardar mi tarjeta ↗</a>
+            </small>
+          </form>
+        </div>
       </main>
-
       <SiteFooter variant="floating" />
     </div>
   );

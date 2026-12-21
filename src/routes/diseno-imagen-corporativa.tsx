@@ -9,9 +9,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
 const BASE_URL = "https://srtaserifa.es";
-const TITLE = "Imagen corporativa e identidad visual | Srta Serifa";
+const TITLE = "Diseño de imagen corporativa para empresas | Srta Serifa";
 const DESCRIPTION =
-  "Diseño de imagen corporativa para empresas: identidad visual, logotipo y sistema gráfico preparados para comunicar con coherencia en cualquier soporte.";
+  "Diseño y rediseño de imagen corporativa para empresas. Logotipo, colores, tipografía y plantillas para tu web y tus presentaciones. Pide presupuesto.";
 const OG_IMAGE = "/og-diseno-imagen-corporativa.png";
 const OG_IMAGE_ALT =
   "Sistema de identidad corporativa con piezas impresas, cuadrícula visual y aplicaciones digitales";
@@ -20,22 +20,22 @@ const services = [
   [
     "01",
     "Diagnóstico de identidad",
-    "Revisar qué debe conservarse, qué confunde y qué necesita el lenguaje visual para representar la dirección de marca.",
+    "Reviso las piezas que ya utilizas y te propongo qué conservar, qué ajustar y qué hace falta diseñar.",
   ],
   [
     "02",
     "Identidad visual",
-    "Construir un lenguaje reconocible: logotipo, tipografía, color, composición y tono.",
+    "Diseño las versiones del logotipo y elijo colores y tipografías que funcionen tanto en pantalla como en papel.",
   ],
   [
     "03",
     "Sistema gráfico y guía de uso",
-    "Convertir la identidad en reglas, plantillas y recursos que un equipo pueda utilizar sin perder coherencia.",
+    "Documento cómo combinar los elementos de la marca, con ejemplos de uso, tamaños mínimos y fondos permitidos.",
   ],
   [
     "04",
-    "Aplicaciones corporativas y digitales",
-    "Llevar esos códigos a presentaciones, contenidos, webs e interfaces para comprobar cómo funciona la identidad.",
+    "Plantillas y aplicaciones",
+    "Preparo las piezas que más usáis, desde una presentación editable hasta una ficha de producto o una cabecera para redes.",
   ],
 ] as const;
 
@@ -108,6 +108,18 @@ const tools = [
 ] as const;
 
 const faqs = [
+  [
+    "¿Cuánto cuesta diseñar la imagen corporativa de una empresa?",
+    "El presupuesto depende de lo que ya tienes y de las piezas que necesitas. Para calcularlo, envíame tu web o una presentación y dime dónde vas a usar la identidad primero. Así podemos separar lo imprescindible para el lanzamiento de lo que puede esperar.",
+  ],
+  [
+    "¿Cuánto tiempo lleva crear una identidad visual?",
+    "El calendario depende de las aplicaciones que diseñemos y de quién tenga que aprobarlas. Si hay una feria, una apertura o una fecha de publicación, podemos organizar las entregas a partir de ese día.",
+  ],
+  [
+    "¿Podrá mi equipo editar las plantillas?",
+    "Sí. Antes de diseñarlas acordamos qué herramientas usáis y qué partes necesitáis cambiar. Por ejemplo, en una propuesta comercial podéis actualizar precios y fotografías manteniendo la composición.",
+  ],
   [
     "¿Qué incluye un proyecto de imagen corporativa?",
     "El alcance depende de cada caso, pero puede incluir diagnóstico visual, logotipo, tipografía, color, sistema gráfico, guía de uso y aplicaciones digitales, corporativas o editoriales.",
@@ -193,33 +205,35 @@ export const Route = createFileRoute("/diseno-imagen-corporativa")({
 
 function CorporateIdentityPage() {
   return (
-    <div className="editorial-page service-page">
+    <div className="editorial-page service-page web-service">
       <main>
         <header className="service-hero">
-          <div className="service-topline">
-            <nav className="book-breadcrumbs" aria-label="Migas de pan">
-              <a href="/">Inicio</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Diseño de imagen corporativa</span>
-            </nav>
-            <p className="editorial-section-label">Identidad visual · sistema · aplicaciones</p>
-          </div>
-          <h1>Diseño de imagen corporativa para marcas que necesitan algo más que un logo.</h1>
-          <p className="editorial-lede">
-            Parto de una dirección de marca definida para convertirla en un lenguaje visual claro,
-            reconocible y preparado para funcionar en cada lugar donde aparece: una presentación,
-            una web, un producto o un contenido.
-          </p>
-          <div className="about-hero-actions">
-            <a
-              className="about-hero-button about-hero-button-primary"
-              href="mailto:srtaserifa@icloud.com"
-            >
-              Cuéntame tu marca ↗
-            </a>
-            <a className="about-hero-button" href="#proceso">
-              Ver cómo trabajo ↓
-            </a>
+          <div className="web-service-copy">
+            <div className="service-topline">
+              <nav className="book-breadcrumbs" aria-label="Migas de pan">
+                <a href="/">Inicio</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Diseño de imagen corporativa</span>
+              </nav>
+              <p className="editorial-section-label">Identidad visual · sistema · aplicaciones</p>
+            </div>
+            <h1>Diseño de imagen corporativa para empresas.</h1>
+            <p className="editorial-lede">
+              Diseño identidades visuales para marcas que empiezan o necesitan renovarse. Trabajo
+              desde el logotipo hasta las plantillas que tu equipo usará para presentar una
+              propuesta, publicar en redes o actualizar la web.
+            </p>
+            <div className="about-hero-actions">
+              <a
+                className="about-hero-button about-hero-button-primary"
+                href="/contacto?tema=identidad"
+              >
+                Pedir presupuesto ↗
+              </a>
+              <a className="about-hero-button" href="#identidad-proyectos">
+                Ver proyectos ↓
+              </a>
+            </div>
           </div>
           <div className="service-hero-workspace">
             <img
@@ -235,26 +249,20 @@ function CorporateIdentityPage() {
 
         <section className="service-intro" aria-labelledby="service-intro-title">
           <div>
-            <p className="editorial-kicker">Qué resuelve</p>
-            <h2 id="service-intro-title">
-              La imagen corporativa no se resuelve en un logo aislado.
-            </h2>
+            <p className="editorial-kicker">El punto de partida</p>
+            <h2 id="service-intro-title">Si tapas el logo, ¿se reconoce tu marca?</h2>
           </div>
           <p>
-            El diseño de imagen corporativa reúne el logotipo, la tipografía, los colores y las
-            reglas gráficas que identifican a una empresa. Mi trabajo conecta esas piezas en un
-            sistema visual reconocible, pensado para funcionar tanto en una presentación como en una
-            web o un producto digital. Así, la marca mantiene su criterio cuando cambia el formato,
-            crece el equipo o aparece un nuevo producto.
+            Pon una propuesta comercial al lado de tu web. Fíjate en cómo se titula una página, qué
+            fotos eliges y qué color usas para destacar una idea. Si parecen de empresas distintas,
+            ahí tenemos una pista de por dónde empezar.
           </p>
         </section>
 
         <section className="service-section" aria-labelledby="service-services-title">
           <div className="service-section-heading">
-            <p className="editorial-kicker">Qué puedo aportar</p>
-            <h2 id="service-services-title">
-              Qué puede incluir un servicio de diseño de imagen corporativa.
-            </h2>
+            <p className="editorial-kicker">Alcance del proyecto</p>
+            <h2 id="service-services-title">¿Qué recibe tu equipo?</h2>
           </div>
           <div className="service-card-grid">
             {services.map(([number, title, text]) => (
@@ -269,15 +277,11 @@ function CorporateIdentityPage() {
 
         <section className="service-proof" aria-labelledby="service-fit-title">
           <p className="editorial-kicker">Cuándo tiene sentido</p>
-          <h2 id="service-fit-title">
-            Una empresa necesita imagen corporativa cuando su marca ya no explica bien quién es.
-          </h2>
+          <h2 id="service-fit-title">¿Hace falta cambiar el logotipo?</h2>
           <p>
-            Puede ocurrir después de un cambio de oferta, una etapa de crecimiento, una fusión o una
-            nueva web. También cuando cada pieza parece hecha por un equipo distinto o el logotipo
-            funciona, pero no existen reglas para convertirlo en presentaciones, contenidos,
-            interfaces y materiales comerciales. En esos casos, el objetivo no es sumar recursos
-            sueltos: es crear una identidad visual que el equipo pueda aplicar con criterio.
+            A veces conviene conservarlo. Si tus clientes ya lo reconocen, podemos empezar por
+            ajustar su lectura en tamaños pequeños y diseñar las piezas que faltan. Si ha cambiado
+            lo que ofrece tu empresa, revisaremos juntos qué debería seguir siendo reconocible.
           </p>
         </section>
 
@@ -288,9 +292,7 @@ function CorporateIdentityPage() {
         >
           <div className="service-section-heading">
             <p className="editorial-kicker">El proceso</p>
-            <h2 id="service-process-title">
-              De una intuición de marca a un sistema que puede crecer.
-            </h2>
+            <h2 id="service-process-title">Cómo trabajaremos juntos.</h2>
           </div>
           <ol className="service-process-list">
             {process.map(([title, text, icon], index) => (
@@ -308,15 +310,14 @@ function CorporateIdentityPage() {
 
         <section className="service-proof" aria-labelledby="service-proof-title">
           <p className="editorial-kicker">Experiencia relacionada</p>
-          <h2 id="service-proof-title">La identidad también tiene que saber comportarse.</h2>
+          <h2 id="service-proof-title">De la marca a la pantalla.</h2>
           <p>
-            En proyectos como <a href="/proyectos/karma-financiero">Karma Financiero</a> y en el
-            trabajo editorial de{" "}
-            <a href="/publicaciones/del-brand-system-al-design-system">cómo un brand system se convierte en design system</a>, la
-            identidad no termina en sus elementos gráficos: organiza una forma de comunicar, diseñar
-            y construir experiencias reconocibles. Si todavía falta definir el lugar que la marca
-            quiere ocupar, conviene empezar por el{" "}
-            <a href="/publicaciones/posicionamiento-de-marca">posicionamiento de marca</a> o el{" "}
+            En <a href="/proyectos/karma-financiero">Karma Financiero</a>, la jerarquía de las
+            cifras ayuda a distinguir el saldo personal de los gastos compartidos. Es un ejemplo de{" "}
+            <a href="/publicaciones/del-brand-system-al-design-system">
+              cómo conectar identidad y diseño de producto
+            </a>
+            . Si aún necesitas definir a quién te diriges, podemos empezar por el{" "}
             <a href="/branding-estrategico">branding estratégico</a>.
           </p>
         </section>
@@ -343,12 +344,14 @@ function CorporateIdentityPage() {
           </ul>
         </section>
 
-        <section className="service-projects" aria-labelledby="service-projects-title">
+        <section
+          id="identidad-proyectos"
+          className="service-projects"
+          aria-labelledby="service-projects-title"
+        >
           <div className="service-section-heading">
             <p className="editorial-kicker">Proyectos relacionados</p>
-            <h2 id="service-projects-title">
-              Identidades que también han tenido que encontrar su forma.
-            </h2>
+            <h2 id="service-projects-title">Dos identidades visuales en uso.</h2>
           </div>
           <div className="service-projects-grid">
             <a className="service-project-card" href="/proyectos/karma-financiero">
@@ -360,7 +363,7 @@ function CorporateIdentityPage() {
                 />
               </div>
               <div className="service-project-copy">
-                <p className="editorial-kicker">Brand system · Digital product</p>
+                <p className="editorial-kicker">Identidad visual · Producto digital</p>
                 <h3>Karma Financiero</h3>
                 <span>Ver proyecto ↗</span>
               </div>
@@ -374,7 +377,7 @@ function CorporateIdentityPage() {
                 />
               </div>
               <div className="service-project-copy">
-                <p className="editorial-kicker">Editorial · Education · Digital product</p>
+                <p className="editorial-kicker">Identidad editorial · Educación</p>
                 <h3>Aprende Historia del Arte</h3>
                 <span>Ver proyecto ↗</span>
               </div>
@@ -405,9 +408,9 @@ function CorporateIdentityPage() {
           <h2 id="service-cta-title">¿Tu marca necesita una identidad visual para crecer?</h2>
           <a
             className="about-hero-button about-hero-button-primary"
-            href="mailto:srtaserifa@icloud.com"
+            href="/contacto?tema=identidad"
           >
-            Hablemos de la marca ↗
+            Pedir presupuesto ↗
           </a>
         </section>
 

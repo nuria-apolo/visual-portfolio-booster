@@ -1,3 +1,4 @@
+import studioPhoto from "@/assets/apolo-office.png";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -117,26 +118,39 @@ export const Route = createFileRoute("/servicios")({
 
 function ServicesPage() {
   return (
-    <div className="editorial-page services-index-page">
+    <div className="editorial-page services-index-page web-service">
       <main>
-        <header className="services-index-hero">
-          <div className="service-topline">
-            <nav className="book-breadcrumbs" aria-label="Migas de pan">
-              <a href="/">Inicio</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Servicios</span>
-            </nav>
-            <p className="editorial-section-label">Servicios · Srta Serifa</p>
+        <header className="service-hero">
+          <div className="web-service-copy">
+            <div className="service-topline">
+              <nav className="book-breadcrumbs" aria-label="Migas de pan">
+                <a href="/">Inicio</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Servicios</span>
+              </nav>
+              <p className="editorial-section-label">Servicios · Srta Serifa</p>
+            </div>
+            <h1>Diseño de marca, web y producto digital.</h1>
+            <p className="editorial-lede">
+              Trabajo en diseño UX, producto digital y sistemas de marca. Puedo ayudarte a definir
+              una experiencia desde el principio o a mejorar una que ya está en uso, a partir de lo
+              que las personas necesitan hacer en ella.
+            </p>
+            <div className="about-hero-actions">
+              <a className="about-hero-button about-hero-button-primary" href="/contacto">
+                Cuéntame tu proyecto ↗
+              </a>
+              <a className="about-hero-button" href="#areas">
+                Ver servicios ↓
+              </a>
+            </div>
           </div>
-          <h1>Una dirección clara para marcas, equipos y productos que están creciendo.</h1>
-          <p className="editorial-lede">
-            Trabajo en diseño UX, producto digital y sistemas de marca. Puedo ayudarte a definir una
-            experiencia desde el principio o a mejorar una que ya está en uso, a partir de lo que
-            las personas necesitan hacer en ella.
-          </p>
+          <div className="service-hero-workspace">
+            <img src={studioPhoto} alt="Interior del estudio de Apolo" />
+          </div>
         </header>
 
-        <section className="services-index-grid" aria-labelledby="services-index-title">
+        <section id="areas" className="services-index-grid" aria-labelledby="services-index-title">
           <div className="services-index-heading">
             <p className="editorial-kicker">Áreas de trabajo</p>
             <h2 id="services-index-title">
@@ -168,7 +182,7 @@ function ServicesPage() {
         </section>
 
         <section className="services-index-closing" aria-labelledby="services-index-closing-title">
-          <p className="editorial-kicker">Una combinación, no un catálogo</p>
+          <p className="editorial-kicker">Contacto</p>
           <h2 id="services-index-closing-title">
             La mayoría de los proyectos necesitan varias de estas áreas a la vez.
           </h2>
@@ -177,11 +191,8 @@ function ServicesPage() {
             necesita dirección o un producto que debe ordenar su experiencia— y definir desde ahí el
             alcance que tenga sentido.
           </p>
-          <a
-            className="about-hero-button about-hero-button-primary"
-            href="mailto:srtaserifa@icloud.com"
-          >
-            Hablemos de vuestro contexto ↗
+          <a className="about-hero-button about-hero-button-primary" href="/contacto">
+            Hablemos de tu proyecto ↗
           </a>
         </section>
       </main>

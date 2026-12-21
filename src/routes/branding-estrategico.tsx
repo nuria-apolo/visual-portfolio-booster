@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import affinityBadge from "@/assets/affinity-badge.png";
-import karmaBrandingCover from "@/assets/karma-branding-cover.jpg";
+import karmaBrandingCover from "@/assets/karma-wordmark-original.svg";
 import figmaBadge from "@/assets/figma-badge.png";
 import karmaBrandSystem from "@/assets/karma-brand-system.jpg";
 import aprendeHistoriaArtePhoto from "@/assets/aprende-historia-arte-photo.png";
@@ -192,43 +192,45 @@ export const Route = createFileRoute("/branding-estrategico")({
 
 function StrategicBrandingPage() {
   return (
-    <div className="editorial-page service-page">
+    <div className="editorial-page service-page web-service">
       <main>
         <header className="service-hero">
-          <div className="service-topline">
-            <nav className="book-breadcrumbs" aria-label="Migas de pan">
-              <a href="/">Inicio</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Branding estratégico</span>
-            </nav>
-            <p className="editorial-section-label">Estrategia · posición · sistema</p>
-          </div>
-          <h1>
-            Branding estratégico para que una marca sepa qué decir, cómo actuar y hacia dónde
-            crecer.
-          </h1>
-          <p className="editorial-lede">
-            Es un servicio para decidir qué lugar quiere ocupar la marca antes de diseñar cómo se
-            verá. El diseño estratégico de marca convierte una intuición de negocio en
-            posicionamiento, propuesta de valor y una dirección compartida.
-          </p>
-          <div className="about-hero-actions">
-            <a
-              className="about-hero-button about-hero-button-primary"
-              href="mailto:srtaserifa@icloud.com"
-            >
-              Hablemos de tu marca ↗
-            </a>
-            <a className="about-hero-button" href="#proceso">
-              Ver cómo trabajo ↓
-            </a>
+          <div className="web-service-copy">
+            <div className="service-topline">
+              <nav className="book-breadcrumbs" aria-label="Migas de pan">
+                <a href="/">Inicio</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Branding estratégico</span>
+              </nav>
+              <p className="editorial-section-label">Estrategia · posición · sistema</p>
+            </div>
+            <h1>
+              Branding estratégico para que una marca sepa qué decir, cómo actuar y hacia dónde
+              crecer.
+            </h1>
+            <p className="editorial-lede">
+              Es un servicio para decidir qué lugar quiere ocupar la marca antes de diseñar cómo se
+              verá. El diseño estratégico de marca convierte una intuición de negocio en
+              posicionamiento, propuesta de valor y una dirección compartida.
+            </p>
+            <div className="about-hero-actions">
+              <a
+                className="about-hero-button about-hero-button-primary"
+                href="mailto:srtaserifa@icloud.com"
+              >
+                Hablemos de tu marca ↗
+              </a>
+              <a className="about-hero-button" href="#proceso">
+                Ver cómo trabajo ↓
+              </a>
+            </div>
           </div>
           <div className="service-hero-workspace branding-hero-workspace">
             <img
               src={karmaBrandingCover}
-              alt="Portada de identidad de Karma Financiero"
-              width={1030}
-              height={678}
+              alt="Logotipo de Karma Financiero"
+              width={410}
+              height={44}
               fetchPriority="high"
               decoding="async"
             />

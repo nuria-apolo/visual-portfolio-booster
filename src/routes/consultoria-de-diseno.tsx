@@ -118,38 +118,40 @@ export const Route = createFileRoute("/consultoria-de-diseno")({
 
 function DesignConsultingLanding() {
   return (
-    <div className="editorial-page service-page design-consulting-landing">
+    <div className="editorial-page service-page web-service design-consulting-landing">
       <main>
         <header className="service-hero">
-          <div className="service-topline">
-            <nav className="book-breadcrumbs" aria-label="Migas de pan">
-              <a href="/">Inicio</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Consultoría de diseño</span>
-            </nav>
-            <p className="editorial-section-label">
-              Dirección de diseño · estrategia · producto digital
+          <div className="web-service-copy">
+            <div className="service-topline">
+              <nav className="book-breadcrumbs" aria-label="Migas de pan">
+                <a href="/">Inicio</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Consultoría de diseño</span>
+              </nav>
+              <p className="editorial-section-label">
+                Dirección de diseño · estrategia · producto digital
+              </p>
+            </div>
+
+            <h1>Consultoría de diseño para liderar equipos y dar dirección a productos digitales.</h1>
+            <p className="editorial-lede">
+              Una mirada externa para desbloquear decisiones, traducir los objetivos de negocio al
+              trabajo de diseño y ayudar a tu equipo a construir con un criterio compartido.
             </p>
+
+            <div className="about-hero-actions">
+              <a
+                className="about-hero-button about-hero-button-primary"
+                href="mailto:srtaserifa@icloud.com"
+              >
+                Cuéntame qué está pasando ↗
+              </a>
+              <a className="about-hero-button" href="#enfoque">
+                Ver el enfoque ↓
+              </a>
+            </div>
+
           </div>
-
-          <h1>Consultoría de diseño para liderar equipos y dar dirección a productos digitales.</h1>
-          <p className="editorial-lede">
-            Una mirada externa para desbloquear decisiones, traducir los objetivos de negocio al
-            trabajo de diseño y ayudar a tu equipo a construir con un criterio compartido.
-          </p>
-
-          <div className="about-hero-actions">
-            <a
-              className="about-hero-button about-hero-button-primary"
-              href="mailto:srtaserifa@icloud.com"
-            >
-              Cuéntame qué está pasando ↗
-            </a>
-            <a className="about-hero-button" href="#enfoque">
-              Ver el enfoque ↓
-            </a>
-          </div>
-
           <div className="service-hero-workspace">
             <img
               src={designConsultingHero}

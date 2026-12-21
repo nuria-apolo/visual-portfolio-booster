@@ -1861,3 +1861,105 @@ body:has(.book-note[open]) {overflow:hidden}
 @media(max-width:420px){
   .web-service .about-skills-grid {grid-template-columns:minmax(0,1fr)}
 }
+
+/* Service pages and contact */
+.portfolio-shell .web-service :is(.service-card,.services-area-card,.service-related-link,.about-skill-card) {
+  background:var(--portfolio-canvas);
+  border:0;
+  border-radius:var(--portfolio-radius);
+}
+.web-service :is(.service-hero-workspace,.service-topline,.about-hero-actions) {min-width:0}
+.web-service .service-hero-workspace {max-width:none;aspect-ratio:auto}
+.web-service .service-hero-workspace img {min-height:100%}
+.web-service .service-card-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));
+  padding:0;
+  gap:var(--portfolio-gap);
+}
+.web-service .service-card-grid .service-card {margin:0;overflow-wrap:anywhere}
+.web-service :is(.service-proof,.service-intro) {row-gap:1.4rem}
+.web-service :is(.service-section,.service-projects,.services-index-grid) {scroll-margin-top:100px}
+.web-service .services-area-grid {gap:var(--portfolio-gap)}
+.portfolio-shell .web-service .services-index-closing {max-width:none}
+.web-service .services-index-closing h2 {max-width:34ch}
+.web-service .services-area-card:hover {background:#e8e8e8}
+.portfolio-shell .legal-page {background:transparent}
+.portfolio-shell .legal-header {display:none}
+.portfolio-shell .legal-content,.portfolio-shell .book-page {
+  width:100%;
+  padding:clamp(22px,4vw,64px);
+  margin:0 0 var(--portfolio-gap);
+  background:white;
+  border-radius:var(--portfolio-radius);
+  overflow-wrap:anywhere;
+}
+.legal-content .legal-section {scroll-margin-top:100px}
+.legal-content .legal-section > div {max-width:78ch}
+
+.contact-heading,.contact-form,.contact-reel {
+  border-radius:var(--portfolio-radius);
+  background:white;
+}
+.contact-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:24px;
+  padding:clamp(24px,4vw,60px);
+  margin-bottom:var(--portfolio-gap);
+}
+.contact-heading .book-breadcrumbs {margin:0 0 18px}
+.contact-heading h1,.contact-heading .about-hero-actions {margin:0}
+.contact-heading .about-hero-button {background:white;border:1px solid #d5d5d5}
+.contact-heading .about-hero-button:hover {background:var(--portfolio-canvas);color:#171717}
+.contact-layout {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--portfolio-gap);
+  margin-bottom:var(--portfolio-gap);
+}
+.contact-reel {position:relative;overflow:hidden;background:#222}
+.contact-reel video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contact-reel button {
+  position:absolute;bottom:20px;right:20px;
+  display:grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;
+  color:#171717;background:#fff;cursor:pointer;
+}
+.contact-form {
+  display:grid;gap:20px;
+  padding:clamp(20px,2.4vw,38px);
+  font-weight:500;
+}
+.contact-form > label {display:grid;gap:8px;min-width:0}
+.contact-form :is(input:not([type=radio]),select,textarea) {
+  width:100%;min-width:0;border:1px solid transparent;
+  background:var(--portfolio-canvas);border-radius:14px;
+  color:#171717;padding:13px 16px;font:400 16px/1.4 var(--font-sans);
+}
+.contact-form textarea {resize:vertical;min-height:120px}
+.contact-form fieldset {min-width:0;border:none;padding:0;margin:0}
+.contact-form legend {margin-bottom:6px}
+.contact-form fieldset label {display:flex;align-items:center;gap:10px;font-weight:400;cursor:pointer;min-height:30px}
+.contact-form input[type=radio] {accent-color:#171717;width:16px;height:16px}
+.contact-form button {border-radius:99px;background:#171717;color:white;padding:14px;cursor:pointer}
+.contact-form button:hover {background:#343434}
+.contact-form small {color:#626262;font-weight:400;font-size:14px;overflow-wrap:anywhere}
+.contact-form small a {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){
+  .contact-layout,.web-service .services-area-grid {grid-template-columns:minmax(0,1fr)}
+  .contact-reel {aspect-ratio:1.35}
+  .contact-heading .about-hero-actions {display:flex;flex-wrap:wrap;gap:8px}
+  .contact-heading .about-hero-button {font-size:15px!important;padding:10px 14px}
+  .web-service .service-hero-workspace img {height:auto}
+}
+.web-service .branding-hero-workspace {
+  display:grid;
+  place-items:center;
+  padding:10%;
+  background:#e4f782;
+  min-height:clamp(200px,28vw,440px);
+}
+.web-service .branding-hero-workspace img {min-height:0;height:auto;object-fit:contain;transform:none}
