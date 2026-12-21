@@ -61,7 +61,7 @@ export async function contact(req, env) {
   } catch {
     return reply(400);
   }
-  if (!data || data.website) return reply(400);
+  if (!data || data.website || data.privacy !== "read") return reply(400);
   const field = (key) => (typeof data[key] === "string" ? data[key].trim() : "");
   const name = field("name"),
     email = field("email"),

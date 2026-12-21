@@ -214,6 +214,15 @@ function ContactPage() {
                 placeholder="Cuéntame qué necesitas, en qué punto estás y qué fechas tienes en mente."
               />
             </label>
+            <label className="contact-privacy">
+              <input type="checkbox" name="privacy" value="read" required />
+              <span>
+                He leído la{" "}
+                <a href="/legal#privacidad" target="_blank" rel="noopener noreferrer">
+                  política de privacidad
+                </a>.
+              </span>
+            </label>
             <button type="submit" disabled={status === "sending"}>
               {status === "sending" ? "Enviando…" : "Enviar mensaje ↗"}
             </button>
@@ -225,8 +234,7 @@ function ContactPage() {
                 "No se ha podido confirmar el envío. Revisa los datos o escríbeme directamente por correo."}
             </div>
             <small>
-              Usaré tus datos para responder a tu consulta.{" "}
-              <a href="/legal#privacidad">Privacidad</a>
+              Usaré tus datos para responder a tu consulta.
               <br />
               También puedes escribirme a{" "}
               <a href="mailto:srtaserifa@icloud.com">srtaserifa@icloud.com</a> o{" "}

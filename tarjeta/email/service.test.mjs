@@ -160,6 +160,7 @@ test("Contacto solo envía al buzón de Núria y permite responder al visitante"
   const fields = {
     name: "Prueba",
     email: "test@example.org",
+    privacy: "read",
     topic: "Imagen corporativa",
     message: "Hola, ¿podemos hablar?",
   };
@@ -174,6 +175,9 @@ test("Contacto solo envía al buzón de Núria y permite responder al visitante"
     );
   assert.equal((await submit({}, "https://example.org")).status, 403);
   for (const extra of [
+    { privacy: undefined },
+    { privacy: false },
+    { privacy: "false" },
     { website: "spam" },
     { message: " " },
     { email: "foo@bar.com\nbcc:bad" },
