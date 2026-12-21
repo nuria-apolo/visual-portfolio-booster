@@ -1,3 +1,4 @@
+import { processAlerts } from "./alerts.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -5,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { contact, signup, processEmail, unsubscribe } from "./service.mjs";
 function setup(t) {
   const sql = new DatabaseSync(":memory:");
-  for (const f of ["../schema.sql", "schema.sql", "consent.sql"])
+  for (const f of ["../schema.sql", "schema.sql", "consent.sql", "alerts.sql"])
     sql.exec(readFileSync(new URL(f, import.meta.url), "utf8"));
   const DB = {
     prepare(query) {
@@ -38,7 +39,7 @@ function setup(t) {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url, params) => {
     const body = params.body && JSON.parse(params.body);
-    calls.push({ url, body, method: params.method });
+    calls.push({ url, body, method: params.method, key: params.headers["Idempotency-Key"] });
     if (params.method === "GET") return new Response(null, { status: 404 });
     return Response.json({ id: "simulated" });
   });
@@ -192,4 +193,55 @@ test("Contacto solo envía al buzón de Núria y permite responder al visitante"
   fetch.mock.mockImplementation(async () => new Response(null, { status: 500 }));
   sql.exec("DELETE FROM email_limits");
   assert.equal((await submit()).status, 502);
+});
+
+test("Aviso privado solo tras un alta nueva, sin exponer direcciones ni enlaces personales", async (t) => {
+  const { env, sql, post, calls } = setup(t);
+  env.SUBSCRIBERS_ADMIN = "owner@example.com";
+  await post(prefs);
+  await processAlerts(env);
+  assert.equal(calls.length, 1);
+  const token = calls[0].body.text.split("#")[1];
+  await post({ token });
+  await Promise.all([processAlerts(env), processAlerts(env)]);
+  assert.equal(calls.length, 2);
+  const notice = calls[1].body;
+  assert.deepEqual(notice.to, [env.SUBSCRIBERS_ADMIN]);
+  assert.match(notice.text, /Artículos/);
+  assert.match(notice.html, /tarjeta\/suscriptores/);
+  const { manage, stop } = sql.prepare("SELECT manage,stop FROM email_members").get();
+  for (const item of [prefs.email, token, manage, stop])
+    assert.ok(!JSON.stringify(notice).includes(item));
+  await post({ manage, action: "save", article: false, project: true });
+  await post(prefs);
+  await post({ token: calls.at(-1).body.text.split("#")[1] });
+  await post({ manage, action: "remove" });
+  await processAlerts(env);
+  assert.equal(calls.length, 3);
+  assert.equal(sql.prepare("SELECT count(*) n FROM subscription_alerts").get().n, 0);
+});
+test("Avisos de navegador con reintento estable y sin duplicados al editar preferencias", async (t) => {
+  const { env, sql, calls } = setup(t);
+  env.SUBSCRIBERS_ADMIN = "owner@example.com";
+  sql.exec(
+    "INSERT INTO subscriptions(endpoint,keys_json,article,project,consent_at) VALUES ('private','{}',1,1,unixepoch()); UPDATE subscriptions SET article=0;",
+  );
+  const original = globalThis.fetch;
+  let key;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    key = options.headers["Idempotency-Key"];
+    return Response.json({}, { status: 503 });
+  });
+  t.mock.method(console, "error", () => {});
+  await processAlerts(env);
+  globalThis.fetch.mock.restore();
+  assert.equal(globalThis.fetch, original);
+  await processAlerts(env);
+  assert.equal(calls.length, 0);
+  sql.exec("UPDATE subscription_alerts SET ready=0");
+  await processAlerts(env, 5);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].key, key);
+  assert.match(calls[0].body.subject, /dispositivo/);
+  assert.ok(!calls[0].body.text.includes("private"));
 });

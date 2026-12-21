@@ -1,3 +1,4 @@
+import { processAlerts } from "./email/alerts.mjs";
 import { allowed, auth } from "./email/admin.mjs";
 import loginPage from "./email/login.html";
 import loginScript from "./email/login.txt";
@@ -234,7 +235,9 @@ export default {
       await Promise.all([
         deliver(env),
         processEmail(env),
+        processAlerts(env, 5),
         env.DB.batch([
+          env.DB.prepare("DELETE FROM subscription_alerts WHERE created<=unixepoch()-86400"),
           env.DB.prepare("DELETE FROM admin_sessions WHERE expires<=unixepoch()"),
           env.DB.prepare(
             "UPDATE admin_challenge SET proof=NULL WHERE expires<=unixepoch() AND proof IS NOT NULL",
@@ -246,7 +249,7 @@ export default {
       ]);
     }
   },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const { pathname } = new URL(req.url);
     if (pathname === "/tarjeta") return Response.redirect(new URL("/tarjeta/", req.url), 302);
     if (!pathname.startsWith("/tarjeta/")) return reply("", "text/plain", 404);
@@ -289,8 +292,12 @@ export default {
     }
     if (route === "contacto") return contact(req, env);
     if (route === "baja" && req.method === "POST") return unsubscribe(req, env);
-    if (route === "correo" && req.method === "POST") return signup(req, env);
-    if (req.method === "POST" && route === "subscription") return manage(req, env);
+    if (req.method === "POST" && (route === "correo" || route === "subscription")) {
+      const response = await (route === "correo" ? signup(req, env) : manage(req, env));
+      if (route === "correo" ? response.status === 204 : response.status === 200)
+        ctx.waitUntil(processAlerts(env));
+      return response;
+    }
     if (!["GET", "HEAD"].includes(req.method)) return bad();
     if (Object.hasOwn(assets, route)) return reply(...assets[route]);
     if (route === "correo.js") return reply(emailForm, "application/javascript");
