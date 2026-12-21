@@ -153,7 +153,7 @@ Los datos incluidos voluntariamente en un correo se utilizan para responder a la
 
 ## Cookies y medición
 
-El sitio no utiliza cookies propias de analítica, publicidad comportamental ni perfiles de usuario. Los recursos externos solo se solicitan cuando son necesarios para servir contenido o cuando una persona activa expresamente un contenido de terceros.
+El sitio no utiliza cookies propias de analítica, publicidad comportamental ni perfiles de usuario. La posición de lectura se guarda en la sesión. Google Translate requiere autorización previa y se puede desactivar con ES. Los avisos por correo se confirman mediante un enlace y permiten gestionar preferencias y darse de baja en cada envío. Los avisos del navegador se gestionan desde la tarjeta.
 
 ## Contacto
 

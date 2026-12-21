@@ -1,0 +1,95 @@
+const input = document.querySelector("input");
+const body = document.querySelector("tbody");
+const filters = document.querySelectorAll("[data-topic]");
+const statusBox = document.querySelector("output");
+const prev = document.querySelector("#prev"),
+  next = document.querySelector("#next");
+const date = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", dateStyle: "medium" });
+let topic = "",
+  page = 1,
+  generation = 0,
+  timer;
+function clearList() {
+  body.replaceChildren();
+  document.querySelector("#pagination").hidden = true;
+  for (const id of ["total", "articles", "projects"]) document.getElementById(id).textContent = "–";
+}
+async function load() {
+  clearTimeout(timer);
+  const current = ++generation;
+  clearList();
+  statusBox.textContent = "Cargando…";
+  try {
+    const res = await fetch("/tarjeta/suscriptores", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ search: input.value, topic, page }),
+      cache: "no-store",
+      redirect: "error",
+    });
+    if (!res.ok) throw Error();
+    const data = await res.json();
+    if (generation !== current) return;
+    if (page > 1 && !data.members.length) {
+      page = 1;
+      return load();
+    }
+    for (const id of ["total", "articles", "projects"])
+      document.getElementById(id).textContent = data[id];
+    for (const row of data.members) {
+      const tr = body.insertRow();
+      tr.insertCell().textContent = row.email;
+      const tags = tr.insertCell();
+      for (const [key, label] of [
+        ["article", "Artículos"],
+        ["project", "Proyectos"],
+      ]) {
+        if (!row[key]) continue;
+        const tag = document.createElement("span");
+        tag.className = key;
+        tag.textContent = label;
+        tags.append(tag);
+      }
+      tr.insertCell().textContent = date.format(row.confirmed * 1000);
+    }
+    prev.disabled = page === 1;
+    next.disabled = page * 25 >= data.found;
+    document.querySelector("#pagination").hidden = data.found <= 25;
+    statusBox.textContent = data.found
+      ? (page - 1) * 25 + 1 + "–" + ((page - 1) * 25 + data.members.length) + " de " + data.found
+      : "Sin resultados";
+  } catch {
+    if (generation !== current) return;
+    clearList();
+    statusBox.textContent =
+      "No se pudo cargar la lista. Recarga la página para verificar tu acceso.";
+  }
+}
+input.oninput = () => {
+  generation++;
+  clearTimeout(timer);
+  page = 1;
+  timer = setTimeout(load, 300);
+};
+for (const button of filters)
+  button.onclick = () => {
+    topic = button.dataset.topic;
+    for (const other of filters) other.setAttribute("aria-pressed", String(other === button));
+    page = 1;
+    load();
+  };
+prev.onclick = () => {
+  page--;
+  load();
+};
+next.onclick = () => {
+  page++;
+  load();
+};
+window.addEventListener("pagehide", () => {
+  generation++;
+  clearTimeout(timer);
+  clearList();
+  input.value = "";
+});
+window.addEventListener("pageshow", load);

@@ -115,7 +115,7 @@
         <a href="/"><img src="/logo-srta-serifa.svg" width="40" height="40" alt="" />srtaserifa</a>
       </header>
       <h1>Novedades por correo</h1>
-      <p id="intro">Te escribiré cuando publique algo nuevo. Elige qué quieres recibir.</p>
+      <p id="intro">Elige uno o los dos temas. Te escribiré cuando publique algo nuevo.</p>
       <form method="post">
         <div id="fields">
           <label
@@ -128,22 +128,23 @@
               required
           /></label>
           <label class="topic"
-            ><span>Artículos</span><input name="article" type="checkbox" checked
+            ><span>Artículos</span><input name="article" type="checkbox"
           /></label>
           <label class="topic"
             ><span style="background: #8dceff">Proyectos</span
-            ><input name="project" type="checkbox" checked
+            ><input name="project" type="checkbox"
           /></label>
           <small
-            >Al confirmar, aceptas recibir los avisos que elijas de Núria López a través de Resend.
-            Podrás cambiar tus preferencias o darte de baja en cada correo.
-            <a href="/legal#privacidad">Privacidad</a></small
+            >Al confirmar por correo, das tu consentimiento a Núria López para enviarte los avisos
+            que elijas. Cloudflare guarda tu suscripción y Resend envía los correos. Puedes
+            cambiar de tema o darte de baja gratis desde cada aviso.
+            <a href="/legal#privacidad">Ver política de privacidad</a></small
           >
         </div>
         <button>Enviarme la confirmación</button>
       </form>
-      <output aria-live="polite"></output>
-      <footer><a href="/tarjeta/">Volver a la tarjeta ↗</a></footer>
+      <output role="status" aria-live="polite"></output>
+      <footer><a href="/tarjeta/">Volver a la tarjeta ↗</a> · <a href="/legal#privacidad">Privacidad</a></footer>
     </main>
     <script src="correo.js"></script>
   </body>

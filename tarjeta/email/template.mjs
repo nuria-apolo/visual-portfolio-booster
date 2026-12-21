@@ -18,7 +18,7 @@ export function publication({ kind, title, url, summary, art, preferences, previ
     ? "Vista previa · No se ha creado ninguna suscripción."
     : 'Recibes este correo porque elegiste los avisos de Srta Serifa.<br><a style="color:#56565b" href="' +
       unsubscribe +
-      '">Gestionar preferencias o darme de baja</a>';
+      '">Gestionar preferencias o darme de baja</a> · <a style="color:#56565b" href="https://srtaserifa.es/legal#privacidad">Privacidad</a>';
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="margin:0;background:#f0f0f0;color:#171717;font-family:Arial,Helvetica,sans-serif">
 <div style="display:none;max-height:0;overflow:hidden">${esc(summary)}</div>
@@ -41,6 +41,6 @@ ${art ? '<td align="right" width="100"><img src="' + esc(art) + '" width="96" he
   return {
     subject,
     html,
-    text: `Núria López · Srta Serifa\n\n${label}\n${title}\n\n${summary}\n\n${cta} → ${url}\n\n${preview ? "Vista previa · No se ha creado ninguna suscripción." : "Gestionar preferencias o darme de baja: " + unsubscribe}`,
+    text: `Núria López · Srta Serifa\n\n${label}\n${title}\n\n${summary}\n\n${cta} → ${url}\n\n${preview ? "Vista previa · No se ha creado ninguna suscripción." : "Gestionar preferencias o darme de baja: " + unsubscribe + "\nPrivacidad: https://srtaserifa.es/legal#privacidad"}`,
   };
 }

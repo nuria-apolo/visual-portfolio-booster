@@ -1,5 +1,5 @@
 import { NewsSignup } from "./NewsSignup";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import srtaFooterLogo from "@/assets/srta-footer.svg";
 import { useRouterState } from "@tanstack/react-router";
 import { LINKEDIN_PROFILE_URL } from "@/lib/seo";
@@ -111,8 +111,40 @@ function LanguageLinks() {
     select: (state) => new URLSearchParams(state.location.searchStr).get("lang") === "en",
   });
   const [failed, setFailed] = useState(false);
+  const consent = useRef<HTMLDialogElement>(null);
+  function language(accept: boolean) {
+    const url = new URL(location.href);
+    try {
+      if (accept) sessionStorage.setItem("srta-translate-v1", "en");
+      else sessionStorage.removeItem("srta-translate-v1");
+    } catch {
+      if (accept) {
+        consent.current?.close();
+        setFailed(true);
+        return;
+      }
+    }
+    consent.current?.close();
+    if (accept) url.searchParams.set("lang", "en");
+    else {
+      for (const domain of ["", "; Domain=srtaserifa.es"]) {
+        document.cookie = "googtrans=; Max-Age=0; Path=/" + domain;
+      }
+      url.searchParams.delete("lang");
+    }
+    if (accept || english) location.replace(url.href);
+  }
   useEffect(() => {
     if (new URLSearchParams(location.search).get("lang") !== "en") return;
+    try {
+      if (sessionStorage.getItem("srta-translate-v1") !== "en") {
+        consent.current?.showModal();
+        return;
+      }
+    } catch {
+      setFailed(true);
+      return;
+    }
     for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]')) {
       const url = new URL(link.href);
       if (
@@ -166,19 +198,44 @@ function LanguageLinks() {
         aria-label="English / Inglés"
         aria-checked={english}
         title={english ? "Volver al español" : "Traducir al inglés con Google Translate"}
-        onClick={() => {
-          const url = new URL(location.href);
-          if (english) {
-            document.cookie = "googtrans=; Max-Age=0; Path=/";
-            url.searchParams.delete("lang");
-          } else url.searchParams.set("lang", "en");
-          location.assign(url.href);
-        }}
+        onClick={() => (english ? language(false) : consent.current?.showModal())}
       >
         <span lang="es">ES</span>
         <i aria-hidden="true" />
         <span lang="en">EN</span>
       </button>
+      <dialog
+        ref={consent}
+        className="translation-consent"
+        aria-labelledby="translate-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          language(false);
+        }}
+      >
+        <h2 id="translate-title" lang="en">
+          Translate with Google?
+        </h2>
+        <p lang="en">
+          Google will receive the page content and your IP address and may use cookies. Allow
+          translation for this tab? Choose ES to stop.
+        </p>
+        <p>
+          Google recibirá el contenido de la página y tu IP y puede usar cookies. Puedes retirar el
+          permiso pulsando ES.
+        </p>
+        <a href="/legal#cookies" target="_blank" rel="noopener noreferrer">
+          Cookies y privacidad ↗
+        </a>
+        <div>
+          <button type="button" onClick={() => language(false)}>
+            No, gracias
+          </button>
+          <button type="button" onClick={() => language(true)}>
+            Aceptar / Allow
+          </button>
+        </div>
+      </dialog>
       {failed && <small role="alert">Traducción no disponible</small>}
     </div>
   );
@@ -186,75 +243,81 @@ function LanguageLinks() {
 
 export function SiteFooter({ variant = "light" }: SiteFooterProps) {
   const showNews = useRouterState({
-    select: ({location}) => /^\/(publicaciones|proyectos)\/[^/]+\/?$/.test(location.pathname)
-      && !location.pathname.startsWith("/publicaciones/treinta-mililitros"),
+    select: ({ location }) =>
+      /^\/(publicaciones|proyectos)\/[^/]+\/?$/.test(location.pathname) &&
+      !location.pathname.startsWith("/publicaciones/treinta-mililitros"),
   });
   const isDark = variant === "dark";
   if (variant === "floating")
     return (
       <>
-      {showNews && <NewsSignup />}
-      <footer className="compact-footer">
-        <div className="compact-row">
-          <a href="/" aria-label="Inicio de Srta Serifa">
-            <img src={srtaFooterLogo} alt="" width="42" height="42" />
-          </a>
-          <nav className="footer-sections" aria-label="Secciones de Srta Serifa">
-            {footerLinks.map((link) => (
-              <a key={link.href} href={link.href}>
-                {link.label}
-              </a>
-            ))}
-            <a href="/contacto">Contacto</a>
-            <a href="/tarjeta/">Guarda mi tarjeta ↗</a>
-          </nav>
-          <div className="footer-actions">
-            <SocialLinks className="compact-social" />
-            <LanguageLinks />
+        {showNews && <NewsSignup />}
+        <footer className="compact-footer">
+          <div className="compact-row">
+            <a href="/" aria-label="Inicio de Srta Serifa">
+              <img src={srtaFooterLogo} alt="" width="42" height="42" />
+            </a>
+            <nav className="footer-sections" aria-label="Secciones de Srta Serifa">
+              {footerLinks.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+              <a href="/contacto">Contacto</a>
+              <a href="/tarjeta/">Guarda mi tarjeta ↗</a>
+            </nav>
+            <div className="footer-actions">
+              <SocialLinks className="compact-social" />
+              <LanguageLinks />
+            </div>
           </div>
-        </div>
-        <div className="compact-copy">
-          <strong>_ Product Designer</strong>
-          <br />
-          Trabajo con inteligencia artesanal: la tecnología para explorar, el criterio para decidir.
-          <br />
-          Actualmente soy{" "}
-          <a href="/rol">
-            <strong>Head of Design</strong> en Apolo. Propulsora de Marcas.
-          </a>
-        </div>
-        <div className="compact-row compact-legal">
-          <nav aria-label="Textos legales">
-            {legalLinks.slice(0, 3).map((link) => (
-              <a key={link.href} href={link.href}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
-          <div className="footer-signoff">
-            <Copyright />
-            <button
-              type="button"
-              className="footer-up"
-              aria-label="Volver arriba"
-              onClick={() => {
-                document.getElementById("main-content")?.focus({ preventScroll: true });
-                window.scrollTo({
-                  top: 0,
-                  behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                    ? "instant"
-                    : "smooth",
-                });
-              }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 22V3M3.5 11.5 12 3l8.5 8.5" stroke="currentColor" strokeWidth="1.8" />
-              </svg>
-            </button>
+          <div className="compact-copy">
+            <strong>_ Product Designer</strong>
+            <br />
+            Trabajo con inteligencia artesanal: la tecnología para explorar, el criterio para
+            decidir.
+            <br />
+            Actualmente soy{" "}
+            <a href="/rol">
+              <strong>Head of Design</strong> en Apolo. Propulsora de Marcas.
+            </a>
           </div>
-        </div>
-        <div id="translation-widget" />
-      </footer>
+          <div className="compact-row compact-legal">
+            <nav aria-label="Textos legales">
+              {legalLinks.slice(0, 3).map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <div className="footer-signoff">
+              <Copyright />
+              <button
+                type="button"
+                className="footer-up"
+                aria-label="Volver arriba"
+                onClick={() => {
+                  document.getElementById("main-content")?.focus({ preventScroll: true });
+                  window.scrollTo({
+                    top: 0,
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                      ? "instant"
+                      : "smooth",
+                  });
+                }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 22V3M3.5 11.5 12 3l8.5 8.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="translation-widget" />
+        </footer>
       </>
     );
 

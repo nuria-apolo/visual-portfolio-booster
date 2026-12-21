@@ -164,12 +164,13 @@ export async function signup(req, env) {
   }
 }
 export async function processEmail(env) {
-  if (!enabled(env)) return;
   const db = env.DB;
   await db.batch([
     db.prepare("DELETE FROM email_pending WHERE created<unixepoch()-86400"),
     db.prepare("DELETE FROM email_limits WHERE expires<unixepoch()"),
+    db.prepare("DELETE FROM consent_events WHERE expires<=unixepoch()"),
   ]);
+  if (!enabled(env)) return;
   const { results } = await db
     .prepare(
       `SELECT j.url,j.member,j.attempts,m.email,m.manage,m.stop,m.article,m.project,p.title,p.kind,o.summary

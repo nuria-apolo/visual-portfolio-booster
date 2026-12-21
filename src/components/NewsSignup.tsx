@@ -69,7 +69,10 @@ export function NewsSignup() {
             : email
               ? (mode === "blocked" ? "Los avisos están bloqueados. " : "") +
                 "Elige si quieres recibir nuevos artículos, proyectos o ambos."
-              : "Recibe avisos de nuevos artículos y proyectos en este dispositivo. Puedes darte de baja cuando quieras."}
+              : "Recibe avisos de nuevos artículos y proyectos en este dispositivo. Puedes darte de baja cuando quieras."}{" "}
+          <a href="/legal#privacidad" style={{ textDecoration: "underline" }}>
+            Privacidad
+          </a>
         </p>
         {!email && (
           <a className="news-help" href="/tarjeta/correo">

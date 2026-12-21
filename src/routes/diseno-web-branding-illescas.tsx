@@ -34,7 +34,7 @@ const APOLO_PROJECTS: ApoloProject[] = [
     href: "https://www.universoapolo.com/branding/autoescuela-almagro",
   },
   {
-    video: "https://framerusercontent.com/assets/KhhvunTu68tjLG0qZDTWsdVWy0.mp4",
+    video: "/media/rol-01.mp4",
     title: "Apadis",
     href: "https://www.universoapolo.com/branding/apadis",
   },
@@ -44,7 +44,7 @@ const APOLO_PROJECTS: ApoloProject[] = [
     href: "https://www.universoapolo.com/memoria-travesia-de-la-innovacion-2023/",
   },
   {
-    video: "https://framerusercontent.com/assets/l4szABzPptxDDVqdQYsRWSHAbA.mp4",
+    video: "/media/rol-02.mp4",
     title: "Weuta, el e-commerce de Ceuta",
     href: "https://www.universoapolo.com/branding/weuta",
   },

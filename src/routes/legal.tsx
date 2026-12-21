@@ -38,8 +38,8 @@ function LegalPage() {
         <p className="legal-kicker">Información del sitio</p>
         <h1>Textos legales.</h1>
         <p className="legal-intro">
-          Esta página reúne la información sobre el uso de esta web, el tratamiento de datos y las
-          formas de contacto con Srta Serifa.
+          Información sobre el uso de esta web y tus datos. Última actualización del 21 de diciembre
+          de 2026.
         </p>
 
         <section id="aviso-legal" className="legal-section">
@@ -52,10 +52,11 @@ function LegalPage() {
               sitio puedes escribir a srtaserifa@icloud.com.
             </p>
             <p>
-              Esta web es el portfolio y espacio profesional personal de Núria López. Los
-              contenidos, textos, imágenes y elementos gráficos están protegidos por la normativa
-              aplicable de propiedad intelectual. No se permite su reproducción o reutilización sin
-              autorización previa.
+              Esta web es el portfolio y espacio profesional personal de Núria López. Los textos,
+              imágenes, vídeos y diseños pertenecen a sus respectivos titulares. Para reutilizarlos
+              necesitas autorización, salvo en los casos permitidos por ley. Los enlaces a redes
+              sociales y a NOTE© en Substack abren servicios con sus propias políticas. Suscribirte
+              aquí no te da de alta en esos servicios.
             </p>
           </div>
         </section>
@@ -66,8 +67,8 @@ function LegalPage() {
             <h2>Privacidad</h2>
             <p>
               La responsable del tratamiento es Núria López. Si escribes a través del correo
-              electrónico, se tratarán los datos que incluyas para responder a tu consulta, gestionar
-              una posible colaboración o mantener la comunicación solicitada.
+              electrónico, se tratarán los datos que incluyas para responder a tu consulta,
+              gestionar una posible colaboración o mantener la comunicación solicitada.
             </p>
             <p>
               La base jurídica será la adopción de medidas precontractuales cuando la consulta esté
@@ -77,27 +78,61 @@ function LegalPage() {
               durante los plazos legales aplicables para atender posibles responsabilidades.
             </p>
             <p>
-              Si solicitas avisos por correo, Núria López utiliza tu dirección y los temas elegidos
-              para enviarte las novedades que confirmes. Cloudflare guarda tus preferencias y Resend envía los correos.
-              La solicitud pendiente caduca en 24 horas. Puedes retirar tu consentimiento desde el
-              enlace de baja de cada aviso.
+              Si solicitas novedades por correo, Núria López utiliza tu dirección para enviarte
+              avisos de los artículos o proyectos que elijas. La base jurídica es tu consentimiento,
+              que das al confirmar la suscripción desde tu correo. Si no confirmas en 24 horas, la
+              solicitud caduca y se elimina en el siguiente ciclo de limpieza.
             </p>
             <p>
-              Si activas los avisos de la tarjeta, Núria López utiliza la dirección de entrega y
-              los datos técnicos de tu suscripción, la fecha y los temas que elijas para enviarte
+              Mientras sigas de alta, guardamos tu dirección, la fecha de confirmación y tus
+              preferencias en Cloudflare. Utilizamos Resend para enviar los correos. En cada aviso
+              encontrarás el enlace «Gestionar preferencias o darme de baja». Desde ahí puedes
+              cambiar los temas o retirar tu consentimiento gratis y sin contraseña. Al darte de
+              baja, eliminamos tu suscripción de la lista y cancelamos los avisos pendientes. La
+              retirada del consentimiento no afecta a la licitud del tratamiento anterior.
+            </p>
+            <p>
+              Si activas los avisos de la tarjeta, Núria López utiliza la dirección de entrega y los
+              datos técnicos de tu suscripción, la fecha y los temas que elijas para enviarte
               novedades con tu consentimiento. Cloudflare aloja el registro y el servicio de
               notificaciones de tu navegador entrega los avisos. Puedes cambiar los temas o retirar
-              tu consentimiento en «Mis avisos» de la <a href="/tarjeta/">tarjeta</a>. Al darte de baja
-              desde la tarjeta o cuando el servicio indique que la suscripción ha caducado, se elimina
-              el registro.
+              tu consentimiento en «Mis avisos» de la <a href="/tarjeta/">tarjeta</a>. Al darte de
+              baja desde la tarjeta o cuando el servicio indique que la suscripción ha caducado, se
+              elimina el registro.
             </p>
             <p>
-              No se venden ni se ceden datos personales con fines comerciales. Podrán intervenir
-              proveedores técnicos de correo y alojamiento necesarios para prestar el servicio. No se
-              elaboran perfiles ni se toman decisiones automatizadas.
-              Puedes ejercer los derechos de acceso, rectificación, supresión, limitación, oposición
-              y portabilidad escribiendo a srtaserifa@icloud.com. También puedes reclamar ante la
-              Agencia Española de Protección de Datos.
+              Las suscripciones son voluntarias. Puedes navegar sin dar tu correo ni permitir
+              notificaciones. Para atender posibles responsabilidades y acreditar tu elección
+              registramos el canal, un número interno, la fecha, los temas y la versión del aviso.
+              Los registros sustituidos o cerrados se mantienen separados de la lista de envíos
+              durante tres años y se eliminan después. Este historial no incluye el correo, la IP ni
+              la dirección de entrega del dispositivo.
+            </p>
+            <p>
+              Para proteger la web y prevenir altas abusivas, Cloudflare procesa datos de conexión,
+              como la IP y la hora, por nuestro interés legítimo en mantener el servicio seguro. El
+              formulario limita los intentos mediante una huella de la IP que vence en una hora y se
+              elimina en la siguiente limpieza. El panel de suscripciones requiere acceso privado.
+              No vendemos tus datos ni elaboramos perfiles o tomamos decisiones automatizadas sobre
+              ti.
+            </p>
+            <p>
+              El alojamiento y los envíos pueden implicar tratamiento fuera del Espacio Económico
+              Europeo, en particular en Estados Unidos. Según el proveedor y el destino se aplican
+              decisiones de adecuación o cláusulas contractuales tipo de la Comisión Europea.
+              Consulta las garantías de{" "}
+              <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</a> y{" "}
+              <a href="https://resend.com/security/gdpr/">Resend</a> o solicita una copia por
+              correo. Resend conserva los mensajes enviados y sus registros durante el plazo técnico
+              del plan, normalmente 30 días. La baja no borra los mensajes ya enviados.
+            </p>
+            <p>
+              Puedes solicitar acceso, rectificación, supresión, limitación del tratamiento,
+              oposición o portabilidad y retirar tu consentimiento escribiendo a{" "}
+              <a href="mailto:srtaserifa@icloud.com">srtaserifa@icloud.com</a>. Cuando corresponda,
+              los datos quedarán bloqueados durante los plazos legales para atender
+              responsabilidades y se destruirán después. También puedes presentar una reclamación
+              ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
             </p>
           </div>
         </section>
@@ -107,16 +142,28 @@ function LegalPage() {
           <div>
             <h2>Cookies</h2>
             <p>
-              Esta web no utiliza cookies propias de analítica, publicidad comportamental ni
-              perfiles de usuario. Puede utilizar recursos técnicos necesarios para servir la web y
-              cargar fuentes externas. Estos proveedores pueden recibir datos técnicos de la
-              conexión según sus propias políticas.
+              La navegación habitual no utiliza cookies de publicidad ni de analítica. Las fuentes y
+              los vídeos se sirven desde este dominio. Para recuperar tu posición al volver a una
+              página, el navegador puede guardar el desplazamiento en el almacenamiento de sesión de
+              la pestaña. Si activas las notificaciones, tu navegador registra un servicio para
+              recibirlas hasta que canceles la suscripción o borres los datos del sitio.
             </p>
             <p>
-              El vídeo de YouTube incluido en un proyecto no se carga automáticamente. Solo se
-              solicita a YouTube cuando pulsas el botón para verlo; en ese momento pueden aplicarse
-              cookies y tratamientos del propio proveedor. Puedes consultar la política de
-              privacidad de YouTube antes de cargarlo.
+              La traducción al inglés es opcional. Si la autorizas con el selector EN, Google
+              Translate recibe el contenido de la página y datos de conexión como tu IP, que puede
+              tratar en Estados Unidos. Puede usar la cookie de sesión <code>googtrans</code> para
+              recordar el idioma. Guardamos tu elección en <code>srta-translate-v1</code> en la
+              pestaña durante la sesión. Puedes rechazar la traducción, volver a ES para retirar el
+              permiso o cerrar la pestaña. Consulta la{" "}
+              <a href="https://policies.google.com/privacy?hl=es">privacidad de Google</a> y sus{" "}
+              <a href="https://policies.google.com/technologies/cookies?hl=es">cookies</a>.
+            </p>
+            <p>
+              Cloudflare puede usar cookies técnicas de seguridad para comprobar solicitudes y
+              proteger el acceso al panel privado, como <code>CF_Authorization</code> durante la
+              sesión autorizada. Puedes borrar las cookies y el almacenamiento desde los ajustes de
+              privacidad del navegador. Si los bloqueas, algunas funciones pueden dejar de estar
+              disponibles.
             </p>
           </div>
         </section>

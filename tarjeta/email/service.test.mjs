@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { signup, processEmail, unsubscribe } from "./service.mjs";
 function setup(t) {
   const sql = new DatabaseSync(":memory:");
-  for (const f of ["../schema.sql", "schema.sql"])
+  for (const f of ["../schema.sql", "schema.sql", "consent.sql"])
     sql.exec(readFileSync(new URL(f, import.meta.url), "utf8"));
   const DB = {
     prepare(query) {
@@ -130,4 +130,25 @@ test("Baja desde el cliente de correo", async (t) => {
   );
   assert.equal(r.status, 204);
   assert.equal(sql.prepare("SELECT count(*) n FROM email_members").get().n, 0);
+});
+
+test("El historial no almacena direcciones ni enlaces y caduca tras la baja", async (t) => {
+  const { sql, member, post, env } = await register(t);
+  const manage = member.manage;
+  await post({ manage, action: "save", article: false, project: true });
+  await post({ manage, action: "remove" });
+  sql.exec(
+    "INSERT INTO subscriptions(endpoint,keys_json,article,project,consent_at) VALUES ('private','{}',1,1,unixepoch()); UPDATE subscriptions SET article=0; DELETE FROM subscriptions;",
+  );
+  const rows = sql.prepare("SELECT * FROM consent_events ORDER BY rowid").all();
+  assert.deepEqual(
+    rows.map((r) => r.action),
+    ["confirm", "preferences", "remove", "accept", "preferences", "remove"],
+  );
+  assert.ok(rows.every((r) => r.expires > r.recorded && r.version === "2026-12-21"));
+  for (const value of [member.email, manage, member.stop, "private"])
+    assert.ok(!JSON.stringify(rows).includes(value));
+  sql.exec("UPDATE consent_events SET expires=unixepoch()-1");
+  await processEmail(env);
+  assert.equal(sql.prepare("SELECT count(*) n FROM consent_events").get().n, 0);
 });

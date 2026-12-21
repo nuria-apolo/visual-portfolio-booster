@@ -1,3 +1,6 @@
+import { allowed, subscribers } from "./email/subscribers.mjs";
+import adminPage from "./email/subscribers.html";
+import adminScript from "./email/subscribers.txt";
 import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { enabled, signup, processEmail, unsubscribe } from "./email/service.mjs";
 import pen from "./email/pluma.png";
@@ -233,6 +236,35 @@ export default {
     if (pathname === "/tarjeta") return Response.redirect(new URL("/tarjeta/", req.url), 302);
     if (!pathname.startsWith("/tarjeta/")) return reply("", "text/plain", 404);
     const route = pathname.slice("/tarjeta/".length);
+    if (route === "suscriptores" || route === "suscriptores/panel.js") {
+      const headers = {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Content-Security-Policy":
+          "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      };
+      if (!(await allowed(req, env))) return reply("", "text/plain", 403, headers);
+      if (req.method === "GET") {
+        return route === "suscriptores"
+          ? reply(adminPage, "text/html; charset=utf-8", 200, headers)
+          : reply(adminScript, "application/javascript", 200, headers);
+      }
+      if (
+        req.method !== "POST" ||
+        route !== "suscriptores" ||
+        req.headers.get("Origin") !== new URL(req.url).origin ||
+        req.headers.get("Content-Type") !== "application/json" ||
+        !(Number(req.headers.get("Content-Length")) <= 4096)
+      )
+        return bad();
+      const query = await req.json().catch(() => null);
+      if (!query || typeof query.search !== "string") return bad();
+      return reply(
+        JSON.stringify(await subscribers(env.DB, query)),
+        "application/json",
+        200,
+        headers,
+      );
+    }
     if (route === "baja" && req.method === "POST") return unsubscribe(req, env);
     if (route === "correo" && req.method === "POST") return signup(req, env);
     if (req.method === "POST" && route === "subscription") return manage(req, env);
