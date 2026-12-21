@@ -1807,3 +1807,24 @@ body:has(.book-note[open]) {overflow:hidden}
 @media(max-width:620px) {
   .article-page .article-related {padding:16px}
 }
+
+.portfolio-shell .construction-tags[data-physics] .construction-tag {
+  animation:none;
+  left:0;
+  top:0;
+  display:flex;
+  width:max-content;
+  opacity:1;
+  transform:translateY(-150%);
+}
+.portfolio-shell .construction-tags[data-physics] .construction-tag-inner:hover {
+  transform:none;
+}
+.construction-tags[data-physics] .construction-tag {
+  touch-action:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  cursor:grab;
+}
+.construction-tags[data-physics] .construction-tag * {cursor:inherit}
+.construction-tags[data-physics] .construction-tag[data-dragging] {cursor:grabbing;z-index:20}

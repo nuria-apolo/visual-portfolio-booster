@@ -1,3 +1,4 @@
+import { useFallingTags } from "@/components/useFallingTags";
 import { HomeBlog } from "@/components/HomeBlog";
 import { useRouterState } from "@tanstack/react-router";
 import { createFileRoute } from "@tanstack/react-router";
@@ -195,6 +196,7 @@ const constructionTags = [
 ] as const;
 
 function ConstructionPage() {
+  const tagField = useFallingTags();
   const english = useRouterState({ select: state => new URLSearchParams(state.location.searchStr).get("lang") === "en" });
   return (
     <>
@@ -243,6 +245,7 @@ function ConstructionPage() {
         </div>
 
       <div
+        ref={tagField}
         className="construction-tags absolute bottom-4 left-1/2 h-[430px] w-[1040px] max-w-full -translate-x-1/2"
       >
           {constructionTags.map((tag, index) => (
