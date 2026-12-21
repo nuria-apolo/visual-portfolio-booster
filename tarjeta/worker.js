@@ -1,3 +1,4 @@
+import signature from "./email/firma.png";
 import { processAlerts } from "./email/alerts.mjs";
 import { allowed, auth } from "./email/admin.mjs";
 import loginPage from "./email/login.html";
@@ -235,7 +236,7 @@ export default {
       await Promise.all([
         deliver(env),
         processEmail(env),
-        processAlerts(env, 5),
+        processAlerts(env, signature, 5),
         env.DB.batch([
           env.DB.prepare("DELETE FROM subscription_alerts WHERE created<=unixepoch()-86400"),
           env.DB.prepare("DELETE FROM admin_sessions WHERE expires<=unixepoch()"),
@@ -295,7 +296,7 @@ export default {
     if (req.method === "POST" && (route === "correo" || route === "subscription")) {
       const response = await (route === "correo" ? signup(req, env) : manage(req, env));
       if (route === "correo" ? response.status === 204 : response.status === 200)
-        ctx.waitUntil(processAlerts(env));
+        ctx.waitUntil(processAlerts(env, signature));
       return response;
     }
     if (!["GET", "HEAD"].includes(req.method)) return bad();

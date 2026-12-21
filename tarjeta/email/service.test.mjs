@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { contact, signup, processEmail, unsubscribe } from "./service.mjs";
+const signature = readFileSync(new URL("firma.png", import.meta.url));
 function setup(t) {
   const sql = new DatabaseSync(":memory:");
   for (const f of ["../schema.sql", "schema.sql", "consent.sql", "alerts.sql"])
@@ -199,15 +200,19 @@ test("Aviso privado solo tras un alta nueva, sin exponer direcciones ni enlaces 
   const { env, sql, post, calls } = setup(t);
   env.SUBSCRIBERS_ADMIN = "owner@example.com";
   await post(prefs);
-  await processAlerts(env);
+  await processAlerts(env, signature);
   assert.equal(calls.length, 1);
   const token = calls[0].body.text.split("#")[1];
   await post({ token });
-  await Promise.all([processAlerts(env), processAlerts(env)]);
+  await Promise.all([processAlerts(env, signature), processAlerts(env, signature)]);
   assert.equal(calls.length, 2);
   const notice = calls[1].body;
   assert.deepEqual(notice.to, [env.SUBSCRIBERS_ADMIN]);
   assert.match(notice.text, /Artículos/);
+  assert.match(notice.html, /cid:firma-srtaserifa/);
+  assert.match(notice.html, /srtaserifa _PRODUCT DESIGNER/);
+  assert.equal(notice.attachments[0].content_id, "firma-srtaserifa");
+  assert.equal(notice.attachments[0].content, signature.toString("base64"));
   assert.match(notice.html, /tarjeta\/suscriptores/);
   const { manage, stop } = sql.prepare("SELECT manage,stop FROM email_members").get();
   for (const item of [prefs.email, token, manage, stop])
@@ -216,7 +221,7 @@ test("Aviso privado solo tras un alta nueva, sin exponer direcciones ni enlaces 
   await post(prefs);
   await post({ token: calls.at(-1).body.text.split("#")[1] });
   await post({ manage, action: "remove" });
-  await processAlerts(env);
+  await processAlerts(env, signature);
   assert.equal(calls.length, 3);
   assert.equal(sql.prepare("SELECT count(*) n FROM subscription_alerts").get().n, 0);
 });
@@ -233,13 +238,13 @@ test("Avisos de navegador con reintento estable y sin duplicados al editar prefe
     return Response.json({}, { status: 503 });
   });
   t.mock.method(console, "error", () => {});
-  await processAlerts(env);
+  await processAlerts(env, signature);
   globalThis.fetch.mock.restore();
   assert.equal(globalThis.fetch, original);
-  await processAlerts(env);
+  await processAlerts(env, signature);
   assert.equal(calls.length, 0);
   sql.exec("UPDATE subscription_alerts SET ready=0");
-  await processAlerts(env, 5);
+  await processAlerts(env, signature, 5);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].key, key);
   assert.match(calls[0].body.subject, /dispositivo/);
