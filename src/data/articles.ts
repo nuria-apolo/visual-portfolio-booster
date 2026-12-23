@@ -92,12 +92,10 @@ export const articles: Article[] = [
         ],
       },
       {
-        heading: "Tres proyectos en los que cambia el material",
+        heading: "Dos decisiones de diseño que empiezan fuera de la pantalla",
         paragraphs: [
           "En Karma Financiero, una de las decisiones fue dar a cada grupo su propio espacio. Puedo compartir el alquiler con una persona y organizar un viaje con otras cuatro. Incluso puede que mi compañera de piso también venga al viaje. Que aparezca en los dos sitios no significa que quiera mezclar las cuentas.",
           "La cena de antes es un ejemplo inventado para explicar el problema. La decisión de separar los grupos tiene una consecuencia muy concreta en el producto. Antes de repartir un gasto hay que saber con quién lo estás compartiendo. Y eso tiene que quedar claro incluso si estás metiendo el importe en el móvil mientras el resto se pone el abrigo.",
-          "En Blind Words el material era, literalmente, papel. Quería que las letras y el braille compartieran la misma superficie. Podía ampliar el diseño en pantalla hasta ver cada detalle y seguir sin saber algo tan básico como qué iba a notar la yema del dedo al pasar por encima.",
-          "Para eso tuve que probar distintos relieves. Hay algo que me gusta mucho de esa parte del trabajo. De repente tienes delante una pieza que te obliga a formular preguntas mucho más precisas que las que tenías cuando todo cabía en un archivo.",
           "En Aprende Historia del Arte la dificultad estaba en el punto de partida. Si sabes que te interesa el Renacimiento, una línea del tiempo puede ser una entrada estupenda. Pero también puedes llegar a casa con la foto de un cuadro en el móvil y sin la menor idea de a qué época pertenece.",
           "Me apetecía que esa curiosidad tuviera una puerta de entrada propia. Por eso puedes empezar por una época o por una obra. Es una decisión pequeña vista desde fuera. Por dentro implica aceptar que el orden que mejor funciona para organizar una colección puede ser bastante incómodo para empezar a descubrirla.",
         ],
