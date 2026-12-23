@@ -121,6 +121,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           },
           {
             path: "/publicaciones/inteligencia-artesanal",
+            lastmod: "2026-12-23",
             changefreq: "monthly",
             priority: "0.7",
           },
