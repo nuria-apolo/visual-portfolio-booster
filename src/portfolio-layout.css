@@ -1788,6 +1788,14 @@ body:has(.book-note[open]) {overflow:hidden}
 }
 @media (width > 850px) {
   .article-hero > .article-intro {order:1}
+  .article-hero > .article-art {align-self:stretch}
+}
+@media (850px < width <= 1200px) {
+  .article-page .article-hero .article-intro {
+    padding:3vw;
+    gap:clamp(14px,1.6vw,19px);
+  }
+  .article-intro .article-breadcrumbs {margin-bottom:0}
 }
 .article-intro {display:flex;flex-direction:column;justify-content:center;align-items:start;gap:22px}
 .article-intro .pick-meta span,.article-page .article-aside {background:var(--portfolio-canvas)}
