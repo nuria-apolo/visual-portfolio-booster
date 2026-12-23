@@ -136,6 +136,7 @@ Archivo de libros, notas y ensayos de Núria López sobre diseño, estrategia, s
 - [Branding y producto deberían hablar más](${BASE_URL}/publicaciones/branding-y-producto-deberian-hablar-mas)
 - [Una interfaz también es branding](${BASE_URL}/publicaciones/una-interfaz-tambien-es-branding)
 - [Por qué una marca digital necesita reglas, no aplicaciones](${BASE_URL}/publicaciones/una-marca-digital-necesita-reglas-no-aplicaciones)
+- [Inteligencia artesanal y diseño con IA](https://srtaserifa.es/publicaciones/inteligencia-artesanal)
 - [Qué cambia la IA en el trabajo de diseño](${BASE_URL}/publicaciones/que-cambia-la-ia-en-el-trabajo-de-diseno)
 - [Qué es la inteligencia artificial y para qué puede servir](${BASE_URL}/publicaciones/que-es-inteligencia-artificial)
 - [30 mililitros](${BASE_URL}/publicaciones/treinta-mililitros)

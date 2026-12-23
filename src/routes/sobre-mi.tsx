@@ -168,7 +168,7 @@ function AboutPage() {
               digital, diseñando sistemas que no solo funcionan, sino que también tienen sentido.
             </p>
             <p>
-              A esa forma de trabajar la llamo <strong>inteligencia artesanal</strong>: diseño
+              A esa forma de trabajar la llamo <strong><a href="/publicaciones/inteligencia-artesanal">inteligencia artesanal</a></strong>: diseño
               digital con manos. La IA ya produce; lo que queda es decidir. Uso la tecnología para
               explorar, pero el criterio —qué se hace, qué se descarta y por qué— sigue siendo el mío.
             </p>

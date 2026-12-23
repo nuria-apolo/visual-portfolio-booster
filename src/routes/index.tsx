@@ -234,7 +234,7 @@ function ConstructionPage() {
 
           <p className="construction-body animate-fade-up mt-4 max-w-[21rem] text-base leading-[1.45] text-black/65 sm:max-w-[710px]">
             Desde una identidad visual hasta un producto digital, convierto la complejidad en algo
-            que las personas pueden entender, usar y hacer suyo. Trabajo con inteligencia artesanal:
+            que las personas pueden entender, usar y hacer suyo. Trabajo con <a href="/publicaciones/inteligencia-artesanal">inteligencia artesanal</a>:
             la tecnología para explorar, el criterio para decidir. Actualmente soy <strong>Head of Design</strong> en{" "}
             <a href="https://universoapolo.com" target="_blank" rel="noopener noreferrer">
               Apolo

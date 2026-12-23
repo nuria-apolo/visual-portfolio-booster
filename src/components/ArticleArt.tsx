@@ -1,4 +1,5 @@
-import type { articles } from "@/data/articles";
+import ink from "@/assets/inteligencia-artesanal.webp";
+import { articleBySlug, type articles } from "@/data/articles";
 
 // Each position is a square in the two-column ink illustration sheet.
 const drawings: Record<string, [number, string]> = {
@@ -13,6 +14,12 @@ const drawings: Record<string, [number, string]> = {
 };
 
 export function InkDrawing({ slug }: { slug: string }) {
+  if (slug === "inteligencia-artesanal") {
+    const article = articleBySlug.get(slug)!;
+    return <span role="img" aria-label={article.coverAlt} style={{
+      backgroundImage: `url(${ink})`, backgroundSize: "contain", filter: "url(#article-ink)",
+    }} />;
+  }
   const drawing = drawings[slug];
   if (!drawing) return null;
   const [index, alt] = drawing;
@@ -22,6 +29,6 @@ export function InkDrawing({ slug }: { slug: string }) {
 
 export function ArticleArt({ article, color }: { article: typeof articles[number]; color?: string }) {
   const drawing = drawings[article.slug];
-  if (!drawing) return <div className="pick-art"><img src={article.coverImage} alt={article.coverAlt} /></div>;
+  if (!drawing && article.slug !== "inteligencia-artesanal") return <div className="pick-art"><img src={article.coverImage} alt={article.coverAlt} /></div>;
   return <div className={`article-art ${color}`}><InkDrawing slug={article.slug} /></div>;
 }

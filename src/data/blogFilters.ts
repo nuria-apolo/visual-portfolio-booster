@@ -10,6 +10,7 @@ export const blogFilters = [
 ] as const;
 
 export const articleFilters: Record<string, readonly string[]> = {
+  "inteligencia-artesanal": ["IA"],
   "posicionamiento-de-marca": ["Estrategia", "Branding", "Marca"],
   "que-es-inteligencia-artificial": ["IA", "Estrategia", "Producto"],
   "una-interfaz-tambien-es-branding": ["Branding", "Identidad", "Producto"],

@@ -120,6 +120,11 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.7",
           },
           {
+            path: "/publicaciones/inteligencia-artesanal",
+            changefreq: "monthly",
+            priority: "0.7",
+          },
+          {
             path: "/publicaciones/que-cambia-la-ia-en-el-trabajo-de-diseno",
             changefreq: "monthly",
             priority: "0.7",

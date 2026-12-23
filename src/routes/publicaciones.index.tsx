@@ -40,7 +40,7 @@ const notePosts = [
 ] as const;
 
 const highlights = [
-  "que-cambia-la-ia-en-el-trabajo-de-diseno",
+  "inteligencia-artesanal",
   "del-brand-system-al-design-system",
   "posicionamiento-de-marca",
   "disenar-sistemas-no-pantallas",
