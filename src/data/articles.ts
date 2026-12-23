@@ -49,90 +49,105 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: "inteligencia-artesanal",
-    title: "Inteligencia artesanal: lo que la IA no puede decidir por ti",
+    title: "Inteligencia artesanal: el valor del criterio en la era de la IA",
     breadcrumbTitle: "Inteligencia artesanal",
-    seoTitle: "Inteligencia artesanal y diseño con IA | Srta Serifa",
-    description: "Qué es la inteligencia artesanal y cómo la aplico al diseño de producto para decidir qué merece la pena construir cuando la IA multiplica las opciones.",
-    excerpt: "Puedo pedirle a una IA cien maneras de mostrar un saldo. Antes tengo que decidir qué dinero puede considerar suyo la persona que lo mira.",
+    seoTitle: "Inteligencia artesanal: qué es y cómo aplicarla | Srta Serifa",
+    description: "Qué es la inteligencia artesanal, cómo se aprende a mirar y qué papel juega el criterio creativo cuando diseñamos con inteligencia artificial.",
+    excerpt: "Hace tiempo que pienso que hemos dedicado demasiadas conversaciones a lo que la inteligencia artificial es capaz de hacer y muy pocas a lo que significa saber hacer algo.",
     category: "Diseño e inteligencia artificial",
     publishedAt: "2026-12-23",
     readingTime: "7 min",
-    keywords: ["inteligencia artesanal", "diseño con IA", "criterio de diseño", "diseño de producto"],
+    keywords: ["inteligencia artesanal", "artesanía digital", "criterio creativo", "diseño y tecnología", "diseño con IA"],
     coverImage: coverArtesanal,
     coverAlt: "Una mano convierte la última de varias líneas rectas en un trazo libre",
     sections: [
       {
         heading: "¿Qué es la inteligencia artesanal?",
         paragraphs: [
-          "Hay una palabra que me da bastante respeto cuando aparece al lado de una cantidad de dinero. Disponible.",
-          "Imagina que abres la aplicación de tu banco y ves 800 euros. Mañana te pasan el alquiler, has adelantado los billetes de un viaje y tu compañera de piso acaba de pagarte la mitad de la luz. Si te pregunto cuánto dinero tienes, quizá me leas la cifra que aparece en la pantalla. Si te pregunto cuánto puedes gastarte este fin de semana, seguramente abras la calculadora.",
-          "Entre esas dos preguntas cabe un proyecto entero de diseño.",
-          "Llamo inteligencia artesanal a la capacidad de usar lo que sabes de un oficio para tomar decisiones en un caso concreto y revisarlas al ver cómo funcionan. En diseño, a veces consiste en dibujar una pantalla. Otras veces consiste en dedicar una mañana a averiguar si tienes derecho a escribir «disponible» encima de una cifra.",
-          "Me gusta la palabra artesanal por la relación que implica con el material. Cuando trabajas con papel, la fibra te da información al doblarlo. Cuando trabajas con un producto digital, parte de esa información aparece cuando alguien intenta hacer algo que a ti ni se te había ocurrido. Hace falta estar lo suficientemente cerca para enterarte.",
-        ],
+          "A veces, después de un buen rato trabajando en una palabra, lo único que ha cambiado es el espacio entre dos letras. Si enseñas las dos versiones por separado, cuesta explicar qué has hecho durante todo ese tiempo. Si las colocas una encima de otra, de pronto se ve. Había un pequeño agujero en mitad de la palabra. Ahora se lee de corrido.",
+          "Me interesa mucho lo que ocurre un instante antes de mover esa letra. ¿Cómo has sabido dónde mirar?",
+          "Llamo inteligencia artesanal a la capacidad de leer una situación con el conocimiento que te da el oficio, intervenir en ella y aprender de lo que ocurre al hacerlo. En mi trabajo se mezclan la cultura visual, la experiencia de diseñar para otras personas y lo que voy descubriendo al probar una idea con las herramientas que tengo a mano.",
+          "Utilizo la palabra artesanal porque hay una conversación muy particular entre quien hace algo y el material con el que trabaja. Tú llegas con una intención. El material te devuelve información. Y si le prestas atención, a veces acabas cambiando de idea.",
+          "Eso me parece una forma de inteligencia. Una que se va construyendo mientras haces."
+        ]
       },
       {
-        heading: "¿Qué diferencia hay entre inteligencia artificial e inteligencia artesanal?",
+        heading: "La inteligencia que se construye haciendo",
         paragraphs: [
-          "Las dos comparten iniciales y en mi mesa de trabajo se llevan bastante bien. A la inteligencia artificial le puedo pedir que explore alternativas, que encuentre contradicciones en unas instrucciones o que me ayude a construir un prototipo. La parte artesanal está en elegir qué quiero averiguar con ese prototipo y qué voy a cambiar después de probarlo.",
-          "La IA también puede recomendarme una opción. Incluso puede darme argumentos bastante convincentes para defenderla en una reunión. Ahí es donde más me interesa llevarle la contraria un rato.",
-          "Si le pido una pantalla de finanzas fácil de entender, tiene sentido que me proponga una cifra grande, bien visible, con un texto corto. Si le explico que parte de ese dinero pertenece a otra persona, puede que me sugiera separar los saldos. Las dos respuestas son razonables. Lo curioso es que el dato que cambia el diseño lo tenía yo antes de abrir la conversación.",
-          "¿Cuántas veces le pedimos a una herramienta que resuelva algo que todavía no hemos sabido contarle?",
-        ],
+          "Volvamos al hueco entre las letras. Imagina una A mayúscula junto a una V. Sus diagonales dejan entre ellas un espacio que el ojo percibe de forma distinta al que queda entre dos letras de lados rectos. Puedes medir la distancia con absoluta precisión y seguir viendo la palabra desequilibrada.",
+          "Para ajustar ese espacio ayuda conocer algo de tipografía. También ayuda haber mirado muchas palabras, haber apretado demasiado las letras de unas cuantas y haber visto qué pasa al imprimir en pequeño algo que en la pantalla ocupaba medio metro.",
+          "Parte de ese aprendizaje se vuelve difícil de explicar con el tiempo. Dices «aquí hay algo raro» y señalas un punto muy concreto de la composición. A eso solemos llamarlo intuición. Me gusta pensar en todas las horas de observación que hay detrás de un gesto tan rápido.",
+          "También me interesa desconfiar un poco de él. Después de años haciendo algo de una determinada manera, es fácil confundir lo que te resulta familiar con lo que funciona. Por eso, cuando algo me chirría, intento averiguar si he detectado un problema o si llevo demasiado tiempo mirando las mismas referencias."
+        ]
       },
       {
-        heading: "Lo que ocurre antes de escribir un prompt",
+        heading: "De las manos a los algoritmos",
         paragraphs: [
-          "Para explicar cómo trabajo con IA voy a volver al ejemplo del dinero. Hagamos una prueba con una cena de 60 euros. Has pagado tú y sois tres. Una persona ya te ha devuelto su parte. La otra te la dará el viernes.",
-          "En un papel escribiría las tres cantidades que podrían aparecer al abrir la aplicación. De tu cuenta han salido 60 euros. Tu parte de la cena cuesta 20. Quedan otros 20 por cobrar. Si encima de cualquiera de esas cantidades pongo «Gastos», alguien va a tener que hacer memoria.",
-          "Ahora sí tengo algo interesante que pedirle a una IA. Le daría el ejemplo completo y le pediría que escribiera el resumen que verá cada persona al abrir la aplicación al día siguiente. Después le pediría que repitiera el ejercicio suponiendo que una de ellas ha pagado en efectivo y nadie lo ha registrado.",
-          "Me interesa especialmente el momento en que el resumen empieza a sonar raro. Quizá diga «Marta te debe 20 euros» cuando Marta ya te los dio al salir del restaurante. La aplicación solo sabe que le falta un registro. Atribuirle una deuda a Marta es una interpretación nuestra.",
-          "«Quedan 20 € por confirmar» deja sitio para que alguien compruebe qué ha pasado. También pide una acción distinta. En vez de ofrecer únicamente un botón para reclamar el dinero, ahora hace falta una manera sencilla de marcarlo como recibido.",
-          "Acabamos de cambiar el comportamiento del producto escribiendo una frase. Esta es una de mis partes favoritas del diseño.",
-        ],
+          "Hay algo precioso en la posibilidad de guardar una decisión dentro de una herramienta. Alguien ha estudiado cómo encajan determinados pares de letras y ha incorporado esos ajustes al archivo de una tipografía. Cada vez que escribimos con ella nos beneficiamos de ese trabajo, aunque jamás hayamos oído hablar del kerning.",
+          "En diseño digital hacemos algo parecido cuando construimos un sistema. Decidimos cómo se comporta un botón al recibir el foco del teclado, qué espacio necesita un mensaje de error o qué ocurre cuando un título ocupa tres líneas. Si lo resolvemos bien, otra persona puede aprovechar ese conocimiento la próxima vez que diseñe una pantalla.",
+          "Me gusta pensar que una parte del oficio consiste en decidir qué merece la pena dejar resuelto para los demás. Y aquí aparece una pregunta bastante más difícil. ¿Cómo sabrá la siguiente persona en qué circunstancias conviene saltarse la regla?"
+        ]
       },
       {
-        heading: "Dos decisiones de diseño que empiezan fuera de la pantalla",
+        heading: "Inteligencia artificial e inteligencia artesanal",
         paragraphs: [
-          "En Karma Financiero, una de las decisiones fue dar a cada grupo su propio espacio. Puedo compartir el alquiler con una persona y organizar un viaje con otras cuatro. Incluso puede que mi compañera de piso también venga al viaje. Que aparezca en los dos sitios no significa que quiera mezclar las cuentas.",
-          "La cena de antes es un ejemplo inventado para explicar el problema. La decisión de separar los grupos tiene una consecuencia muy concreta en el producto. Antes de repartir un gasto hay que saber con quién lo estás compartiendo. Y eso tiene que quedar claro incluso si estás metiendo el importe en el móvil mientras el resto se pone el abrigo.",
-          "En Aprende Historia del Arte la dificultad estaba en el punto de partida. Si sabes que te interesa el Renacimiento, una línea del tiempo puede ser una entrada estupenda. Pero también puedes llegar a casa con la foto de un cuadro en el móvil y sin la menor idea de a qué época pertenece.",
-          "Me apetecía que esa curiosidad tuviera una puerta de entrada propia. Por eso puedes empezar por una época o por una obra. Es una decisión pequeña vista desde fuera. Por dentro implica aceptar que el orden que mejor funciona para organizar una colección puede ser bastante incómodo para empezar a descubrirla.",
-        ],
+          "Con la IA generativa, esa pregunta ha entrado de lleno en mi mesa de trabajo. Puedo pedirle a un modelo que proponga nombres para una marca, que reescriba un texto o que monte un prototipo. También puedo pedirle que compare sus propuestas y elija una. Es perfectamente capaz de devolverme una favorita con una explicación muy convincente.",
+          "La inteligencia artificial y la inteligencia artesanal pueden participar en la misma tarea. Cuando hablo de la primera me refiero a la tecnología que utilizo. Cuando hablo de la segunda me refiero a cómo ejerzo mi oficio, también cuando decido delegar una parte del trabajo en esa tecnología.",
+          "Pongamos que estoy buscando un nombre para una marca. La IA me propone treinta. Los leo y hay uno que me encanta. Es corto, tiene ritmo y ya me lo estoy imaginando escrito en una fachada. Tengo un peligro considerable en ese momento porque, en cuanto empiezo a imaginarme la tipografía, soy capaz de perdonarle casi cualquier cosa a un nombre.",
+          "Así que pruebo a decirlo por teléfono. La otra persona me pide que se lo deletree. Lo repito y me pregunta si va todo junto.",
+          "Si la mayor parte de los encargos de esa empresa llega por recomendación oral, quiero saber cuánto se pierde del nombre cuando pasa de una boca a otra. Ese dato pesa bastante más en mi decisión que lo bien que me había quedado la fachada."
+        ]
       },
       {
-        heading: "Cómo elegir entre veinte propuestas que funcionan",
+        heading: "El criterio como materia prima",
         paragraphs: [
-          "Tengo cierta debilidad por ese momento en el que hay un montón de propuestas colocadas una al lado de otra. Vistas de lejos quedan estupendas. También es muy fácil acabar eligiendo la que hace mejor composición con las demás.",
-          "Una forma de salir de ahí es cerrar la vista general y quedarse con una sola propuesta en el tamaño en el que alguien va a usarla. En el caso de la cena, cogería el móvil y le pediría a otra persona que me contara qué pasó anoche mirando únicamente esa pantalla.",
-          "Intentaría aguantarme las ganas de explicar dónde tiene que mirar. Lo de aguantarme es importante. Si tengo que intervenir para aclarar que los 60 euros incluyen la parte de los demás, ya sé algo que no sabía cuando estaba comparando veinte pantallas.",
-          "Luego cambiaría un dato. ¿Y si una de las tres personas solo tomó un café? Me interesa ver cuánto trabajo cuesta corregir un reparto a partes iguales. Es bastante probable que descubra más sobre la propuesta cambiando el precio de un café que pidiéndole a la IA otras veinte versiones.",
-        ],
+          "A menudo hablamos de tener criterio como si fuera una cualidad personal, algo parecido a tener buen gusto. A mí me resulta más útil verlo como la capacidad de explicar qué pesa más en una decisión concreta y qué estás dispuesta a sacrificar a cambio.",
+          "Quizá conserve el nombre. A lo mejor esa pequeña dificultad al pronunciarlo da pie a contar una historia que merece la pena y hace que la gente lo recuerde. Tendría que probarlo. Lo interesante es que ahora sé qué necesito averiguar para defender la propuesta o descartarla.",
+          "Una de las cosas que más valoro cuando trabajo con otras personas es que alguien sea capaz de decir «yo cambiaría de opinión si ocurriera esto». De repente tenemos una manera de avanzar. Podemos salir de la reunión, hacer una prueba y volver con algo que ninguno de los dos sabía al entrar."
+        ]
       },
       {
-        heading: "Cuándo dejar de generar opciones",
+        heading: "¿Qué significa ser artesana digital?",
         paragraphs: [
-          "Antes de pedir otra versión intento terminar esta frase. «Cambiaría de opinión si viera que…». Si consigo completarla, tengo una pista bastante buena de lo que debería probar a continuación.",
-          "Cambiaría de opinión si alguien entendiera que tiene que pagar otra vez. Si para corregir lo del café tuviera que borrar la cena entera. Si al abrir el grupo del viaje apareciera el recibo de la luz de casa.",
-          "Si lo único que se me ocurre es que igual la siguiente opción me gusta un poco más, suelo preferir dejarlo hasta mañana. A veces vuelvo y veo clarísimo lo que me molestaba. Otras veces me sigue gustando la primera. También pasa.",
-          "A eso me refiero cuando digo que trabajo con inteligencia artesanal. Quiero poder usar toda la tecnología que tenga a mano y conservar la costumbre de preguntarme qué va a entender alguien cuando yo ya no esté delante para explicárselo.",
-          "Sobre todo si le voy a decir cuánto dinero tiene disponible.",
-        ],
+          "Mis materiales tienen comportamientos un poco peculiares. Un texto puede duplicar su longitud al cambiar de idioma. Una imagen puede acabar dentro de un círculo de treinta píxeles. Una interfaz que he organizado de izquierda a derecha puede llegarle a alguien como una sucesión de palabras leídas en voz alta.",
+          "Hay una parte muy manual en recorrer una página entera con el teclado. Pulsas el tabulador, ves dónde estás y vuelves a pulsar. En algún momento se abre un menú, lo cierras y pierdes de vista el foco. Hasta que hiciste ese recorrido, la página parecía terminada.",
+          "Para mí, la artesanía digital tiene mucho que ver con conocer esas condiciones de uso. Con saber dónde conviene acercarse muchísimo al detalle y cuándo hay que alejarse de la pantalla para entender qué está intentando hacer la persona que tienes delante.",
+          "También tiene que ver con el mantenimiento. Me parece un gesto de cuidado dejar una pieza preparada para que la pueda modificar alguien que llegue al proyecto dentro de dos años. Seguramente tenga otra herramienta, otras necesidades y muy poco interés en descifrar por qué llamé «final_bueno_ahora_sí» a un archivo."
+        ]
       },
+      {
+        heading: "Cómo cultivar la inteligencia artesanal",
+        paragraphs: [
+          "Hay un ejercicio que me gusta especialmente para entrenar la mirada. Elegir dos soluciones que funcionan para un mismo problema e intentar explicar en qué circunstancias elegiría cada una. Cuesta bastante más que escoger la que más me gusta.",
+          "Sirve con las señales de dos estaciones, con las cartas de dos restaurantes o con los índices de dos libros. En una carta, por ejemplo, ¿qué encuentras primero cuando tienes prisa? ¿Qué te apetece leer cuando tienes toda la tarde? ¿Qué tendría que cambiar para que pudieran actualizar el precio de un plato mañana mismo?",
+          "Otra práctica que merece la pena es guardar una versión descartada junto con el motivo por el que se quedó fuera. Al cabo de unos meses, volver a esa carpeta puede enseñarte bastante sobre tu manera de decidir. Quizá descubras que siempre descartas lo que te cuesta explicar. O que llevas tres proyectos resolviendo por costumbre un problema que solo existía en el primero.",
+          "Y, de vez en cuando, haría a mano una parte del proceso que suelo automatizar. Aunque sea una sola vez. Es una buena manera de recordar qué decisiones toma la herramienta por mí y comprobar si sigo de acuerdo con ellas."
+        ]
+      },
+      {
+        heading: "¿Qué parte del oficio queremos conservar?",
+        paragraphs: [
+          "Hay una pregunta que me preocupa especialmente cuando pienso en la gente que está empezando a diseñar. Si delegamos desde el primer día todas las tareas con las que nosotros aprendimos a mirar, ¿dónde va a aprender a mirar quien venga detrás?",
+          "Me encantaría ahorrarle a alguien unas cuantas tardes de trabajo repetitivo. También quiero que tenga la oportunidad de equivocarse con el espacio entre dos letras, de imprimir la palabra, de verla a distancia y de reconocer por sí misma ese pequeño agujero en mitad de la línea.",
+          "Quizá una de las responsabilidades más bonitas de quienes llevamos tiempo en esto sea encontrar nuevas ocasiones para que suceda ese descubrimiento. Compartir los descartes, dejar que se vea el proceso y explicar, hasta donde sepamos, cómo supimos dónde mirar.",
+          "Por eso digo que trabajo con inteligencia artesanal.",
+          "La tecnología para explorar, el criterio para decidir."
+        ]
+      }
     ],
     faq: [
       {
-        question: "¿Se puede trabajar con inteligencia artesanal sin usar IA?",
-        answer: "Sí. Puedes practicarla con una maqueta de papel, una conversación o una prueba de impresión. Lo que cuenta es cómo incorporas lo que aprendes a la siguiente decisión.",
+        question: "¿Qué significa inteligencia artesanal en diseño?",
+        answer: "Es el nombre que doy a la capacidad de aplicar el conocimiento del oficio a una situación concreta, observar qué pasa al intervenir y ajustar la decisión a partir de lo aprendido."
       },
       {
-        question: "¿Cómo empiezo a aplicar la inteligencia artesanal en diseño digital?",
-        answer: "Elige una tarea concreta y escribe qué debería poder hacer una persona al terminarla. Prueba tu propuesta con alguien que desconozca el proyecto y anota en qué momento necesitas intervenir. Empieza por revisar ese punto.",
+        question: "¿Hace falta usar inteligencia artificial para desarrollar esta capacidad?",
+        answer: "Puedes cultivarla ajustando una composición en papel, escribiendo o construyendo un prototipo con IA. En todos los casos importa que puedas reconocer qué ha cambiado y valorar si ese cambio ayuda."
       },
       {
-        question: "¿Qué tareas de diseño tiene sentido delegar en la IA?",
-        answer: "Puedes pedirle que explore variantes de un texto, ensaye situaciones poco frecuentes con datos ficticios o construya una primera versión de una interacción. Reserva tiempo para comprobar las respuestas y contrastarlas con quienes usarán el producto.",
-      },
+        question: "¿Qué diferencia hay entre artesanía digital e inteligencia artesanal?",
+        answer: "Utilizo artesanía digital para hablar de la práctica de trabajar con materiales digitales. La inteligencia artesanal es la manera de observar, aprender y decidir que orienta esa práctica y que también encontramos en otros oficios."
+      }
     ],
     relatedSlugs: ["que-cambia-la-ia-en-el-trabajo-de-diseno", "que-es-inteligencia-artificial"],
   },
