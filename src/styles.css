@@ -8557,14 +8557,16 @@ body .book-breadcrumbs {
   }
 }
 
-/* Shared interaction for every text link. Visual links keep their own treatment. */
-a:hover,
-a:focus-visible {
-  opacity: 1;
-  text-decoration-line: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.22em;
+/* One preference for links across pages, dialogs and embedded navigation. */
+@layer editorial-type {
+  html a, html a :where(span, strong, em, small, b) {
+    text-decoration-line: none !important;
+  }
+  html[data-underline] a {
+    text-decoration-line: underline !important;
+    text-decoration-color: currentColor !important;
+    text-underline-offset: .18em !important;
+  }
 }
 
 a:focus-visible {
@@ -8572,57 +8574,26 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-:is(
-  .skip-link,
-  .site-float-menu-link,
-  .site-footer-brand,
-  .about-inline-link,
-  .about-hero-button,
-  .project-button,
-  .publication-card-cover-link,
-  .publication-path-card li a,
-  .publication-path-service,
-  .service-related-link,
-  .note-panel-header > a,
-  .note-panel-subscribe,
-  .note-panel-row,
-  .book-close-button,
-  .projects-project-media,
-  .project-featured-media,
-  .case-study-close,
-  .case-study-related-card,
-  .citizen-article-close,
-  .bio-site-link,
-  .karma-project-link
-):hover,
-:is(
-  .skip-link,
-  .site-float-menu-link,
-  .site-footer-brand,
-  .about-inline-link,
-  .about-hero-button,
-  .project-button,
-  .publication-card-cover-link,
-  .publication-path-card li a,
-  .publication-path-service,
-  .service-related-link,
-  .note-panel-header > a,
-  .note-panel-subscribe,
-  .note-panel-row,
-  .book-close-button,
-  .projects-project-media,
-  .project-featured-media,
-  .case-study-close,
-  .case-study-related-card,
-  .citizen-article-close,
-  .bio-site-link,
-  .karma-project-link
-):focus-visible,
-a:has(img):hover,
-a:has(img):focus-visible,
-a:has(svg):hover,
-a:has(svg):focus-visible {
-  text-decoration-line: none;
+body { --link-hover: #5540ae; }
+body[data-night] { --link-hover: #cabbff; }
+
+:is(.article-section,.legal-section,.compact-copy,.contact-privacy,.contact-form small,
+  .service-proof,.arte-case-map,.arte-case-capture figcaption,.access-dialog) a {
+  font-weight: 600;
+}
+
+html body .portfolio-shell :is(.kp-index,.article-section,.legal-section,.compact-copy,
+  .compact-legal nav,.contact-privacy,.contact-form small,.service-proof,.arte-case-map,
+  .arte-case-capture figcaption,.access-dialog,.book-breadcrumbs,.case-study-breadcrumb,
+  .karma-breadcrumb,.blind-breadcrumb,.recognitions) a:is(:hover,:focus-visible),
+.portfolio-card:is(:hover,:focus-visible) .case-title,
+.case-summary:is(:hover,:focus-visible) h3 {
+  color: var(--link-hover);
+}
+
+@media (hover:hover) {
+  :where(a:hover) {opacity:.85}
+  :where(a:has(img):hover, a:has(svg):hover, .case-summary:hover) {opacity:1}
 }
 
 /* Use the portfolio cursor consistently across the site. */
@@ -8681,16 +8652,11 @@ textarea,
     line-height:1.4 !important;
   }
   .post-pick .pick-title {font-size:clamp(1.25rem,3.8cqw,1.625rem) !important}
-.case-name {
-  font:500 clamp(14px,2.1cqw,18px)/1.3 var(--font-sans)!important;
-  margin:2cqw 0 1.2cqw;
-}
-p.case-story {
-  font:italic 400 clamp(25px,4.7cqw,40px)/1.06 var(--font-display)!important;
-  letter-spacing:-.015em;
-  margin:0;
-  text-wrap:pretty;
-}
+  .portfolio-card .case-title {
+    margin-top:clamp(10px,1.15cqw,18px);
+    font:400 clamp(16px,1.78cqw,28px)/1.2 var(--font-sans)!important;
+    letter-spacing:-.02em!important;
+  }
 
   :where(.portfolio-top nav a, .footer-sections a, .site-float-menu-link,
     .about-hero-button, .project-button, .role-projects-more, .article-aside-button,
@@ -8726,13 +8692,13 @@ p.case-story {
     min-height:var(--pill-size)!important;padding:6px 12px!important;
     border-radius:var(--control-radius)!important;font:400 var(--type-label)/1.4 var(--font-sans)!important;
   }
-  .portfolio-shell :is(.case-controls button,.gallery-controls button,.gallery-lightbox > button,
+  .portfolio-shell :is(.gallery-controls button,.gallery-lightbox > button,
     .photo-controls button,.blog-index-pagination button,.compact-social a,.construction-social a) {
     display:inline-grid;place-items:center;flex:none;
     width:var(--control-size)!important;height:var(--control-size)!important;
     padding:0!important;border-radius:50%!important;
   }
-  .portfolio-shell :is(.case-controls button,.gallery-controls button,.gallery-lightbox > button) {
+  .portfolio-shell :is(.gallery-controls button,.gallery-lightbox > button) {
     font:400 21px/1 var(--font-sans);
   }
   .portfolio-shell .footer-sections a {padding-inline:12px!important;font-size:1rem!important}

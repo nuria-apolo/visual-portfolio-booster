@@ -523,7 +523,6 @@ body[data-night] .portfolio-shell :is(.services-area-card, .posts-filters button
 .portfolio-shell .access-dialog a {display:inline-block;margin-top:20px;text-decoration:underline;text-underline-offset:4px;font-size:14px;color:inherit}
 body[data-night] .access-dialog {background:var(--surface);color:var(--ink)}
 .access-dialog :focus-visible {outline:2px solid currentColor;outline-offset:3px}
-html[data-underline] body .portfolio-shell a {text-decoration:underline !important;text-underline-offset:.18em}
 html[data-contrast] {filter:contrast(1.3)}
 html[data-reduce], html[data-reduce] body, html[data-reduce] body * ,
 html[data-reduce] body *::before,html[data-reduce] body *::after {

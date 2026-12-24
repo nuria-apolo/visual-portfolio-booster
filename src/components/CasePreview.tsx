@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import karma from "@/assets/karma-home.jpg";
 import art from "@/assets/aprende-historia-arte-mockup-home.webp";
 import blind from "@/assets/blind-words-case/blind-01-retouched.webp";
+import tactile from "@/assets/blind-words-case/blind-05-retouched.webp";
 import coffee from "@/assets/treinta-home.jpg";
 
 import balance from "@/assets/karma-detail-balance.jpg";
@@ -17,7 +18,7 @@ import hands from "@/assets/blind-words-case/blind-08-retouched.webp";
 
 const galleries = {
   "/proyectos/karma-financiero": {
-    image: karma, tone: "lime", chips: ["Pareja", "Fintech", "Balance", "UX"],
+    image: karma,
     images: [[spending, "Balance de la pareja en el móvil"], [identity, "Sistema visual de Karma"], [karma, "Registro de gastos en pareja"], [balance, "Detalle de las aportaciones"]],
     palette: "karma",
     tags: ["Diseño de producto", "Finanzas en pareja"],
@@ -25,7 +26,7 @@ const galleries = {
     story: "Diseñé una app para que las parejas vean cuánto aporta cada persona y qué parte de sus ingresos dedica a los gastos comunes.",
   },
   "/proyectos/aprende-historia-del-arte": {
-    image: art, tone: "peach", chips: ["Obras", "Épocas", "Atlas", "Museos"],
+    image: art,
     images: [[art, "Inicio de Aprende Historia del Arte"], [museum, "Ilustración del museo"], [tablet, "Consulta desde una tableta"], [interfaceArt, "Buscador de obras"]],
     palette: "arte",
     tags: ["Educación", "Arquitectura de información"],
@@ -33,7 +34,7 @@ const galleries = {
     story: "Organicé la historia del arte para que puedas empezar por un cuadro y descubrir qué ocurría a su alrededor cuando se pintó.",
   },
   "/proyectos/blind-words": {
-    image: blind, tone: "lilac", chips: ["Braille", "Papel", "Relieve", "Tacto"],
+    image: tactile,
     images: [[hands, "Lectura táctil de Blind Words"], [relief, "Detalle de los puntos en relieve"], [book, "Encuadernación y páginas interiores"], [blind, "Composición tipográfica"]],
     palette: "blind",
     tags: ["Tipografía", "Accesibilidad"],
@@ -55,16 +56,13 @@ function Topics({ item }: { item: Gallery }) {
 
 export function HomeCaseCard({ project }: { project: PreviewProject }) {
   const item = galleries[project.href as keyof typeof galleries];
-  const chips = item?.chips ?? ["Café", "Amor", "Relatos", "Papel"];
   return (
     <a className="portfolio-card" href={project.href}>
-      <div aria-hidden="true" className={`case-stage ${item?.tone ?? "sky"}`}>
-        {chips.map(tag => <span key={tag}>{tag}</span>)}
+      <div className="case-cover">
         <img src={item?.image ?? coffee} alt="" draggable={false} loading="lazy" />
+        {item?.ai && <span className="case-ai"><span aria-hidden="true">✦</span> Proyecto con IA</span>}
       </div>
-      <h3 className="case-name">{project.title} ↗</h3>
-      <p className="case-story">{item?.story ?? "Conté una historia de amor a través de 23 maneras de preparar café."}</p>
-      {item ? <Topics item={item} /> : <div className="case-fields">Autopublicación · Ilustración · Diseño editorial</div>}
+      <h3 className="case-title">{project.title}</h3>
     </a>
   );
 }

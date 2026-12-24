@@ -90,7 +90,7 @@ const cases = [
 export function FeaturedProjectCards() {
   const [viewport, carousel] = useEmblaCarousel({
     align: "start",
-    loop: true,
+    dragFree: true,
   });
 
   useEffect(() => {
@@ -119,11 +119,7 @@ export function FeaturedProjectCards() {
         <div className="cases-kicker">Casos seleccionados</div>
         <MadridClock />
       </header>
-      <div className="case-controls">
-        <h2 id="featured-projects-title">(IA) Inteligencia Artesanal</h2>
-        <button type="button" aria-label="Caso anterior" onClick={() => carousel?.scrollPrev()}>←</button>
-        <button type="button" aria-label="Caso siguiente" onClick={() => carousel?.scrollNext()}>→</button>
-      </div>
+      <h2 id="featured-projects-title">(IA) Inteligencia <br />Artesanal</h2>
       <div
         className="case-window"
         ref={viewport}
