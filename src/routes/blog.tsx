@@ -1,4 +1,5 @@
-import { NoteSignup, PostGrid, TopicFilters } from "@/components/PostGrid";
+import { NewsSignup } from "@/components/NewsSignup";
+import { PostGrid, TopicFilters } from "@/components/PostGrid";
 import { articleFilters, blogFilters } from "@/data/blogFilters";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -133,7 +134,7 @@ function BlogIndexPage() {
             </nav>
             <h1>Ideas para diseñar,<br /> pensar y construir.</h1>
           </div>
-          <NoteSignup />
+          <NewsSignup blog />
         </section>
         <section className="blog-catalog" aria-label="Archivo de artículos">
           <div className="blog-tools">

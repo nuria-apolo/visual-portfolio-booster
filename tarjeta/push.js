@@ -29,7 +29,7 @@ export async function current() {
   return saved ? { saved, subscription } : null;
 }
 
-export async function subscribe() {
+export async function subscribe({ project = true } = {}) {
   // Request permission in the click handler, before any network calls.
   if (
     Notification.permission !== "granted" &&
@@ -65,7 +65,7 @@ export async function subscribe() {
     userVisibleOnly: true,
     applicationServerKey: key,
   });
-  const saved = { article: true, project: true };
+  const saved = { article: true, project };
   await preferences(subscription, "save", saved);
   return { subscription, saved };
 }

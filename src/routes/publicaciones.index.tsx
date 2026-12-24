@@ -1,3 +1,4 @@
+import { NewsSignup } from "@/components/NewsSignup";
 import { NoteSignup, PostGrid, TopicFilters } from "@/components/PostGrid";
 import { useState } from "react";
 import { articleFilters } from "@/data/blogFilters";
@@ -127,7 +128,7 @@ function PublicationsPage() {
               cuando todo empieza a mezclarse.
             </p>
           </div>
-          <NoteSignup />
+          <NewsSignup />
         </section>
         <section className="publication-layout posts-library" aria-label="Publicaciones y Note©">
           <div className="publication-books">
@@ -187,6 +188,7 @@ function PublicationsPage() {
               diseño se escribe y se piensa. Porque escribir también es diseñar: ordenar el
               pensamiento, traducir lo invisible, dar forma a lo que aún no existe.
             </p>
+            <NoteSignup />
             <div className="latest-notes">
               <p className="note-panel-kicker publication-notes-kicker">Últimas notas</p>
               <div className="note-panel-list">

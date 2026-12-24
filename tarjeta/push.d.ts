@@ -5,4 +5,4 @@ type Active = {
 };
 export function channel(): Channel;
 export function current(): Promise<Active | null>;
-export function subscribe(): Promise<Active | null>;
+export function subscribe(options?: { project?: boolean }): Promise<Active | null>;

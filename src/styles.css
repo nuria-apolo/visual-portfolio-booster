@@ -8652,6 +8652,7 @@ textarea,
     line-height:1.4 !important;
   }
   .post-pick .pick-title {font-size:clamp(1.25rem,3.8cqw,1.625rem) !important}
+  .posts-hero .news-title {font:500 clamp(23px,2vw,28px)/1.15 var(--font-sans)!important}
   .portfolio-card .case-title {
     margin-top:clamp(10px,1.15cqw,18px);
     font:400 clamp(16px,1.78cqw,28px)/1.2 var(--font-sans)!important;

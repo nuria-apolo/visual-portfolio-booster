@@ -6,6 +6,9 @@ const fragment = location.hash.slice(1);
 const manage = fragment.startsWith("mis-avisos-") ? fragment.slice(11) : null;
 const token = manage ? null : fragment;
 const fields = form.elements;
+if (!fragment && new URLSearchParams(location.search).get("tema") === "blog") {
+  fields.article.checked = true;
+}
 async function request(data) {
   const r = await fetch("./correo", {
     method: "POST",

@@ -1,7 +1,6 @@
 import { ArticleArt } from "./ArticleArt";
 import { articleFilters } from "@/data/blogFilters";
 import portraitNuria from "@/assets/portrait-nuria-drawing-small.jpg";
-import noteMark from "@/assets/note-mark.png";
 import { expertiseTags } from "@/data/expertise";
 import type { articles } from "@/data/articles";
 const postDate = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeZone: "UTC" });
@@ -9,12 +8,7 @@ const postDate = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeZon
 export function NoteSignup() {
   return (
     <aside className="posts-signup" aria-label="Suscripción a Note©">
-      <div className="posts-signature">
-        <img src={portraitNuria} alt="" />
-        <img src={noteMark} alt="" />
-        <span>Note©</span>
-      </div>
-      <p>¿Te envío mis próximas notas sobre diseño y tecnología?</p>
+      <p>Recibe las próximas notas de Note© por correo.</p>
       <form action="https://srtaserifa.substack.com/subscribe" method="get" target="_blank" rel="noreferrer">
         <input type="email" name="email" autoComplete="email" required
           placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" aria-describedby="note-confirm" />

@@ -3,9 +3,12 @@ import { Bell, Mail } from "lucide-react";
 import { channel, current, subscribe, type Channel } from "../../tarjeta/push.js";
 import "./news-signup.css";
 
-export function NewsSignup() {
+export function NewsSignup({ blog = false }: { blog?: boolean }) {
+  const emailUrl = blog ? "/tarjeta/correo?tema=blog" : "/tarjeta/correo";
   const [mode, setMode] = useState<Channel | null>(null);
-  const [active, setActive] = useState(false);
+  const [saved, setSaved] = useState<Awaited<ReturnType<typeof current>>>(null);
+  const active = !!saved;
+  const articlesOff = blog && active && !saved.saved.article;
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -15,13 +18,13 @@ export function NewsSignup() {
       const next = channel();
       setMode(next);
       if (next !== "push" || Notification.permission !== "granted") {
-        setActive(false);
+        setSaved(null);
         return;
       }
       setBusy(true);
       try {
         const subscription = await current();
-        if (live) setActive(!!subscription);
+        if (live) setSaved(subscription);
       } catch {
         if (live) setMessage("No se pudieron consultar tus preferencias.");
       } finally {
@@ -40,9 +43,9 @@ export function NewsSignup() {
     setBusy(true);
     setMessage("");
     try {
-      const result = await subscribe();
+      const result = await subscribe({ project: !blog });
       setMode(channel());
-      setActive(!!result);
+      setSaved(result);
       if (!result && channel() === "push")
         setMessage("No se activaron los avisos. Puedes volver a intentarlo.");
     } catch {
@@ -54,29 +57,29 @@ export function NewsSignup() {
   }
   const email = mode !== null && mode !== "push";
   return (
-    <aside className="news-signup" aria-label="Novedades de Srta Serifa">
+    <aside className="news-signup" aria-label={blog ? "Suscripción al blog" : "Novedades de Srta Serifa"}>
       <div>
         <h2 className="news-title">
-          {active
-            ? "Ya recibes mis avisos"
-            : email
-              ? "¿Te aviso por correo?"
-              : "¿Te aviso cuando publique algo nuevo?"}
+          {articlesOff ? "¿Quieres recibir también los artículos?"
+            : active ? "Ya recibes mis avisos"
+            : blog ? "¿Te aviso cuando publique un artículo?"
+            : "¿Te aviso cuando publique algo nuevo?"}
         </h2>
         <p className="news-copy">
-          {active
-            ? "Elige qué quieres recibir o desactiva los avisos cuando quieras."
-            : email
-              ? (mode === "blocked" ? "Los avisos están bloqueados. " : "") +
-                "Elige si quieres recibir nuevos artículos, proyectos o ambos."
-              : "Recibe avisos de nuevos artículos y proyectos en este dispositivo. Puedes darte de baja cuando quieras."}{" "}
-          <a href="/legal#privacidad" style={{ textDecoration: "underline" }}>
+          {articlesOff ? "Activa los artículos en Mis avisos para seguir el blog."
+            : active ? "Elige qué quieres recibir o desactiva los avisos cuando quieras."
+            : email ? (mode === "blocked" ? "Los avisos están bloqueados. " : "") +
+              (blog ? "Recibe los nuevos artículos del blog por correo."
+                : "Elige si quieres recibir nuevos artículos, proyectos o ambos por correo.")
+            : blog ? "Recibe un aviso en este dispositivo con cada nuevo artículo del blog."
+            : "Recibe avisos de nuevos artículos y proyectos en este dispositivo. Puedes darte de baja cuando quieras."}{" "}
+          <a href="/legal#privacidad">
             Privacidad
           </a>
         </p>
         {!email && (
-          <a className="news-help" href="/tarjeta/correo">
-            Recibir novedades por correo ↗
+          <a className="news-help" href={emailUrl}>
+            {blog ? "Recibir artículos por correo ↗" : "Recibir novedades por correo ↗"}
           </a>
         )}
         {mode === "ios" && (
@@ -96,19 +99,19 @@ export function NewsSignup() {
           Mis avisos
         </a>
       ) : email ? (
-        <a className="news-action" href="/tarjeta/correo">
+        <a className="news-action" href={emailUrl}>
           <Mail size={18} />
-          Recibir novedades ↗
+          {blog ? "Suscribirme al blog ↗" : "Recibir novedades ↗"}
         </a>
       ) : mode ? (
         <button className="news-action" type="button" disabled={busy} onClick={enable}>
           <Bell size={18} />
-          {busy ? "Un momento…" : "Recibir novedades"}
+          {busy ? "Un momento…" : blog ? "Suscribirme al blog" : "Recibir novedades"}
         </button>
       ) : (
         <a className="news-action" href="/tarjeta/#avisos">
           <Bell size={18} />
-          Recibir novedades
+          {blog ? "Suscribirme al blog" : "Recibir novedades"}
         </a>
       )}
     </aside>
