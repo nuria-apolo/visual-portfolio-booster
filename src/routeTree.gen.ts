@@ -25,6 +25,7 @@ import { Route as ConsultoriaInteligenciaArtificialRouteImport } from './routes/
 import { Route as ConsultoriaDeDisenoRouteImport } from './routes/consultoria-de-diseno'
 import { Route as BrandingEstrategicoRouteImport } from './routes/branding-estrategico'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AgentsRouteImport } from './routes/agents'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PublicacionesIndexRouteImport } from './routes/publicaciones.index'
 import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
@@ -118,6 +119,11 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentsRoute = AgentsRouteImport.update({
+  id: '/agents',
+  path: '/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -176,6 +182,7 @@ const ProyectosAprendeHistoriaDelArteRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/blog': typeof BlogRoute
   '/branding-estrategico': typeof BrandingEstrategicoRoute
   '/consultoria-de-diseno': typeof ConsultoriaDeDisenoRoute
@@ -204,6 +211,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/blog': typeof BlogRoute
   '/branding-estrategico': typeof BrandingEstrategicoRoute
   '/consultoria-de-diseno': typeof ConsultoriaDeDisenoRoute
@@ -231,6 +239,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agents': typeof AgentsRoute
   '/blog': typeof BlogRoute
   '/branding-estrategico': typeof BrandingEstrategicoRoute
   '/consultoria-de-diseno': typeof ConsultoriaDeDisenoRoute
@@ -261,6 +270,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/agents'
     | '/blog'
     | '/branding-estrategico'
     | '/consultoria-de-diseno'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/agents'
     | '/blog'
     | '/branding-estrategico'
     | '/consultoria-de-diseno'
@@ -315,6 +326,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/agents'
     | '/blog'
     | '/branding-estrategico'
     | '/consultoria-de-diseno'
@@ -344,6 +356,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentsRoute: typeof AgentsRoute
   BlogRoute: typeof BlogRoute
   BrandingEstrategicoRoute: typeof BrandingEstrategicoRoute
   ConsultoriaDeDisenoRoute: typeof ConsultoriaDeDisenoRoute
@@ -476,6 +489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agents': {
+      id: '/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof AgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -589,6 +609,7 @@ const PublicacionesRouteWithChildren = PublicacionesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentsRoute: AgentsRoute,
   BlogRoute: BlogRoute,
   BrandingEstrategicoRoute: BrandingEstrategicoRoute,
   ConsultoriaDeDisenoRoute: ConsultoriaDeDisenoRoute,

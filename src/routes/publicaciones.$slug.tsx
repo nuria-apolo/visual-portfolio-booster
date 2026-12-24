@@ -162,7 +162,18 @@ function ArticlePage() {
   return (
     <div className="editorial-page">
       <main>
-        <article className="article-page">
+        <div className="reading-desk">
+          <nav className="reading-index" aria-label="Artículos del blog">
+            <div className="reading-heading"><a href={blogUrl}>Blog ↗</a><span>{articles.length} artículos</span></div>
+            {articles.map(item=>(
+              <a className="reading-item" key={item.slug} href={`/publicaciones/${item.slug}`} aria-current={item.slug===slug?"page":undefined}>
+                <ArticleArt article={item} color={topicColor(articleFilters[item.slug][0])}/>
+                <span>{item.title}<small>{item.readingTime} de lectura</small></span>
+              </a>
+            ))}
+          </nav>
+          <ColumnGrip initial={32}/>
+          <article className="article-page">
           <header className="article-hero">
             <div className="article-intro">
               <nav className="book-breadcrumbs article-breadcrumbs" aria-label="Migas de pan">
@@ -180,7 +191,7 @@ function ArticlePage() {
               <p className="article-excerpt">{article.excerpt}</p>
               <a className="pick-author" href="/sobre-mi"><img src={portrait} alt="" />Núria López · {article.readingTime}</a>
             </div>
-            <ColumnGrip initial={41} />
+
             <ArticleArt article={article} color={color} />
           </header>
 
@@ -228,13 +239,6 @@ function ArticlePage() {
                 </div>
               </section>
             </div>
-            <aside className="article-aside" aria-label="Sobre este artículo">
-              <p className="editorial-kicker">En esta nota</p>
-              <p>{article.description}</p>
-              <a className="project-button article-aside-button" href="/servicios">
-                Ver servicios <span aria-hidden="true">↗</span>
-              </a>
-            </aside>
           </div>
 
           <section className="article-related" aria-labelledby="article-related-title">
@@ -244,6 +248,7 @@ function ArticlePage() {
             <a className="return-blog" href={blogUrl}>← Volver al blog</a>
           </section>
         </article>
+        </div>
       </main>
       <SiteFooter variant="floating" />
     </div>

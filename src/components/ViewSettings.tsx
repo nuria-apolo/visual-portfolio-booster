@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { Check, Moon, Sun, RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import "./view-settings.css";
 
 const tones = [
@@ -18,6 +18,7 @@ export function ViewSettings() {
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [dark, setDark] = useState(false);
   const [tone, setTone] = useState(0);
   const [width, setWidth] = useState(0);
   const [bounds, setBounds] = useState({ min: 0, max: 0 });
@@ -30,6 +31,7 @@ export function ViewSettings() {
     window.addEventListener("resize", measure);
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "{}");
+      setDark(saved.dark === true);
       if (Number.isInteger(saved.tone) && tones[saved.tone]) setTone(saved.tone);
       if (Number.isFinite(saved.width)) setWidth(saved.width);
     } catch {}
@@ -40,17 +42,25 @@ export function ViewSettings() {
   useEffect(() => {
     if (!bounds.max) return;
     const body = document.body;
-    if (tone) body.style.setProperty("--portfolio-canvas", tones[tone][1]);
+    body.toggleAttribute("data-night", dark);
+    if (tone)
+      body.style.setProperty(
+        "--portfolio-canvas",
+        dark
+          ? ["", "#373222", "#3d2c25", "#392634", "#302940", "#1e3041", "#19352e"][tone]
+          : tones[tone][1],
+      );
     if (adjustable && width) body.style.setProperty("--view-width", current + "px");
     try {
-      if (width || tone) localStorage.setItem(key, JSON.stringify({ tone, width }));
+      if (width || tone || dark) localStorage.setItem(key, JSON.stringify({ tone, width, dark }));
       else localStorage.removeItem(key);
     } catch {}
     return () => {
       body.style.removeProperty("--portfolio-canvas");
       body.style.removeProperty("--view-width");
+      body.removeAttribute("data-night");
     };
-  }, [bounds.max, current, adjustable, tone, width]);
+  }, [bounds.max, current, adjustable, tone, width, dark]);
   useEffect(() => {
     if (!open) return;
     function outside(e: PointerEvent) {
@@ -91,7 +101,7 @@ export function ViewSettings() {
       {open && (
         <section aria-label="Personalizar vista" className="view-panel">
           <div className="view-row">
-            <strong>Color de fondo</strong>
+            <strong>Apariencia</strong>
             <button
               type="button"
               title="Restablecer vista"
@@ -99,12 +109,22 @@ export function ViewSettings() {
               onClick={() => {
                 setWidth(0);
                 setTone(0);
+                setDark(false);
                 window.dispatchEvent(new Event("serifa-reset"));
               }}
             >
               <RotateCcw size={17} />
             </button>
           </div>
+          <div className="view-modes">
+            <button type="button" aria-pressed={!dark} onClick={() => setDark(false)}>
+              <Sun size={16} /> Claro
+            </button>
+            <button type="button" aria-pressed={dark} onClick={() => setDark(true)}>
+              <Moon size={16} /> Oscuro
+            </button>
+          </div>
+          <span>Color de fondo</span>
           <div className="view-tones">
             {tones.map(([name, color], i) => (
               <button
@@ -204,11 +224,23 @@ export function ColumnGrip({ initial }: { initial: number }) {
         }
       }}
       onDoubleClick={() => setValue(initial)}
-      onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const box = e.currentTarget.parentElement!.getBoundingClientRect();
+        e.currentTarget.dataset.offset = String(e.clientX - box.left - (value * box.width) / 100);
+      }}
       onPointerMove={(e) => {
         if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
         const box = e.currentTarget.parentElement!.getBoundingClientRect();
-        setValue(clamp(Math.round(((e.clientX - box.left) * 100) / box.width), min, max));
+        setValue(
+          clamp(
+            Math.round(
+              ((e.clientX - box.left - Number(e.currentTarget.dataset.offset)) * 1000) / box.width,
+            ) / 10,
+            min,
+            max,
+          ),
+        );
       }}
     />
   );

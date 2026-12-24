@@ -107,7 +107,6 @@
   left: var(--split, var(--base-split));
 }
 @media (min-width: 1000px) {
-  .portfolio-shell .article-page .article-hero,
   .portfolio-shell .contact-layout {
     position: relative;
     grid-template-columns: calc(var(--split, var(--base-split)) - var(--portfolio-gap) / 2) minmax(
@@ -149,3 +148,328 @@
     display: none;
   }
 }
+.view-modes {
+  display: flex;
+  padding: 4px;
+  background: var(--portfolio-canvas);
+  border-radius: 24px;
+  margin: 12px 0 20px;
+}
+.view-modes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  padding: 9px;
+  border-radius: 20px;
+}
+.view-modes button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 2px 6px #0001;
+}
+.reading-desk {
+  --base-split: 32%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--portfolio-gap);
+}
+.reading-index {
+  background: white;
+  border-radius: var(--portfolio-radius);
+  padding: 12px;
+  min-width: 0;
+  display: flex;
+  overflow: auto;
+  gap: 6px;
+  align-items: center;
+}
+.reading-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 16px;
+}
+.reading-heading span,
+.reading-item small {
+  font-size: 13px;
+  color: #686868;
+}
+.reading-item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  font: 500 16px/1.26 var(--font-sans);
+  letter-spacing: -0.02em;
+  flex: 0 0 275px;
+}
+.reading-item small {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.reading-item .article-art {
+  border-radius: 12px;
+}
+.reading-item:is(:hover, [aria-current]) {
+  background: var(--portfolio-canvas);
+  text-decoration: none;
+}
+.reading-item[aria-current] {
+  box-shadow: inset 0 0 0 1px var(--portfolio-line);
+}
+.reading-desk .article-page .article-layout {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.reading-desk .article-content {
+  width: 100%;
+  min-width: 0;
+}
+.reading-desk .article-related .posts-results {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 999px) {
+  .reading-heading {
+    flex-direction: column;
+  }
+  .reading-item {
+    font-size: 14px;
+    grid-template-columns: 42px 1fr;
+    padding: 8px;
+  }
+  .reading-item small {
+    display: none;
+  }
+}
+@media (min-width: 1000px) {
+  .reading-desk {
+    grid-template-columns: calc(var(--split, var(--base-split)) - var(--portfolio-gap) / 2) var(
+        --portfolio-gap
+      ) minmax(0, 1fr);
+    gap: 0;
+    align-items: start;
+  }
+  .reading-index {
+    display: block;
+    position: sticky;
+    top: 94px;
+    max-height: calc(100dvh - 112px);
+    scrollbar-width: thin;
+  }
+  .reading-heading {
+    padding: 10px 12px 16px;
+  }
+  .reading-desk > .column-grip {
+    position: sticky;
+    top: 48vh;
+    left: auto;
+    transform: none;
+  }
+  .reading-desk .article-page {
+    min-width: 0;
+    container: reader / inline-size;
+  }
+  .reading-desk .article-page .article-intro {
+    padding: clamp(20px, 3cqw, 38px);
+    gap: 15px;
+  }
+  .reading-desk .article-breadcrumbs {
+    margin-bottom: 0;
+  }
+  @layer editorial-type {
+    body .reading-desk .article-intro h1 {
+      font-size: clamp(34px, 5.3cqw, 58px) !important;
+    }
+  }
+  @container reader (max-width:740px) {
+    .reading-desk .article-page .article-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .reading-desk .article-hero > .article-art {
+      aspect-ratio: 2;
+    }
+    .reading-desk .article-comparison-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+body[data-night]:has(.portfolio-shell) {
+  color-scheme: dark;
+  --portfolio-canvas: #141416;
+  --portfolio-line: #ffffff1a;
+  --surface: #232326;
+  --ink: #f5f4f2;
+  --muted: #c0bfc4;
+  background: var(--portfolio-canvas);
+  color: var(--ink);
+}
+body[data-night] .portfolio-shell :focus-visible {
+  outline-color: var(--ink);
+}
+body[data-night]
+  .portfolio-shell
+  :is(
+    .portfolio-top,
+    .view-panel,
+    .reading-index,
+    .article-intro,
+    .article-layout,
+    .article-related,
+    .compact-footer,
+    .construction-page,
+    .portfolio-home-projects,
+    .recognitions,
+    .home-blog,
+    .projects-hero,
+    .projects-grid-section,
+    .projects-archive,
+    .case-study-sheet,
+    .portfolio-project-navigation,
+    .ks-panel,
+    .contact-heading,
+    .contact-form,
+    .article-comparison-card,
+    .latest-notes,
+    .decision-grid > *,
+    .decision-photo div,
+    .pick-meta span,
+    .view-row button,
+    .posts-signup input,
+    .contact-heading .about-hero-button,
+    .ks-story figure:not(.karma-artwork),
+    .editorial-page main > section:not(.project-decisions, .blog-index-authority)
+  ) {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--portfolio-line);
+}
+body[data-night]
+  .portfolio-shell
+  :is(
+    .portfolio-top nav a[aria-current],
+    .view-modes button[aria-pressed="true"],
+    .view-trigger:hover,
+    .view-trigger[aria-expanded="true"],
+    .view-row button,
+    .reading-item:hover,
+    .kp-index a:hover,
+    .blog-index-pagination .is-active
+  ) {
+  background: #45454a;
+  color: white;
+}
+body[data-night]
+  .portfolio-shell
+  :is(
+    .portfolio-signature,
+    .portfolio-top nav a,
+    .view-settings button:not(.view-tones button),
+    .reading-heading a,
+    .reading-item,
+    .article-page,
+    .article-section h2,
+    .article-section a,
+    .article-comparison-card h3,
+    .article-faq-item summary,
+    .article-faq-item summary span:first-child,
+    .book-breadcrumbs a,
+    .post-pick,
+    .pick-meta span,
+    .post-pick :is(h2, h3),
+    .blog-tools button,
+    .construction-copy h1,
+    .construction-copy a,
+    .footer-sections a,
+    .compact-footer a,
+    .ks-decision h2,
+    .contact-form :is(input, textarea, select),
+    .ks-panel summary,
+    .kp-hero h1,
+    .kp-index a,
+    .ks-next a,
+    .ks-story figcaption,
+    .editorial-hero h1,
+    .posts-hero h1,
+    .posts-signup,
+    .home-blog h2,
+    .recognitions h2
+  ) {
+  color: var(--ink);
+}
+body[data-night]
+  .portfolio-shell
+  :is(
+    .article-intro .article-excerpt,
+    .article-section p,
+    .article-faq-item p,
+    .article-intro time,
+    .article-comparison-card p,
+    .pick-author,
+    .pick-meta time,
+    .reading-heading span,
+    .reading-item small,
+    .view-row small,
+    .editorial-kicker,
+    .book-breadcrumbs,
+    .construction-body,
+    .compact-footer p,
+    .kp-label,
+    .kp-index span,
+    .kp-hero p,
+    .ks-decision p,
+    .ks-question p,
+    .posts-hero p,
+    .posts-signup small
+  ) {
+  color: var(--muted);
+}
+body[data-night]
+  .portfolio-shell
+  :is(.article-faq-list, .about-faq-list, .service-faq-list)
+  > :is(article, details) {
+  background: var(--portfolio-canvas);
+  color: var(--ink);
+}
+body[data-night] .portfolio-shell :is(.view-grip, .column-grip)::after {
+  background: #ffffff80;
+}
+body[data-night]
+  .portfolio-shell
+  :is(
+    .kp-receipt,
+    .kp-steps > div,
+    .ks-example > div,
+    .karma-artwork,
+    .construction-tag,
+    .selected-case
+  ) {
+  color: #171717;
+}
+body[data-night] .portfolio-shell .kp-receipt .kp-label {
+  color: #444;
+}
+body[data-night] .portfolio-shell .kp-index a {
+  background: var(--surface);
+}
+body[data-night] .portfolio-shell .article-intro .pick-meta span {
+  background: var(--portfolio-canvas);
+}
+body[data-night] .portfolio-shell::after {background:linear-gradient(transparent,var(--portfolio-canvas))}
+body[data-night] .portfolio-shell :is(.projects-hero-copy,.selected-cases,.editorial-columns,.publication-books,.note-panel,.book-note,.bio-story,.service-faq,.about-faq,.work-areas,.legal-section,.services-area-grid article) {
+ background:var(--surface);color:var(--ink)
+}
+body[data-night] .portfolio-shell :is(.construction-intro,.construction-intro span,.footer-languages span,.compact-copy,.project-page-title,.selected-cases h2,.projects-hero-description,.projects-archive-heading h2,.bio-story h2,.editorial-prose p,.note-panel-intro,.note-panel a,.note-panel h2,.book-action,.publication-section-kicker,.article-faq-item summary span:first-child,.legal-section p,.legal-section h2,.footer-signoff small,.ks-story .kp-steps>div h3 mark,.kp-demo h3,.kp-demo legend){color:var(--ink)}
+body[data-night] .portfolio-shell :is(.compact-social a,.construction-social a,.footer-up,.article-faq-item .unified-faq-icon,.ks-switch button[aria-pressed=true],.footer-sections a:hover) {background:#45454a;color:white}
+body[data-night] .portfolio-shell .posts-library {background:transparent}
+body[data-night] .portfolio-shell .construction-tag a {color:#171717}
+body[data-night] .portfolio-shell .news-signup {background:var(--surface);color:var(--ink)}
+body[data-night] .portfolio-shell .news-signup :is(.news-title,.news-help,.news-copy,.news-copy a){color:var(--ink)}
+body[data-night] .portfolio-shell .news-signup .news-action {background:var(--ink);color:#171717}

@@ -176,6 +176,10 @@ export default {
       const url = new URL(request.url);
       const agentDocument = getAgentDocument(url.pathname);
       const isPageRequest = request.method === "GET" || request.method === "HEAD";
+      if (isPageRequest && url.pathname === "/srtaserifa.md") {
+        const home = getAgentDocument("/")!;
+        return withSecurityHeaders(request, markdownResponse(request, home.markdown, home.canonicalPath));
+      }
       const representation = isPageRequest
         ? preferredRepresentation(request.headers.get("Accept"), ["text/html", "text/markdown"])
         : "text/html";

@@ -8632,11 +8632,11 @@ button,
 summary,
 [role="button"] {
   cursor:
-    url("/cursor-pointer.png") 26 14,
+    url("/cursor-pointer.png") 10 10,
     auto;
 }
 
-input,
+input:not([type="checkbox"],[type="radio"],[type="range"],[type="submit"]),
 textarea,
 [contenteditable="true"] {
   cursor: text;

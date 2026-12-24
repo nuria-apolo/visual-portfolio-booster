@@ -15,6 +15,7 @@ const footerLinks = [
   { label: "Servicios", href: "/servicios" },
   { label: "Publicaciones", href: "/publicaciones" },
   { label: "Blog", href: "/blog" },
+  { label: "srtaserifa.md", href: "/agents" },
 ] as const;
 
 const legalLinks = [
@@ -266,10 +267,6 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
               <a href="/contacto">Contacto</a>
               <a href="/tarjeta/">Guarda mi tarjeta ↗</a>
             </nav>
-            <div className="footer-actions">
-              <SocialLinks className="compact-social" />
-              <LanguageLinks />
-            </div>
           </div>
           <div className="compact-copy">
             <strong>_ Product Designer</strong>
@@ -290,6 +287,10 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
                 </a>
               ))}
             </nav>
+            <div className="footer-actions">
+              <SocialLinks className="compact-social" />
+              <LanguageLinks />
+            </div>
             <div className="footer-signoff">
               <Copyright />
               <button

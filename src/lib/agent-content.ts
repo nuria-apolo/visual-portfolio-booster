@@ -36,6 +36,11 @@ Este sitio es útil para equipos, empresas y colaboradores que quieran conocer e
 - [Consultoría de diseño](${BASE_URL}/consultoria-de-diseno)
 - [Consultoría de inteligencia artificial](${BASE_URL}/consultoria-inteligencia-artificial)
 
+## Una muestra de mi trabajo
+
+- [Karma Financiero](${BASE_URL}/proyectos/karma-financiero) muestra cómo diseño el reparto de gastos en grupo.
+- En [Inteligencia artesanal](${BASE_URL}/publicaciones/inteligencia-artesanal) explico cómo uso la IA para explorar opciones y qué decisiones dependen del criterio de quien diseña.
+
 ## Enlaces principales
 
 - [Sobre Núria López](${BASE_URL}/sobre-mi)
