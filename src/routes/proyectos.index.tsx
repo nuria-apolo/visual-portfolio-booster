@@ -1,3 +1,4 @@
+import { useFallingTags } from "@/components/useFallingTags";
 import { CasePreview } from "@/components/CasePreview";
 import { ProjectActivity } from "@/components/ProjectActivity";
 import { createFileRoute } from "@tanstack/react-router";
@@ -282,6 +283,7 @@ export const Route = createFileRoute("/proyectos/")({
 });
 
 function ProjectsPage() {
+  const workField = useFallingTags<HTMLElement>(true);
   const [archiveFilter, setArchiveFilter] = useState<ArchiveFilter>("Todas");
 
   const visibleArchiveProjects =
@@ -368,7 +370,7 @@ function ProjectsPage() {
               branding, marca, dirección, identidad y producto forman parte de una misma práctica.
               Son distintos puntos de entrada para pensar, diseñar y construir.
             </p>
-            <nav className="work-tags" aria-label="Áreas de especialización">
+            <nav ref={workField} className="work-tags" aria-label="Áreas de especialización">
               {workAreas.map(([label, color, href]) => (
                 <a key={label} href={href} style={{ backgroundColor: color }}>{label}</a>
               ))}

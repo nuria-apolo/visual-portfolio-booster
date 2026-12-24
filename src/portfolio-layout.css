@@ -1468,8 +1468,10 @@ a:is(.portfolio-card,.case-summary):is(:hover,:focus-visible) {text-decoration:n
   margin:0;
   padding:clamp(20px,2.1vw,32px) clamp(20px,2.1vw,32px) clamp(28px,3vw,46px);
   display:grid;
-  grid-template-columns:26% 1fr;
+  grid-template-columns:48% 1fr;
+  column-gap:3%;
   align-items:start;
+  overflow:hidden;
 }
 .projects-expertise .editorial-kicker {
   margin:.4em 0 .8em;
@@ -1484,14 +1486,18 @@ a:is(.portfolio-card,.case-summary):is(:hover,:focus-visible) {text-decoration:n
   scroll-margin-top:135px;
 }
 .portfolio-shell .projects-expertise .work-intro {
-  grid-column:1/-1;
+  grid-column:1;
   max-width:max(44cqw,440px);
   margin:1.55em 0 0;
   font:400 clamp(15px,1.2cqw,18px)/1.32 var(--font-sans)!important;
   color:#171717;
 }
 .work-tags {
-  grid-area:1/2;
+  grid-area:1/2/3/3;
+  position:relative;
+  align-self:stretch;
+  align-content:center;
+  min-height:260px;
   display:flex;
   flex-wrap:wrap;
   gap:1cqw;
@@ -1511,7 +1517,7 @@ a:is(.portfolio-card,.case-summary):is(:hover,:focus-visible) {text-decoration:n
   color:#171717;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .work-tags a {transition:transform .2s ease}
+  .work-tags:not([data-physics]) a {transition:transform .2s ease}
   .work-tags a:is(:hover,:focus-visible) {transform:translateY(-3px)}
 }
 @media(max-width:1050px) {
@@ -2085,3 +2091,20 @@ body[data-night] .project-activity {background:var(--surface);color:var(--ink)}
   .case-gallery[data-karma] .case-strip button {flex-basis:28.6%}
   .case-gallery[data-karma] .case-strip button:nth-child(even) {height:74%}
 }
+
+.portfolio-shell .work-tags[data-physics] a {
+  position:absolute;top:0;left:0;width:max-content;transform:translateY(-160%);
+  touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:grab;
+  transition:none;outline-offset:-4px;
+}
+.work-tags[data-physics] a[data-dragging] {cursor:grabbing;z-index:2}
+@media(min-width:1051px){
+  .work-tags {margin-block:max(-2.1vw,-32px) max(-3vw,-46px);margin-right:max(-2.1vw,-32px)}
+}
+@media(max-width:1050px){
+  .work-tags {margin-inline:calc(-1 * clamp(20px,2.1vw,32px));margin-bottom:calc(-1 * clamp(28px,3vw,46px))}
+}
+@media(prefers-reduced-motion:reduce){
+  .work-tags {min-height:0;margin:20px 0 0}
+}
+html[data-reduce] .work-tags {min-height:0;margin:20px 0 0}

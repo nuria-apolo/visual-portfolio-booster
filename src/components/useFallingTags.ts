@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 
-export function useFallingTags() {
-  const ref = useRef<HTMLDivElement>(null);
+export function useFallingTags<T extends HTMLElement = HTMLDivElement>(areas = false) {
+  const ref = useRef<T>(null);
   useEffect(() => {
     const field = ref.current;
-    const card = field?.parentElement;
+    const card = areas ? field : field?.parentElement;
     if (!field || !card) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const tags = Array.from(field.querySelectorAll<HTMLElement>(".construction-tag"));
+    const tags = Array.from(field.querySelectorAll<HTMLElement>(areas ? "a" : ".construction-tag"));
     let disposed = false;
     let stop = () => {};
 
@@ -26,7 +26,7 @@ export function useFallingTags() {
         const { signal } = events;
         const box = field.getBoundingClientRect();
         const bounds = card.getBoundingClientRect();
-        const stacked = getComputedStyle(card).gridTemplateColumns.split(" ").length === 1;
+        const stacked = !areas && getComputedStyle(card).gridTemplateColumns.split(" ").length === 1;
         const left = stacked ? bounds.left + card.clientLeft - box.left : 0;
         const right = bounds.left + card.clientLeft + card.clientWidth - box.left;
         const ceiling = bounds.top + card.clientTop - box.top;
@@ -42,19 +42,19 @@ export function useFallingTags() {
           Bodies.rectangle(left - 30, ceiling + card.clientHeight/2, 60, card.clientHeight + 400, wall),
           Bodies.rectangle(right + 30, ceiling + card.clientHeight/2, 60, card.clientHeight + 400, wall),
         ]);
-        const pieces = tags.map((tag) => {
+        const pieces = tags.map((tag, index) => {
           const w = tag.offsetWidth, h = tag.offsetHeight;
           const style = getComputedStyle(tag);
-          const fraction = (parseFloat(style.getPropertyValue("--pile-x")) + 50) / 100;
+          const fraction = areas ? ((index * 5) % tags.length + .5) / tags.length : (parseFloat(style.getPropertyValue("--pile-x")) + 50) / 100;
           const x = left + w/2 + fraction * (width - w);
           const body = Bodies.rectangle(x, ceiling - Math.hypot(w, h)/2, w, h, {
             chamfer: { radius: h * (tag.classList.contains("construction-tag-icon") ? .25 : .49) },
             restitution: .53, friction: .46, frictionAir: .009,
           });
-          Body.setAngle(body, parseFloat(style.getPropertyValue("--tag-r")) * Math.PI / 360);
+          Body.setAngle(body, (areas ? (index % 2 ? 30 : -30) : parseFloat(style.getPropertyValue("--tag-r"))) * Math.PI / 360);
           Body.setVelocity(body, { x: (Math.random() - .5) * 3, y: 1 });
           Body.setAngularVelocity(body, (Math.random() - .5) * .045);
-          return { tag, body, w, h, pill: tag.classList.contains("construction-tag-pill") };
+          return { tag, body, w, h, pill: areas || tag.classList.contains("construction-tag-pill") };
         });
         // Fixed steps keep impacts consistent across screen refresh rates.
         let previous = performance.now(), elapsed = 0, tick = 0, count = 0;
@@ -156,9 +156,19 @@ export function useFallingTags() {
         frame = requestAnimationFrame(animate);
       }
       const observer = new ResizeObserver(drop);
-      observer.observe(card);
-      observer.observe(field);
+      const watchSize = () => {
+        observer.observe(card);
+        if (field !== card) observer.observe(field);
+      };
+      const visibility = areas ? new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        visibility?.disconnect();
+        watchSize();
+      }) : null;
+      if (visibility) visibility.observe(field);
+      else watchSize();
       stop = () => {
+        visibility?.disconnect();
         observer.disconnect();
         cancelAnimationFrame(frame);
         events.abort();
@@ -180,6 +190,6 @@ export function useFallingTags() {
       window.removeEventListener("serifa-motion", reset);
       motion.removeEventListener("change", reset);
     };
-  }, []);
+  }, [areas]);
   return ref;
 }
