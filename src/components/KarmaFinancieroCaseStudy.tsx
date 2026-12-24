@@ -24,6 +24,10 @@ const chapters = [
   ["aportacion", "Qué validaría"],
 ];
 
+const formatPercent = new Intl.NumberFormat("es-ES", {
+  style: "percent", maximumFractionDigits: 1,
+}).format;
+
 function SplitExample() {
   const [share, setShare] = useState(60);
   const [paid, setPaid] = useState(true);
@@ -56,17 +60,19 @@ function SplitExample() {
         </fieldset>
       </div>
       <div className="kp-receipt" aria-live="polite" aria-atomic="true">
-        <span className="kp-label">Para saldar la cuenta</span>
-        <strong>
-          {paid ? "Alex te debe" : "Debes a Alex"} {paid ? other : mine} €
-        </strong>
+        <span className="kp-label">Parte de la compra</span>
         <div className="kp-bar" aria-hidden="true">
           <div style={{ width: share + "%" }} />
         </div>
         <div className="kp-parts">
-          <span>Tu parte · {mine} €</span>
-          <span>Alex · {other} €</span>
+          <span>Tú · {share} % · {mine} €</span>
+          <span>Alex · {100 - share} % · {other} €</span>
         </div>
+        <p>Con ingresos mensuales de ejemplo de 1.800 € y 1.200 €, esta compra supone
+          el {formatPercent(mine / 1800)} de tu sueldo y el {formatPercent(other / 1200)} del de Alex.</p>
+        <strong>
+          {paid ? "Alex te debe" : "Debes a Alex"} {paid ? other : mine} €
+        </strong>
         <p>
           {paid ? "Has adelantado" : "Alex ha adelantado"} los 120 €.{" "}
           {paid ? "Recuperas la parte de Alex." : "Solo tienes que devolver tu parte."}
@@ -85,10 +91,10 @@ export function KarmaFinancieroCaseStudy() {
             <div className="kp-label">
               <img src={icon} alt="" /> <a href="/proyectos">Proyectos</a> / Karma Financiero
             </div>
-            <h1>Compartir gastos sin tener que ir a medias</h1>
+            <h1>¿Qué parte de los gastos asume cada uno en la pareja?</h1>
             <p>
-              Diseñé Karma Financiero para que las personas que comparten casa o viajan juntas
-              puedan acordar un reparto y saber cuánto se deben.
+              Diseñé Karma Financiero, una app para parejas que quieren ver cuánto aporta cada
+              persona a la vida en común y decidir juntas cómo repartir los gastos.
             </p>
             <a
               className="kp-link"
@@ -130,11 +136,11 @@ export function KarmaFinancieroCaseStudy() {
             <Decision
               id="contexto"
               label="01 / El problema"
-              title="He pagado 120 €. ¿Cuánto he gastado yo?"
+              title="¿Pesan igual 60 € en dos sueldos distintos?"
             >
-              Si adelanto la compra y hemos acordado un reparto del 60/40, de mi cuenta salen 120 €,
-              pero mi parte son 72 €. Si Karma me enseña solo el cargo, tengo que calcular los 48 €
-              que me deben. Quería que la interfaz hiciera visible esa diferencia.
+              Imagina que cobras 1.800 € al mes y tu pareja, 1.200 €. Si pagáis a medias una
+              compra de 120 €, tú dedicas el 3,3 % de tu sueldo y tu pareja el 5 %. Quise que
+              pudierais elegir el reparto en lugar de dar por hecho que todo se divide entre dos.
             </Decision>
             <div className="kp-steps">
               <div>
@@ -163,10 +169,9 @@ export function KarmaFinancieroCaseStudy() {
               label="02 / Arquitectura de información"
               title="La misma pareja, dos cuentas distintas"
             >
-              Puedo compartir el alquiler con Alex y viajar con Alex y otras dos personas. Si agrupo
-              los gastos por persona, el hotel y el alquiler acaban juntos. Por eso organicé Karma
-              en espacios. Cada uno reúne a sus miembros y conserva sus propios movimientos y
-              acuerdos.
+              Una compra para casa y un café de camino al trabajo pueden salir de la misma
+              tarjeta. Diseñé dos espacios, Personal y Lo nuestro, para que al revisar los gastos
+              de la pareja se vea qué pertenece a los dos y qué ha pagado cada uno.
             </Decision>
             <Shot
               src={karmaPersonalSharedAccounts}
@@ -185,9 +190,9 @@ export function KarmaFinancieroCaseStudy() {
               label="03 / Interacción"
               title="Cambiar quién paga sin cambiar el acuerdo"
             >
-              Separé dos decisiones que suelen confundirse. Prueba a cambiar quién pagó la compra.
-              Tu parte sigue siendo la misma, pero cambia quién tiene que devolver dinero. Ahora
-              mantén a la misma persona y modifica el porcentaje.
+              Prueba a pasar del 50/50 al 60/40. Con los sueldos del ejemplo, los dos dedicáis
+              el 4 % de vuestros ingresos a la compra. Cambia ahora quién adelantó el dinero
+              y fíjate en qué cifra cambia y cuál se mantiene.
             </Decision>
             <SplitExample />
             <Decision
@@ -195,9 +200,9 @@ export function KarmaFinancieroCaseStudy() {
               label="04 / Jerarquía de la información"
               title="¿Cuánto queda en casa este mes?"
             >
-              En un viaje puede bastar con saldar las cuentas al volver. En casa hay que decidir si
-              queda margen para gastar antes del próximo recibo. Di prioridad al saldo del espacio y
-              agrupé debajo los movimientos que explican cómo llegamos a esa cifra.
+              Al abrir Lo nuestro, lo primero que quiero saber es si queda dinero para el
+              próximo recibo. Debajo del saldo coloqué las aportaciones de cada persona y los
+              movimientos recientes. Así podemos comprobar juntos de dónde sale el total.
             </Decision>
             <Shot
               src={karmaSpaceArchitecture}

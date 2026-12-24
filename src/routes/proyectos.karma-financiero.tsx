@@ -10,14 +10,14 @@ export const Route = createFileRoute("/proyectos/karma-financiero")({
       {
         name: "description",
         content:
-          "Karma Financiero ordena ingresos, gastos y objetivos compartidos sin hojas de cálculo ni discusiones. Caso de producto de Núria López, Srta Serifa.",
+          "Karma Financiero es una app para parejas. Descubre cómo diseñé el reparto de gastos para ver cuánto aporta cada persona y qué queda por saldar.",
       },
       { property: "og:title", content: "Karma Financiero: app de gastos en pareja | Srta Serifa" },
       { name: "twitter:title", content: "Karma Financiero: app de gastos en pareja | Srta Serifa" },
       {
         property: "og:description",
         content:
-          "Karma Financiero ordena ingresos, gastos y objetivos compartidos sin hojas de cálculo ni discusiones. Caso de producto de Núria López, Srta Serifa.",
+          "Karma Financiero es una app para parejas. Descubre cómo diseñé el reparto de gastos para ver cuánto aporta cada persona y qué queda por saldar.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://srtaserifa.es/proyectos/karma-financiero" },
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/proyectos/karma-financiero")({
           "@id": "https://srtaserifa.es/proyectos/karma-financiero#software",
           name: "Karma Financiero",
           description:
-            "Karma Financiero ordena ingresos, gastos y objetivos compartidos sin hojas de cálculo ni discusiones. Caso de producto de Núria López, Srta Serifa.",
+            "Karma Financiero es una app para parejas. Descubre cómo diseñé el reparto de gastos para ver cuánto aporta cada persona y qué queda por saldar.",
           applicationCategory: "FinanceApplication",
           operatingSystem: "Web",
           creator: { "@id": "https://srtaserifa.es/sobre-mi#nuria-lopez" },

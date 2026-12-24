@@ -93,9 +93,9 @@ function AprendeHistoriaDelArtePage() {
         <section className="ks-panel ks-intro" id="intro">
           <h1>Aprende Historia del Arte</h1>
           <p>
-            ¿Qué haces cuando recuerdas un cuadro, pero no sabes de qué época es? Diseñé una
-            plataforma gratuita donde puedes <mark>empezar por una obra</mark> y seguir el hilo
-            hasta entender su contexto.
+            Puedes reconocer <mark>Las Meninas</mark> y no saber situarlas en el tiempo.
+            Diseñé una plataforma gratuita para pasar de una imagen conocida a las obras,
+            artistas y acontecimientos de su época.
           </p>
           <div className="ks-facts">
             <dl>
@@ -133,10 +133,10 @@ function AprendeHistoriaDelArtePage() {
             path="/"
           />
         </div>
-        <Decision id="contexto" label="Contexto" title="Una web para estudiar y para curiosear">
-          Empecé con lecciones y una línea del tiempo. Al incorporar obras, guías para exámenes y
-          noticias, tuve que decidir cómo conectarlas para que cada visita pudiera seguir un camino
-          distinto.
+        <Decision id="contexto" label="Contexto" title="¿Por dónde empiezas a estudiar arte?">
+          Si mañana tienes un examen de Barroco, sabes qué lección buscar. Si acabas de salir
+          del Prado y quieres saber más sobre un cuadro, quizá solo recuerdes la imagen.
+          El primer reto de diseño fue que ambos recorridos cupieran en la misma portada.
         </Decision>
         <section className="ks-question" id="problema">
           <span>El problema</span>
@@ -146,10 +146,10 @@ function AprendeHistoriaDelArtePage() {
             pregunta sugerida o empezar a explorar por épocas.
           </p>
         </section>
-        <Decision id="busqueda" label="Arquitectura" title="Varias entradas al mismo contenido">
-          La cronología sitúa las obras en el tiempo. El índice visual permite entrar por artistas,
-          técnicas o movimientos. Para quien vuelve a estudiar una lección concreta, mantuve un
-          índice de consulta directa.
+        <Decision id="busqueda" label="Arquitectura" title="Buscar por imagen, por época o por lección">
+          Para reconocer una obra, puedes recorrer el índice visual. Para situarla en el tiempo,
+          puedes abrir la cronología. Y si vuelves a repasar un tema, el índice de lecciones
+          te lleva directamente al contenido.
         </Decision>
         <AprendeArteMap />
         <AprendeArteCapture
@@ -177,7 +177,7 @@ function AprendeHistoriaDelArtePage() {
             path="/linea-del-tiempo#barroco"
           />
         </div>
-        <Decision id="diseno" label="Producto" title="Dos ritmos de lectura">
+        <Decision id="diseno" label="Producto" title="¿Cómo cambia la lectura cuando preparas un examen?">
           Para preparar la PAU, agrupé las obras por familias. La guía de escultura reúne claves
           para reconocerlas y comentarlas. En Actualidad, cada noticia invita a explorar una obra o
           una exposición a partir de una pregunta y enlaza a las fuentes.

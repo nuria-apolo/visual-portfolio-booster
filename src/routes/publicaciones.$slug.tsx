@@ -168,7 +168,7 @@ function ArticlePage() {
             {articles.map(item=>(
               <a className="reading-item" key={item.slug} href={`/publicaciones/${item.slug}`} aria-current={item.slug===slug?"page":undefined}>
                 <ArticleArt article={item} color={topicColor(articleFilters[item.slug][0])}/>
-                <span>{item.title}<small>{item.readingTime} de lectura</small></span>
+                <span>{item.title}<small>{`${item.readingTime} de lectura`}</small></span>
               </a>
             ))}
           </nav>

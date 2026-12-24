@@ -43,7 +43,7 @@ function Agents() {
 function inlineLinks(text: string) {
   return text.split(/(\[[^\]]+\]\((?:https:\/\/|mailto:)[^)]+\))/g).map((part, i) => {
     const link = part.match(/^\[(.+)\]\((.+)\)$/);
-    return link ? <a key={i} href={link[2]} className="underline underline-offset-4">{link[1]}</a> : part;
+    return link ? <a key={i} href={link[2]} className="underline underline-offset-4">{link[1]}</a> : part.replace(/ $/, "\u00a0").replace(/^ /, "\u00a0");
   });
 }
 
