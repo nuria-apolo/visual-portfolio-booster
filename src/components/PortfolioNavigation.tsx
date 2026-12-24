@@ -2,7 +2,7 @@ import { ViewSettings } from "@/components/ViewSettings";
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { CasePreview } from "./CasePreview";
-import bookHome from "@/assets/treinta-home.jpg";
+
 import { personalProjects } from "@/data/featured-projects";
 
 const menu = [
@@ -84,7 +84,7 @@ const cases = [
     title: "Treinta Mililitros",
     category: "El amor en 23 preparaciones de café",
     href: "/publicaciones/treinta-mililitros",
-    image: bookHome,
+
   },
 ];
 
@@ -92,7 +92,6 @@ export function FeaturedProjectCards() {
   const [viewport, carousel] = useEmblaCarousel({
     align: "start",
     loop: true,
-    dragFree: true,
   });
 
   useEffect(() => {
@@ -121,7 +120,11 @@ export function FeaturedProjectCards() {
         <div className="cases-kicker">Casos seleccionados</div>
         <MadridClock />
       </header>
-      <h2 id="featured-projects-title">(IA) Inteligencia <br />Artesanal</h2>
+      <div className="case-controls">
+        <h2 id="featured-projects-title">(IA) Inteligencia Artesanal</h2>
+        <button type="button" aria-label="Caso anterior" onClick={() => carousel?.scrollPrev()}>←</button>
+        <button type="button" aria-label="Caso siguiente" onClick={() => carousel?.scrollNext()}>→</button>
+      </div>
       <div
         className="case-window"
         ref={viewport}
@@ -131,16 +134,9 @@ export function FeaturedProjectCards() {
         }}
       >
         <div className="portfolio-home-cards">
-          {/* A second set lets Embla loop even when four covers are visible. */}
-          {[...cases, ...cases].map((project, i) => (
-            <a
-              className="portfolio-card"
-              key={i}
-              href={project.href}
-              tabIndex={i >= cases.length ? -1 : undefined}
-              aria-hidden={i >= cases.length || undefined}
-            >
-              <CasePreview project={project} duplicate={i >= cases.length} />
+          {cases.map(project => (
+            <a className="portfolio-card" key={project.href} href={project.href}>
+              <CasePreview project={project} />
             </a>
           ))}
         </div>
