@@ -269,11 +269,11 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
             </nav>
           </div>
           <div className="compact-copy">
-            <strong>_ Product Designer</strong>
+            <strong><span className="footer-mobile-name">srtaserifa</span>_ Product Designer</strong>
             <br />
             Trabajo con inteligencia artesanal: la tecnología para explorar, el criterio para
-            decidir.
-            <br />
+            decidir.{" "}
+            <br className="footer-desktop-break" />
             Actualmente soy{" "}
             <a href="/rol">
               <strong>Head of Design</strong>&nbsp;en Apolo. Propulsora de Marcas.
