@@ -92,6 +92,7 @@ export function FeaturedProjectCards() {
   const [viewport, carousel] = useEmblaCarousel({
     align: "start",
     loop: true,
+    watchDrag: (_, event) => !(event.target instanceof Element && event.target.closest(".case-gallery")),
   });
 
   useEffect(() => {
@@ -99,6 +100,7 @@ export function FeaturedProjectCards() {
     const node = carousel.rootNode();
     let last = 0;
     function wheel(event: WheelEvent) {
+      if (event.target instanceof Element && event.target.closest(".case-gallery")) return;
       if (!carousel || event.ctrlKey || !event.cancelable) return;
       if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
@@ -135,9 +137,9 @@ export function FeaturedProjectCards() {
       >
         <div className="portfolio-home-cards">
           {cases.map(project => (
-            <a className="portfolio-card" key={project.href} href={project.href}>
+            <article className="portfolio-card" key={project.href}>
               <CasePreview project={project} />
-            </a>
+            </article>
           ))}
         </div>
       </div>

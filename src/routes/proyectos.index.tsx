@@ -333,9 +333,7 @@ function ProjectsPage() {
             {personalProjects.map(project => {
               return (
                 <article key={project.num} id={`proyecto-${project.num}`} className="selected-case">
-                  <a href={project.href} aria-label={`Ver caso: ${project.title}`}>
-                    <CasePreview project={project} />
-                  </a>
+                  <CasePreview project={project} />
                 </article>
               );
             })}

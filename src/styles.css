@@ -8702,6 +8702,47 @@ p.case-story {
     .posts-filters button, .blog-index-empty button, .projects-archive-filters button) {
     font:400 var(--type-action)/1.4 var(--font-sans) !important;
   }
+  /* Common action, navigation, icon and label dimensions. */
+  :root {
+    --control-size: 44px;
+    --pill-size: 34px;
+    --control-radius: 999px;
+  }
+  .portfolio-shell :is(.about-hero-button,.project-button,.role-projects-more,
+    .article-aside-button,.karma-project-link,.note-panel-subscribe,.posts-signup button,
+    .posts-picks header a,.project-decisions header a,.return-blog,.book-action,.service-cta a,
+    .blog-index-guide-links a,.ks-facts a,.ks-question a,.ks-next a,.ks-switch button,
+    .citizen-article-cta,.cuerpos-article-actions a,.portfolio-project-back,.posts-filters button,
+    .blog-index-empty button,.projects-archive-filters button,.case-more,.contact-form button,
+    .news-action,.footer-sections a) {
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:var(--control-size)!important;height:auto!important;
+    padding:8px 18px!important;border-radius:var(--control-radius)!important;
+    font:400 var(--type-action)/1.4 var(--font-sans)!important;
+  }
+  .portfolio-shell :is(.case-topics span,.case-heading .case-ai,.pick-meta > span,
+    .decision-tags span,.about-skill-tag,.services-area-pill,.work-tags span) {
+    display:inline-flex;align-items:center;gap:7px;
+    min-height:var(--pill-size)!important;padding:6px 12px!important;
+    border-radius:var(--control-radius)!important;font:400 var(--type-label)/1.4 var(--font-sans)!important;
+  }
+  .portfolio-shell :is(.case-controls button,.gallery-controls button,.gallery-lightbox > button,
+    .photo-controls button,.blog-index-pagination button,.compact-social a,.construction-social a) {
+    display:inline-grid;place-items:center;flex:none;
+    width:var(--control-size)!important;height:var(--control-size)!important;
+    padding:0!important;border-radius:50%!important;
+  }
+  .portfolio-shell :is(.case-controls button,.gallery-controls button,.gallery-lightbox > button) {
+    font:400 21px/1 var(--font-sans);
+  }
+  .portfolio-shell .footer-sections a {padding-inline:12px!important;font-size:1rem!important}
+  .portfolio-shell .footer-actions {flex-wrap:wrap;justify-content:center}
+  .portfolio-shell .portfolio-top nav a {border-radius:var(--control-radius)!important;min-height:var(--pill-size)}
+  @media(max-width:720px) {
+    .portfolio-shell :is(.footer-sections a,.posts-filters button,.case-more,.projects-archive-filters button) {
+      padding-inline:12px!important;
+    }
+  }
   :where(.book-breadcrumbs, .case-study-breadcrumb, .karma-breadcrumb,
     .editorial-kicker, .editorial-section-label, .case-study-kicker, .case-study-section-label,
     .ks-facts dt, .legal-kicker, .not-found-kicker, .citizen-article-kicker, .project-eyebrow,
