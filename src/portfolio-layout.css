@@ -10,7 +10,7 @@ body:has(.portfolio-shell) {
 }
 
 .portfolio-shell {
-  width: min(1460px, calc(100% - var(--portfolio-gutter) * 2));
+  width: var(--view-width, min(1460px, calc(100% - var(--portfolio-gutter) * 2)));
   margin: 0 auto;
   padding: var(--portfolio-gap) 0;
 }

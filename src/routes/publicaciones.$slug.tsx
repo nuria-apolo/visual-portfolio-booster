@@ -1,3 +1,4 @@
+import { ColumnGrip } from "@/components/ViewSettings";
 import { ArticleArt } from "@/components/ArticleArt";
 import { PostGrid, topicColor } from "@/components/PostGrid";
 import { articleFilters } from "@/data/blogFilters";
@@ -179,6 +180,7 @@ function ArticlePage() {
               <p className="article-excerpt">{article.excerpt}</p>
               <a className="pick-author" href="/sobre-mi"><img src={portrait} alt="" />Núria López · {article.readingTime}</a>
             </div>
+            <ColumnGrip initial={41} />
             <ArticleArt article={article} color={color} />
           </header>
 

@@ -1,3 +1,4 @@
+import { ColumnGrip } from "@/components/ViewSettings";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -152,6 +153,7 @@ function ContactPage() {
           </div>
         </header>
         <div className="contact-layout">
+          <ColumnGrip initial={50} />
           <ProjectReel />
           <form
             className="contact-form"

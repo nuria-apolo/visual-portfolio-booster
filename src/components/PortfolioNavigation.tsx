@@ -1,3 +1,4 @@
+import { ViewSettings } from "@/components/ViewSettings";
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import karmaHome from "@/assets/karma-home.jpg";
@@ -35,6 +36,7 @@ export function PortfolioNavigation({ pathname }: { pathname: string }) {
           ))}
         </svg>
       </a>
+      <ViewSettings />
       <nav aria-label="Navegación principal">
         {menu.map(({ href, label }) => {
           const selected = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
