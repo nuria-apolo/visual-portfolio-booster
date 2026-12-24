@@ -229,6 +229,7 @@ function RootComponent() {
             </filter>
           </defs>
         </svg>
+        <div className="mobile-menu-base" aria-hidden="true" />
         <PortfolioNavigation pathname={pathname} />
         <div className={isProject ? "portfolio-reader" : undefined}>
           {isProject && <PortfolioProjectNavigation pathname={pathname} />}

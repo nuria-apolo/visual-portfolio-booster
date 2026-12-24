@@ -565,15 +565,26 @@ body:has(.portfolio-shell) {
   .portfolio-shell {
     padding-bottom: var(--menu-clearance);
   }
-  /* El fondo continúa detrás de la barra translúcida de Safari. */
-  .portfolio-shell::after {
-    content: "";
+  /* Safari necesita un fondo sólido en el borde del viewport. */
+  .mobile-menu-base {
     position: fixed;
-    inset: auto 0 -180px;
-    height: calc(var(--menu-clearance) + 180px);
-    background: linear-gradient(to bottom, transparent, var(--portfolio-canvas) var(--menu-fade));
+    inset: auto 0 0;
+    height: calc(var(--menu-bottom) + var(--menu-height));
+    background-color: #fff;
     z-index: 30;
     pointer-events: none;
+  }
+  body[data-night] .mobile-menu-base {
+    background-color: var(--surface);
+  }
+  .mobile-menu-base::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(100% - 1px);
+    height: var(--menu-fade);
+    background-color: inherit;
+    -webkit-mask-image: linear-gradient(transparent, black);
+    mask-image: linear-gradient(transparent, black);
   }
   .portfolio-top {
     position: fixed;
