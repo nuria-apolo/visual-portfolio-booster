@@ -8687,7 +8687,7 @@ textarea,
     padding:8px 18px!important;border-radius:var(--control-radius)!important;
     font:400 var(--type-action)/1.4 var(--font-sans)!important;
   }
-  .portfolio-shell :is(.case-topics li,.case-heading .case-ai,.pick-meta > span,
+  .portfolio-shell :is(.case-topics li,.case-heading .case-ai,
     .decision-tags span,.about-skill-tag,.services-area-pill,.work-tags span) {
     display:inline-flex;align-items:center;gap:7px;
     min-height:var(--pill-size)!important;padding:6px 12px!important;

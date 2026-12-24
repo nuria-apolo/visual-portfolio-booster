@@ -1,5 +1,5 @@
 import { CasePreview } from "@/components/CasePreview";
-import karmaHome from "@/assets/karma-home.jpg";
+import { ProjectActivity } from "@/components/ProjectActivity";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import karmaApp from "@/assets/karma-app.png";
@@ -38,11 +38,6 @@ const workAreas = [
   ["Producto", "#9dceff", "/desarrollo-web-empresas#diseno-ux"],
 ] as const;
 
-const heroPanels = [
-  { title: "Blind Words", image: personalProjects.find(p => p.title === "Blind Words")!.image },
-  { title: "Dioína type", image: dioinaType },
-  { title: "Karma Financiero", image: karmaHome },
-];
 
 const archiveFilters = [
   { label: "Todas", tone: "all" },
@@ -287,7 +282,6 @@ export const Route = createFileRoute("/proyectos/")({
 });
 
 function ProjectsPage() {
-  const [activePanel, setActivePanel] = useState(2);
   const [archiveFilter, setArchiveFilter] = useState<ArchiveFilter>("Todas");
 
   const visibleArchiveProjects =
@@ -313,19 +307,7 @@ function ProjectsPage() {
                 Lo de menos es la herramienta. Lo que prima es la idea.
               </p>
             </div>
-            <div className="project-panels" role="group" aria-label="Vistas de proyectos">
-              {heroPanels.map(({ title, image }, index) => (
-                <button key={title} type="button" aria-label={title} aria-pressed={activePanel === index}
-                  onPointerEnter={event => {
-                    if (event.pointerType === "mouse") setActivePanel(index);
-                  }}
-                  onFocus={() => setActivePanel(index)}
-                  onClick={() => setActivePanel(index)}
-                >
-                  <img src={image} alt="" draggable={false} />
-                </button>
-              ))}
-            </div>
+            <ProjectActivity />
           </header>
 
           <section aria-labelledby="projects-selected-title" className="selected-cases">
