@@ -1,5 +1,4 @@
-import karmaLaptop from "@/assets/karma-hero-photo-lima.png";
-import blindKiosk from "@/assets/blind-words-case/blind-once-kiosk-concept.jpg";
+import { CasePreview } from "@/components/CasePreview";
 import karmaHome from "@/assets/karma-home.jpg";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -332,24 +331,10 @@ function ProjectsPage() {
           <section aria-labelledby="projects-selected-title" className="selected-cases">
             <h2 id="projects-selected-title">Casos seleccionados</h2>
             {personalProjects.map(project => {
-              const karma = project.title === "Karma Financiero";
-              const blind = project.title === "Blind Words";
               return (
                 <article key={project.num} id={`proyecto-${project.num}`} className="selected-case">
                   <a href={project.href} aria-label={`Ver caso: ${project.title}`}>
-                    <div className="selected-visual">
-                      <img src={karma ? karmaLaptop : blind ? blindKiosk : project.image}
-                        alt={karma ? "Panel de Karma Financiero en un portátil" : blind ? "Propuesta de Blind Words para un quiosco de la ONCE" : project.alt}
-                        loading={karma ? "eager" : "lazy"} />
-                      {!blind && <span className="case-ai"><span aria-hidden="true">✦</span> Proyecto con IA</span>}
-                    </div>
-                    <div className="selected-copy">
-                      <h3>{project.title}</h3>
-                      <p>{karma ? project.copy[0] : blind
-                        ? "¿Puede una misma pieza leerse con los ojos y con las manos?"
-                        : "¿Cómo explorar la historia del arte a partir de una sola pregunta?"}</p>
-                      <span className="selected-link">Ver caso ↗</span>
-                    </div>
+                    <CasePreview project={project} />
                   </a>
                 </article>
               );

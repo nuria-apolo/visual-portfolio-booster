@@ -8681,7 +8681,17 @@ textarea,
     line-height:1.4 !important;
   }
   .post-pick .pick-title {font-size:clamp(1.25rem,3.8cqw,1.625rem) !important}
-  :where(.selected-copy > p) {font:500 var(--type-h2)/1.2 var(--font-sans) !important}
+.case-name {
+  font:500 clamp(14px,2.1cqw,18px)/1.3 var(--font-sans)!important;
+  margin:2cqw 0 1.2cqw;
+}
+p.case-story {
+  font:italic 400 clamp(25px,4.7cqw,40px)/1.06 var(--font-display)!important;
+  letter-spacing:-.015em;
+  margin:0;
+  text-wrap:pretty;
+}
+
   :where(.portfolio-top nav a, .footer-sections a, .site-float-menu-link,
     .about-hero-button, .project-button, .role-projects-more, .article-aside-button,
     .karma-project-link, .note-panel-subscribe, .posts-signup button, .selected-link,
@@ -8697,7 +8707,7 @@ textarea,
     .ks-facts dt, .legal-kicker, .not-found-kicker, .citizen-article-kicker, .project-eyebrow,
     .cases-kicker, .home-blog header > a, .bio-story section > span, .bio-photos > span,
     .note-panel-kicker, #books-title, #publication-topics-title, #recognitions-title,
-    #projects-selected-title, .selected-copy > h3) {
+    #projects-selected-title) {
     font:400 var(--type-label)/1.4 var(--font-sans) !important;
     text-transform:uppercase !important;
     letter-spacing:normal !important;

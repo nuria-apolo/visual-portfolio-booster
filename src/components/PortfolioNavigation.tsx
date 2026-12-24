@@ -1,7 +1,7 @@
 import { ViewSettings } from "@/components/ViewSettings";
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import karmaHome from "@/assets/karma-home.jpg";
+import { CasePreview } from "./CasePreview";
 import bookHome from "@/assets/treinta-home.jpg";
 import { personalProjects } from "@/data/featured-projects";
 
@@ -79,15 +79,7 @@ function MadridClock() {
 }
 
 const cases = [
-  ...personalProjects.map((project, i) => ({
-    ...project,
-    category: [
-      "Diseño de producto · Fintech",
-      "Arquitectura de información",
-      "Tipografía y accesibilidad",
-    ][i],
-    image: i === 0 ? karmaHome : project.image,
-  })),
+  ...personalProjects,
   {
     title: "Treinta Mililitros",
     category: "El amor en 23 preparaciones de café",
@@ -148,19 +140,7 @@ export function FeaturedProjectCards() {
               tabIndex={i >= cases.length ? -1 : undefined}
               aria-hidden={i >= cases.length || undefined}
             >
-              <div className="case-cover">
-                <img src={project.image} alt="" draggable={false} />
-                {(project.href === "/proyectos/karma-financiero" ||
-                  project.href === "/proyectos/aprende-historia-del-arte") && (
-                  <span className="case-ai"><span aria-hidden="true">✦</span> Proyecto con IA</span>
-                )}
-              </div>
-              {i < cases.length ? (
-                <h3 className="case-title">{project.title}</h3>
-              ) : (
-                <div className="case-title">{project.title}</div>
-              )}
-              <p>{project.category}</p>
+              <CasePreview project={project} duplicate={i >= cases.length} />
             </a>
           ))}
         </div>
