@@ -19,7 +19,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/sobre-mi", changefreq: "monthly", priority: "0.8" },
           { path: "/rol", changefreq: "monthly", priority: "0.8" },
           { path: "/proyectos", changefreq: "monthly", priority: "0.9" },
-          { path: "/proyectos/karma-financiero", changefreq: "monthly", priority: "0.8" },
+          { path: "/proyectos/karma-financiero", lastmod: "2026-12-24", changefreq: "monthly", priority: "0.8" },
           {
             path: "/proyectos/aprende-historia-del-arte",
             changefreq: "monthly",

@@ -2,43 +2,75 @@ import { useState } from "react";
 import { KarmaIdentityBoard, KarmaComponentsBoard } from "./KarmaVisualBoards";
 import karmaProductInUse from "@/assets/karma-product-in-use-v2.webp";
 import { SiteFooter } from "@/components/SiteFooter";
-import karmaApp from "@/assets/karma-app.png";
 import karmaDetailSubscriptions from "@/assets/karma-detail-subscriptions.jpg";
 import karmaDetailBalance from "@/assets/karma-detail-balance.jpg";
 import icon from "@/assets/karma.svg";
 import karmaBusinessBlueprint from "@/assets/karma-business-blueprint.jpg";
 import karmaUserJourney from "@/assets/karma-user-journey.jpg";
-import karmaBrandSystem from "@/assets/karma-brand-system.jpg";
 import karmaIdeationDashboard from "@/assets/karma-ideation-dashboard.png";
 import karmaInformationArchitecture from "@/assets/karma-information-architecture.png";
 import karmaPersonalSharedAccounts from "@/assets/karma-personal-shared-accounts.jpg";
 import karmaSpaceArchitecture from "@/assets/karma-space-architecture.jpg";
-import {Shot,Decision} from "./CaseStory";
+import { Shot, Decision } from "./CaseStory";
+
+import "./karma-product.css";
+
+const chapters = [
+  ["contexto", "El problema"],
+  ["ideacion", "Los espacios"],
+  ["reparto", "El reparto"],
+  ["producto", "El balance"],
+  ["diseno", "Identidad e interfaz"],
+  ["aportacion", "Qué validaría"],
+];
 
 function SplitExample() {
-  const [share, setShare] = useState(50);
+  const [share, setShare] = useState(60);
+  const [paid, setPaid] = useState(true);
+  const mine = (120 * share) / 100;
+  const other = 120 - mine;
   return (
-    <section className="ks-example" aria-label="Ejemplo interactivo de reparto">
+    <section className="kp-demo ks-panel" aria-label="Simulación de una compra compartida">
       <div>
-        <strong>120 €</strong>
-        <span>Compra compartida · Ejemplo</span>
+        <span className="kp-label">Ejemplo interactivo</span>
+        <h3>Compra de casa · 120 €</h3>
+        <fieldset>
+          <legend>¿Quién adelantó el dinero?</legend>
+          <div className="ks-switch">
+            {["Yo", "Alex"].map((name, i) => (
+              <button key={name} aria-pressed={paid === (i === 0)} onClick={() => setPaid(i === 0)}>
+                {name}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cómo lo repartís? (tú / Alex)</legend>
+          <div className="ks-switch">
+            {[50, 60, 70].map((n) => (
+              <button key={n} aria-pressed={share === n} onClick={() => setShare(n)}>
+                {n}/{100 - n}
+              </button>
+            ))}
+          </div>
+        </fieldset>
       </div>
-      <div>
-        <strong aria-live="polite">
-          {(120 * share) / 100} € <small>+ </small>
-          {(120 * (100 - share)) / 100} €
+      <div className="kp-receipt" aria-live="polite" aria-atomic="true">
+        <span className="kp-label">Para saldar la cuenta</span>
+        <strong>
+          {paid ? "Alex te debe" : "Debes a Alex"} {paid ? other : mine} €
         </strong>
-        <span>Tu parte y la de la otra persona</span>
-      </div>
-      <div>
-        <div className="ks-switch">
-          {[50, 60, 70].map((n) => (
-            <button key={n} aria-pressed={share === n} onClick={() => setShare(n)}>
-              {n}/{100 - n}
-            </button>
-          ))}
+        <div className="kp-bar" aria-hidden="true">
+          <div style={{ width: share + "%" }} />
         </div>
-        <span>Prueba otro reparto</span>
+        <div className="kp-parts">
+          <span>Tu parte · {mine} €</span>
+          <span>Alex · {other} €</span>
+        </div>
+        <p>
+          {paid ? "Has adelantado" : "Alex ha adelantado"} los 120 €.{" "}
+          {paid ? "Recuperas la parte de Alex." : "Solo tienes que devolver tu parte."}
+        </p>
       </div>
     </section>
   );
@@ -47,149 +79,194 @@ function SplitExample() {
 export function KarmaFinancieroCaseStudy() {
   return (
     <>
-      <main className="ks-story">
-        <section id="intro" className="ks-panel ks-intro">
-          <h1>
-            <img src={icon} alt="" />
-            Karma Financiero
-          </h1>
-          <p>
-            En casa compartimos gastos, pero ¿tenemos que pagarlo todo a medias? Diseñé Karma para
-            que cada pareja, familia o grupo pueda <mark>acordar cómo repartir</mark> su dinero y
-            entender qué le toca a cada persona.
-          </p>
-          <div className="ks-facts">
-            <dl>
-              {[
-                ["Mi papel", "Product Designer"],
-                ["Responsabilidades", "Investigación UX, interfaz y marca"],
-                ["Plataforma", "Web"],
-                ["Estado", "En desarrollo"],
-                ["Año", "2026"],
-              ].map(([key, value]) => (
-                <div key={key}>
-                  <dt>{key}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <a href="https://app.karmafinanciero.com/demo" target="_blank" rel="noreferrer">
+      <main className="ks-story kp">
+        <header id="intro" className="ks-panel kp-hero">
+          <div>
+            <div className="kp-label">
+              <img src={icon} alt="" /> <a href="/proyectos">Proyectos</a> / Karma Financiero
+            </div>
+            <h1>Compartir gastos sin tener que ir a medias</h1>
+            <p>
+              Diseñé Karma Financiero para que las personas que comparten casa o viajan juntas
+              puedan acordar un reparto y saber cuánto se deben.
+            </p>
+            <a
+              className="kp-link"
+              href="https://app.karmafinanciero.com/demo"
+              target="_blank"
+              rel="noreferrer"
+            >
               Probar la demo ↗
             </a>
           </div>
-        </section>
-        <SplitExample />
-        <div className="ks-pair ks-lead">
-          <Shot
-            src={karmaProductInUse}
-            caption="El saldo y los gastos de un vistazo. Simulación creada con IA con datos de ejemplo."
-          />
-          <Shot
-            src={karmaSpaceArchitecture}
-            caption="El resumen del espacio compartido reúne el saldo, las aportaciones y los movimientos."
-          />
-        </div>
-        <Decision id="contexto" label="Contexto" title="Una cuenta, varios acuerdos">
-          Una pareja puede pagar el alquiler en proporción a sus ingresos y dividir la compra a
-          medias. Cuando esos acuerdos se quedan en una conversación, cada gasto obliga a recordar
-          qué habíamos decidido.
-        </Decision>
-        <section id="problema" className="ks-question">
-          <span>El problema</span>
-          <h2>¿Cómo compartir dinero sin que todo se convierta en una cuenta pendiente?</h2>
-          <p>
-            Que yo haya pagado la compra entera dice poco sobre cuánto me corresponde. La interfaz
-            tenía que distinguir esas dos cantidades.
-          </p>
-        </section>
-        <Decision id="busqueda" label="Exploración" title="¿Qué cambia entre una casa y un viaje?">
-          Al comparar situaciones cotidianas, separé dos necesidades. En un viaje puede bastar con
-          saber quién adelantó dinero. En casa también importa cuánto queda para el mes y qué hemos
-          ahorrado para un objetivo común.
-        </Decision>
-        <Shot
-          src={karmaUserJourney}
-          caption="Recorrido de uso desde el primer gasto hasta la revisión del balance."
-        />
-        <Decision
-          id="ideacion"
-          label="Arquitectura de información"
-          title="Un espacio para cada acuerdo"
-        >
-          Organicé Karma en espacios. Cada uno tiene sus propios miembros, movimientos y reglas. Así
-          puedo consultar mis gastos personales, entrar en los de casa o revisar un viaje sin
-          mezclar los tres balances.
-        </Decision>
-        <div className="ks-pair">
-          <Shot
-            src={karmaInformationArchitecture}
-            caption="Cómo se organizan los espacios y sus acciones."
-          />
-          <Shot
-            src={karmaPersonalSharedAccounts}
-            caption="El paso de la vista personal a la compartida."
-          />
-        </div>
-        <Decision id="producto" label="Producto" title="Primero, cuánto queda. Después, por qué.">
-          Al abrir un espacio, el saldo ocupa el primer nivel de lectura. Debajo agrupé los
-          ingresos, los gastos y las aportaciones para poder explicar cómo se llegó a esa cifra sin
-          revisar cada movimiento.
-        </Decision>
-        <Shot src={karmaIdeationDashboard} caption="Jerarquía de la pantalla principal de Karma." />
-        <div className="ks-pair">
-          <Shot
-            src={karmaDetailBalance}
-            caption="Una aportación suma dinero al fondo. Un gasto reduce el saldo disponible."
-          />
-          <Shot
-            src={karmaDetailSubscriptions}
-            caption="Las suscripciones agrupan los pagos recurrentes para revisar qué sigue activo."
-          />
-        </div>
-        <Decision
-          id="diseno"
-          label="Identidad e interfaz"
-          title="Una fintech que no pareciera un banco"
-        >
-          Quería que hablar de dinero en casa resultara cotidiano. Combiné una marca tipográfica con
-          una paleta suave y reservé el contraste para las cantidades y las acciones. Las etiquetas
-          permiten interpretar cada tarjeta incluso sin distinguir el color.
-        </Decision>
-        <KarmaIdentityBoard />
-        <KarmaComponentsBoard />
-        <Decision
-          id="mas-alla"
-          label="Del diseño al producto"
-          title="La experiencia empieza antes de entrar"
-        >
-          Trabajé también en el posicionamiento, los contenidos de la web y la estrategia SEO. El
-          reto era que alguien que busca cómo organizar los gastos en pareja pudiera reconocer su
-          situación y probar el reparto en la demo.
-        </Decision>
-        <div className="ks-pair">
-          <Shot src={karmaApp} caption="Acceso a Karma Financiero." />
-          <Shot src={karmaBrandSystem} caption="La identidad aplicada al producto digital." />
-        </div>
-        <details className="ks-panel">
-          <summary>Ver el mapa de negocio y estrategia</summary>
           <img
-            src={karmaBusinessBlueprint}
-            alt="Mapa de estrategia, posicionamiento y diferenciación de Karma"
-            loading="lazy"
+            className="kp-cover"
+            src={karmaProductInUse}
+            alt="Resumen de gastos de Karma en un móvil. Simulación creada con IA con datos de ejemplo."
           />
-        </details>
-        <section id="aportacion" className="ks-question">
-          <span>Próxima prueba de usabilidad</span>
-          <h2>¿Llegan las dos personas a la misma conclusión?</h2>
-          <p>
-            Quiero observar cómo registran una compra con un reparto distinto al 50/50. Después, les
-            pediré por separado que expliquen cuánto le corresponde a cada una y quién tiene que
-            devolver dinero.
-          </p>
-          <a href="https://karmafinanciero.com" target="_blank" rel="noreferrer">
-            Visitar Karma Financiero ↗
-          </a>
-        </section>
+          <dl>
+            {[
+              ["Mi rol", "Product Designer"],
+              ["Alcance", "Investigación UX, interfaz e identidad visual"],
+              ["Plataforma", "Web"],
+              ["Estado", "En desarrollo · 2026"],
+            ].map(([key, value]) => (
+              <div key={key}>
+                <dt className="kp-label">{key}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </header>
+        <div className="kp-body">
+          <nav aria-label="Índice del caso" className="kp-index">
+            {chapters.map(([id, name], i) => (
+              <a key={id} href={"#" + id}>
+                <span>0{i + 1}</span> {name}
+              </a>
+            ))}
+          </nav>
+          <div className="kp-content">
+            <Decision
+              id="contexto"
+              label="01 / El problema"
+              title="He pagado 120 €. ¿Cuánto he gastado yo?"
+            >
+              Si adelanto la compra y hemos acordado un reparto del 60/40, de mi cuenta salen 120 €,
+              pero mi parte son 72 €. Si Karma me enseña solo el cargo, tengo que calcular los 48 €
+              que me deben. Quería que la interfaz hiciera visible esa diferencia.
+            </Decision>
+            <div className="kp-steps">
+              <div>
+                <h3>¿Con quién?</h3>
+                <p>El espacio determina qué personas comparten el gasto.</p>
+              </div>
+              <div>
+                <h3>¿Quién paga?</h3>
+                <p>El pago indica quién adelantó el importe completo.</p>
+              </div>
+              <div>
+                <h3>¿Cuánto me toca?</h3>
+                <p>El acuerdo define la parte de cada persona y lo que queda pendiente.</p>
+              </div>
+            </div>
+            <details className="ks-panel">
+              <summary>Ver el recorrido desde el primer gasto hasta el balance</summary>
+              <img
+                src={karmaUserJourney}
+                alt="Recorrido de uso de Karma Financiero"
+                loading="lazy"
+              />
+            </details>
+            <Decision
+              id="ideacion"
+              label="02 / Arquitectura de información"
+              title="La misma pareja, dos cuentas distintas"
+            >
+              Puedo compartir el alquiler con Alex y viajar con Alex y otras dos personas. Si agrupo
+              los gastos por persona, el hotel y el alquiler acaban juntos. Por eso organicé Karma
+              en espacios. Cada uno reúne a sus miembros y conserva sus propios movimientos y
+              acuerdos.
+            </Decision>
+            <Shot
+              src={karmaPersonalSharedAccounts}
+              caption="Personal y Lo nuestro. El selector permite cambiar de contexto antes de consultar el saldo."
+            />
+            <details className="ks-panel">
+              <summary>Ver la arquitectura de información</summary>
+              <img
+                src={karmaInformationArchitecture}
+                alt="Mapa de espacios y acciones de Karma"
+                loading="lazy"
+              />
+            </details>
+            <Decision
+              id="reparto"
+              label="03 / Interacción"
+              title="Cambiar quién paga sin cambiar el acuerdo"
+            >
+              Separé dos decisiones que suelen confundirse. Prueba a cambiar quién pagó la compra.
+              Tu parte sigue siendo la misma, pero cambia quién tiene que devolver dinero. Ahora
+              mantén a la misma persona y modifica el porcentaje.
+            </Decision>
+            <SplitExample />
+            <Decision
+              id="producto"
+              label="04 / Jerarquía de la información"
+              title="¿Cuánto queda en casa este mes?"
+            >
+              En un viaje puede bastar con saldar las cuentas al volver. En casa hay que decidir si
+              queda margen para gastar antes del próximo recibo. Di prioridad al saldo del espacio y
+              agrupé debajo los movimientos que explican cómo llegamos a esa cifra.
+            </Decision>
+            <Shot
+              src={karmaSpaceArchitecture}
+              caption="Vista compartida. Del resumen del espacio a las aportaciones y movimientos recientes."
+            />
+            <div className="ks-pair">
+              <Shot
+                src={karmaDetailBalance}
+                caption="Ingresos y gastos. Cada cifra lleva su propia etiqueta para distinguir lo recibido de lo gastado."
+              />
+              <Shot
+                src={karmaDetailSubscriptions}
+                caption="Suscripciones. Los pagos recurrentes se pueden revisar juntos sin buscarlos entre las compras del mes."
+              />
+            </div>
+            <details className="ks-panel">
+              <summary>Ver el boceto del panel principal</summary>
+              <img
+                src={karmaIdeationDashboard}
+                alt="Primera distribución del resumen y los movimientos"
+                loading="lazy"
+              />
+            </details>
+            <Decision
+              id="diseno"
+              label="05 / Identidad e interfaz"
+              title="Una marca que se reconoce al leer las cifras"
+            >
+              Quería que hablar de dinero en casa resultara cotidiano. La tipografía con remates da
+              personalidad a la marca y a los importes. En las pestañas y etiquetas, una letra más
+              sencilla ayuda a recorrer la pantalla. Reservé los fondos suaves para agrupar la
+              información.
+            </Decision>
+            <KarmaComponentsBoard />
+            <KarmaIdentityBoard />
+            <details className="ks-panel" id="mas-alla">
+              <summary>Ver el mapa de negocio y posicionamiento</summary>
+              <img
+                src={karmaBusinessBlueprint}
+                alt="Mapa de estrategia y diferenciación de Karma"
+                loading="lazy"
+              />
+            </details>
+            <section id="aportacion" className="ks-panel kp-test">
+              <span className="kp-label">06 / Próxima prueba de usabilidad</span>
+              <h2>¿Llegan las dos personas a la misma conclusión?</h2>
+              <p>
+                Con el producto todavía en desarrollo, quiero pedir a una pareja que registre la
+                compra de 120 € con un reparto del 60/40. Después, cada persona explicará por
+                separado cuánto ha pagado, cuánto le corresponde y quién debe dinero a quién.
+              </p>
+              <p>
+                Si ambas dicen «48 €» pero discrepan sobre quién tiene que devolverlos, revisaré el
+                texto del balance. Acertar la cantidad solo resuelve la mitad del problema.
+              </p>
+              <a
+                className="kp-link"
+                href="https://app.karmafinanciero.com/demo"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Probar la demo ↗
+              </a>
+              <a href="https://karmafinanciero.com" target="_blank" rel="noreferrer">
+                Visitar la web ↗
+              </a>
+            </section>
+          </div>
+        </div>
         <nav className="ks-panel ks-next" aria-label="Más proyectos">
           <a href="/proyectos">← Proyectos</a>
           <a href="/proyectos/aprende-historia-del-arte">Aprende Historia del Arte →</a>
