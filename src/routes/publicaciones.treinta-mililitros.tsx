@@ -1,3 +1,4 @@
+import { ColumnGrip } from "@/components/ViewSettings";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TREINTA_MILILITROS_KINDLE_URL } from "@/data/treinta-mililitros";
@@ -43,16 +44,19 @@ export const Route = createFileRoute("/publicaciones/treinta-mililitros")({
 function BookPage() {
   return (
     <div className="editorial-page">
-      <header className="editorial-header">
-        <a
-          href="/publicaciones"
-          className="book-close-button"
-          aria-label="Cerrar ficha y volver a Publicaciones"
-        >
-          <span aria-hidden="true">×</span>
-        </a>
-      </header>
-      <main>
+      <main className="reading-desk book-desk">
+        <nav className="reading-index" aria-label="Autopublicaciones">
+          <div className="reading-heading"><a href="/publicaciones">Autopublicaciones ↗</a></div>
+          <a className="reading-item" href="/publicaciones/treinta-mililitros" aria-current="page">
+            <img src={COVER} alt="" width="52" height="80" />
+            <span>Treinta mililitros<small>Disponible en Kindle</small></span>
+          </a>
+          <div className="reading-item">
+            <img src="/covers/disenar-con-inteligencia-artificial.png" alt="" width="52" height="80" />
+            <span>Diseñar con inteligencia artificial<small>Próximamente</small></span>
+          </div>
+        </nav>
+        <ColumnGrip initial={32} />
         <article className="book-page">
           <div className="book-copy">
             <nav className="book-breadcrumbs" aria-label="Migas de pan">

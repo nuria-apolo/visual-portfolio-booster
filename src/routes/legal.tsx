@@ -175,11 +175,21 @@ function LegalPage() {
         <section id="accesibilidad" className="legal-section">
           <p className="legal-section-number">04</p>
           <div>
-            <h2>Accesibilidad</h2>
+            <h2>Declaración de accesibilidad</h2>
+            <p>
+              En «Personalizar vista», abre «Accesibilidad» para aumentar el contraste,
+              subrayar enlaces o reducir el movimiento. Las preferencias se guardan en este
+              navegador. Puedes desmarcarlas o usar «Restablecer vista».
+            </p>
+            <p>
+              Puedes recorrer los controles con el tabulador y cerrar el cuadro con Escape.
+              Reducir el movimiento desactiva la caída de las etiquetas y la reproducción
+              automática del vídeo de contacto. Algunos contenidos externos pueden conservar sus propias animaciones.
+            </p>
             <p>
               El sitio se está construyendo para funcionar con teclado, lectores de pantalla y
               distintas dimensiones de pantalla. Si encuentras una barrera de acceso, puedes
-              comunicarla en srtaserifa@icloud.com.
+              comunicarla indicando la página y el problema a&nbsp;<a href="mailto:srtaserifa@icloud.com">srtaserifa@icloud.com</a>.
             </p>
           </div>
         </section>

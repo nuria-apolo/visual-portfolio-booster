@@ -131,7 +131,7 @@ function PublicationsPage() {
         </section>
         <section className="publication-layout posts-library" aria-label="Publicaciones y Note©">
           <div className="publication-books">
-            <p className="editorial-kicker publication-section-kicker">Mis publicaciones</p>
+            <p className="editorial-kicker publication-section-kicker">Autopublicaciones</p>
             <div className="publication-grid">
               <article className="publication-card">
                 <a href="/publicaciones/treinta-mililitros" className="publication-card-cover-link">

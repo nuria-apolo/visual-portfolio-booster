@@ -63,8 +63,19 @@ function ProjectReel() {
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const media = video.current;
-    if (!media || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    void media.play().catch(() => setPlaying(false));
+    if (!media) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      if (motion.matches || document.documentElement.hasAttribute("data-reduce")) media.pause();
+      else void media.play().catch(() => setPlaying(false));
+    };
+    update();
+    motion.addEventListener("change", update);
+    window.addEventListener("serifa-motion", update);
+    return () => {
+      motion.removeEventListener("change", update);
+      window.removeEventListener("serifa-motion", update);
+    };
   }, []);
   return (
     <div className="contact-reel">

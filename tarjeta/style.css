@@ -559,3 +559,65 @@ button:disabled {
 .ios-help summary{color:#171717;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-bottom:8px}
 
 .by-mail{display:block;height:auto;margin:0 0 12px;text-align:center;border:0;text-decoration:underline;text-underline-offset:4px;font:14px space}
+
+/* Credencial suspendida */
+body:has(.pendant) {
+  display:block;
+  background:radial-gradient(#0001 .8px, transparent 1px) center / 16px 16px, #ededeb;
+  overflow-x:clip;
+}
+article:has(.pendant) {
+  --strap:clamp(86px,17svh,200px);
+  width:min(94%,416px);margin:auto;overflow:visible;
+  background:none;padding:var(--strap) 4px 12px;
+}
+.pendant {
+  position:relative;transform-origin:50% calc(-1 * var(--strap));
+  perspective:1100px;
+}
+.ribbon {
+  position:absolute;bottom:calc(100% + 15px);height:calc(var(--strap) + 60px);
+  left:50%;transform:translateX(-50%);width:46px;overflow:hidden;
+  color:#fafafa;background:repeating-linear-gradient(#ffffff09 0 1px,transparent 1px 3px),#202024;
+  border-inline:3px double #545459;border-radius:0 0 7px 7px;
+  box-shadow:3px 4px 8px #1112;display:grid;justify-items:center;align-content:end;
+}
+.ribbon span {writing-mode:vertical-rl;white-space:nowrap;font:italic 24px book;word-spacing:6px;padding-bottom:14px}
+.clip {
+  position:absolute;z-index:2;top:-29px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(100deg,#727273,#f8f8f8 20%,#b1b2b4 35%,#ededee 75%,#848487);
+  width:30px;height:53px;border:1px solid #777;border-radius:5px 5px 12px 12px;
+  box-shadow:0 3px 4px #0003;pointer-events:none;
+}
+.clip:after {content:"";position:absolute;inset:7px auto auto 8px;width:12px;height:12px;border-radius:50%;background:linear-gradient(145deg,#fff,#888);box-shadow:0 1px 2px #3339}
+.badge {display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.7,.25,1)}
+.badge.turned {transform:rotateY(180deg)}
+.badge.ready > div {
+  grid-area:1/1;backface-visibility:hidden;min-width:0;
+  box-shadow:0 2px 0 #ccc,0 16px 30px -14px #0004,inset 0 0 0 4px #ffffff90;
+  padding:34px 18px 16px;position:relative;margin:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.badge.ready > div:before {
+  content:"";position:absolute;width:62px;height:10px;left:50%;top:16px;
+  transform:translateX(-50%);background:#dadad9;border-radius:8px;box-shadow:inset 0 2px 3px #0005;
+}
+.badge.ready .stories {transform:rotateY(180deg);gap:10px;background:#fff}
+.badge .stories h2 {font-size:46px;margin:6px 0}
+.badge .stories a {min-width:0}
+.badge .stories a div {min-width:0;overflow-wrap:anywhere}
+.badge .stories a svg {flex:none}
+.badge .stories .shortcuts {display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.badge .shortcuts a {min-height:40px;padding:8px;border-radius:20px;font-size:14px}
+.badge .identity > a[href^="/legal"] {height:auto;justify-content:center;border:0;font:13px space;color:#555}
+.badge nav {margin:0}
+.badge .face {touch-action:none;cursor:grab;user-select:none}
+.badge .face * {pointer-events:none}
+.badge .face:active {cursor:grabbing}
+.badge .turn {justify-content:center;gap:10px;border-radius:28px;background:#c8f36c;min-height:46px;margin-top:12px;font-weight:500}
+.turn span {font:24px/1 space}
+.pendant + footer {margin-top:12px}
+@media (prefers-reduced-motion:reduce) {.badge {transition:none}}
+html[data-reduce] .badge {transition:none}
+html[data-underline] a {text-decoration:underline;text-underline-offset:3px}
+html[data-contrast] {filter:contrast(1.3)}

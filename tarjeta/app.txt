@@ -189,3 +189,66 @@ async function updateStories() {
   }
 }
 updateStories().catch(() => {});
+
+// El punto de giro queda en el extremo superior de la cinta.
+function setupBadge() {
+  const hanging = q(".pendant"), badge = q(".badge"), front = q(".identity"), back = q(".stories");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  try {
+    const settings = JSON.parse(localStorage.getItem("serifa-view-v1") || "{}");
+    for (const key of ["reduce", "underline", "contrast"])
+      document.documentElement.toggleAttribute("data-" + key, settings[key] === true);
+  } catch {}
+  const reduced = () => motion.matches || document.documentElement.hasAttribute("data-reduce");
+  let angle = -7, velocity = 0, last = 0, frame = 0;
+  function swing(time) {
+    const dt = Math.min((time - last) / 1000, .032);
+    last = time;
+    velocity -= (36 * angle + 4.7 * velocity) * dt;
+    angle += velocity * dt;
+    if (reduced() || Math.abs(angle) + Math.abs(velocity) < .04) {
+      angle = velocity = 0;
+      hanging.style.transform = "";
+      return;
+    }
+    hanging.style.transform = "rotate(" + angle + "deg)";
+    frame = requestAnimationFrame(swing);
+  }
+  function release(speed) {
+    cancelAnimationFrame(frame);
+    velocity = speed;
+    last = performance.now();
+    frame = requestAnimationFrame(swing);
+  }
+  badge.classList.add("ready");
+  back.inert = true;
+  for (const button of badge.querySelectorAll(".turn")) {
+    button.hidden = false;
+    button.onclick = () => {
+      const flipped = badge.classList.toggle("turned");
+      front.inert = flipped;
+      back.inert = !flipped;
+      (flipped ? back : front).querySelector(".turn").focus({preventScroll:true});
+      release(flipped ? 15 : -15);
+    };
+  }
+  const face = q(".face");
+  face.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0 || reduced()) return;
+    face.setPointerCapture(e.pointerId);
+    cancelAnimationFrame(frame);
+    const start = e.clientX, initial = angle;
+    face.onpointermove = move => {
+      if (move.pointerId !== e.pointerId) return;
+      angle = Math.max(-14, Math.min(14, initial - (move.clientX - start) * .16));
+      hanging.style.transform = "rotate(" + angle + "deg)";
+    };
+    face.onlostpointercapture = () => {
+      face.onpointermove = null;
+      release(0);
+    };
+  };
+  if (!reduced()) release(0);
+  else angle = 0;
+}
+setupBadge();

@@ -136,6 +136,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
+      { src: "/interaction.js", defer: true },
       {
         type: "application/ld+json",
         children: JSON.stringify({

@@ -467,10 +467,114 @@ body[data-night] .portfolio-shell::after {background:linear-gradient(transparent
 body[data-night] .portfolio-shell :is(.projects-hero-copy,.selected-cases,.editorial-columns,.publication-books,.note-panel,.book-note,.bio-story,.service-faq,.about-faq,.work-areas,.legal-section,.services-area-grid article) {
  background:var(--surface);color:var(--ink)
 }
-body[data-night] .portfolio-shell :is(.construction-intro,.construction-intro span,.footer-languages span,.compact-copy,.project-page-title,.selected-cases h2,.projects-hero-description,.projects-archive-heading h2,.bio-story h2,.editorial-prose p,.note-panel-intro,.note-panel a,.note-panel h2,.book-action,.publication-section-kicker,.article-faq-item summary span:first-child,.legal-section p,.legal-section h2,.footer-signoff small,.ks-story .kp-steps>div h3 mark,.kp-demo h3,.kp-demo legend){color:var(--ink)}
+body[data-night] .portfolio-shell :is(.construction-intro,.construction-intro span,.footer-languages span,.compact-copy,.project-page-title,.selected-cases h2,.projects-hero-description,.projects-archive-heading h2,.bio-story h2,.editorial-prose p,.note-panel-intro,.note-panel a,.note-panel h2,.book-action,.publication-section-kicker,.article-faq-item summary span:first-child,.legal-section p,.legal-section h2,.footer-signoff small,.kp-demo h3,.kp-demo legend){color:var(--ink)}
 body[data-night] .portfolio-shell :is(.compact-social a,.construction-social a,.footer-up,.article-faq-item .unified-faq-icon,.ks-switch button[aria-pressed=true],.footer-sections a:hover) {background:#45454a;color:white}
 body[data-night] .portfolio-shell .posts-library {background:transparent}
 body[data-night] .portfolio-shell .construction-tag a {color:#171717}
 body[data-night] .portfolio-shell .news-signup {background:var(--surface);color:var(--ink)}
 body[data-night] .portfolio-shell .news-signup :is(.news-title,.news-help,.news-copy,.news-copy a){color:var(--ink)}
 body[data-night] .portfolio-shell .news-signup .news-action {background:var(--ink);color:#171717}
+
+body[data-night] .recognitions article {
+  color: var(--ink);
+}
+body[data-night] .recognitions article:is(:hover, :focus-within) {
+  background: #333338;
+}
+body[data-night] .recognitions li + li {
+  border-color: var(--portfolio-line);
+}
+body[data-night] .portfolio-shell .recognitions article > span,
+body[data-night] .portfolio-shell :is(#recognitions-title, .home-blog .editorial-kicker) {
+  color: var(--muted) !important;
+}
+body[data-night] .portfolio-shell :is(
+  .book-breadcrumbs, .book-breadcrumbs a, .book-breadcrumbs span,
+  .editorial-kicker, .recognitions h2, .home-blog > div > p,
+  .ks-facts dt, .ks-decision > span, .ks-question > span, .kp-test p,
+  .about-detail-row p, .about-detail-row strong, .decision-photo p, .decision-story p,
+  .note-panel-row span, .note-panel-row small, .note-panel-date,
+  .services-area-card p, .services-index-reading, .services-index-closing p
+) { color: var(--muted) !important; }
+body[data-night] .portfolio-shell :is(
+  .project-decisions h2, .books-heading h2, .posts-picks h2,
+  .services-area-card h3, .services-area-link, .services-index-reading a,
+  .blog-index-pagination button, .posts-filters button
+) { color: var(--ink) !important; }
+body[data-night] .portfolio-shell :is(.services-area-card, .posts-filters button, .blog-index-pagination button):hover {
+  background: #414145;
+}
+.view-panel {max-height:calc(100dvh - 110px);overflow:auto}
+.view-settings .access-open {
+  display:flex;justify-content:space-between;width:100%;margin-top:16px;
+  padding:12px 0 0;border-radius:0;border-top:1px solid #8886;color:inherit
+}
+.access-dialog {
+  margin:auto;width:min(360px,92vw);border:0;border-radius:24px;
+  padding:24px;background:white;color:#171717;font:16px/1.4 var(--font-sans);text-align:left;
+}
+.access-dialog::backdrop {background:#15151955}
+.access-dialog strong {font:500 24px/1.2 var(--font-sans)}
+.access-dialog .view-row {margin-bottom:14px}
+.access-dialog label {display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer}
+.access-dialog input {width:18px;height:18px;accent-color:currentColor}
+.portfolio-shell .access-dialog a {display:inline-block;margin-top:20px;text-decoration:underline;text-underline-offset:4px;font-size:14px;color:inherit}
+body[data-night] .access-dialog {background:var(--surface);color:var(--ink)}
+.access-dialog :focus-visible {outline:2px solid currentColor;outline-offset:3px}
+html[data-underline] body .portfolio-shell a {text-decoration:underline !important;text-underline-offset:.18em}
+html[data-contrast] {filter:contrast(1.3)}
+html[data-reduce], html[data-reduce] body, html[data-reduce] body * ,
+html[data-reduce] body *::before,html[data-reduce] body *::after {
+  transition-duration:0s!important;animation:none!important;scroll-behavior:auto!important;
+}
+body[data-night] {--label-ink:#c0bfc4}
+body[data-night] .portfolio-shell :is(.decision-art p,.decision-tags span,.about-faq-question,.about-faq-answer-inner p,.photo-controls span,.contact-form small,.contact-form small a,.project-eyebrow,.services-index-reading,.ks-panel.ks-decision > div > span) {color:#c0bfc4!important}
+.portfolio-shell .book-desk .book-page {
+  margin:0;min-width:0;gap:32px;grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
+  padding:clamp(20px,3vw,44px);
+}
+.book-desk .reading-item small {display:block}
+.book-desk div.reading-item:hover {background:transparent}
+.book-desk .reading-item img {border-radius:4px;box-shadow:1px 3px 6px #0002}
+.book-desk .book-copy-secondary {grid-column:1/-1;grid-row:auto}
+.book-desk .book-cover {grid-row:1;align-self:center;max-width:320px;width:100%;margin:auto}
+.book-desk .book-copy {align-self:center}
+body[data-night] .book-desk .book-page {background:var(--surface);color:var(--ink)}
+body[data-night] .book-desk :is(.editorial-prose p,.editorial-lede,.book-details-list,.editorial-link) {color:var(--muted)}
+@media(max-width:740px) {
+  .portfolio-shell .book-desk .book-page {grid-template-columns:1fr}
+  .book-desk .book-cover {grid-row:2;max-width:210px}
+  .book-desk .book-copy {grid-column:1;grid-row:1}
+}
+.view-panel .sound-control {display:flex;align-items:center;gap:12px;margin:12px 0}
+.view-panel .sound-control input {min-width:0;flex:1;margin:0;accent-color:currentColor}
+.view-panel .sound-control button {width:36px;height:36px;background:var(--portfolio-canvas)}
+.view-panel .sound-control label {border:0;margin:0;padding:0}
+body[data-night] .portfolio-shell main :is(
+  .article-faq, .about-skill-card, .project-decisions mark, .decision-photo > span,
+  .projects-expertise, .projects-archive-filter-editorial, .arte-case-map a, .arte-case-tools,
+  .web-service-copy, .service-hero, .article-faq-list details[open],
+  .about-faq-list article.is-open, .service-faq-list details[open]
+), body[data-night] .portfolio-shell .legal-content {
+  background-color:var(--surface);
+  color:var(--ink);
+  border-color:var(--portfolio-line);
+}
+body[data-night] .portfolio-shell main :is(.project-decisions mark,.decision-photo > span,.about-skill-card,.arte-case-map a) {
+  background-color:var(--portfolio-canvas);
+}
+@layer editorial-type {
+  body[data-night] .portfolio-shell main :is(
+    .book-details-list dt, .ks-decision > div > span, .services-index-reading,
+    .work-intro, .legal-intro, .about-skill-card small, .about-skill-card strong, .article-faq-item p
+  ) {color:var(--muted)!important}
+  body[data-night] .portfolio-shell main :is(
+    .book-details-list dd, .services-area-link, .projects-archive-filter-editorial,
+    .service-hero h1, .service-hero .editorial-lede, .projects-expertise-copy p
+  ) {color:var(--ink)!important}
+}
+
+body[data-night] .portfolio-shell .arte-case-search thead {
+  background:var(--portfolio-canvas);
+}
+body[data-night] .portfolio-shell .arte-case-search :is(th,time) {color:var(--ink)}

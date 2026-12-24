@@ -12,9 +12,9 @@ export function useFallingTags() {
     let stop = () => {};
 
     const start = async () => {
-      if (motion.matches) return;
+      if (motion.matches || document.documentElement.hasAttribute("data-reduce")) return;
       const [{ default: Matter }] = await Promise.all([import("matter-js"), document.fonts.ready]);
-      if (disposed || motion.matches) return;
+      if (disposed || motion.matches || document.documentElement.hasAttribute("data-reduce")) return;
       const { Bodies, Body, Composite, Engine } = Matter;
       let frame = 0;
       let events = new AbortController();
@@ -172,10 +172,12 @@ export function useFallingTags() {
     };
     function reset() { stop(); void start(); }
     void start();
+    window.addEventListener("serifa-motion", reset);
     motion.addEventListener("change", reset);
     return () => {
       disposed = true;
       stop();
+      window.removeEventListener("serifa-motion", reset);
       motion.removeEventListener("change", reset);
     };
   }, []);

@@ -8701,7 +8701,7 @@ textarea,
     font:400 var(--type-label)/1.4 var(--font-sans) !important;
     text-transform:uppercase !important;
     letter-spacing:normal !important;
-    color:#828282 !important;
+    color:var(--label-ink,#828282) !important;
   }
   :where(.book-breadcrumbs,.case-study-breadcrumb,.karma-breadcrumb) :is(a,span) {
     font:inherit !important;

@@ -276,10 +276,14 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
             <br />
             Actualmente soy{" "}
             <a href="/rol">
-              <strong>Head of Design</strong> en Apolo. Propulsora de Marcas.
+              <strong>Head of Design</strong>&nbsp;en Apolo. Propulsora de Marcas.
             </a>
           </div>
           <div className="compact-row compact-legal">
+            <div className="footer-actions">
+              <SocialLinks className="compact-social" />
+              <LanguageLinks />
+            </div>
             <nav aria-label="Textos legales">
               {legalLinks.slice(0, 3).map((link) => (
                 <a key={link.href} href={link.href}>
@@ -287,10 +291,6 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
                 </a>
               ))}
             </nav>
-            <div className="footer-actions">
-              <SocialLinks className="compact-social" />
-              <LanguageLinks />
-            </div>
             <div className="footer-signoff">
               <Copyright />
               <button
@@ -301,7 +301,7 @@ export function SiteFooter({ variant = "light" }: SiteFooterProps) {
                   document.getElementById("main-content")?.focus({ preventScroll: true });
                   window.scrollTo({
                     top: 0,
-                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                    behavior: document.documentElement.hasAttribute("data-reduce") || window.matchMedia("(prefers-reduced-motion: reduce)").matches
                       ? "instant"
                       : "smooth",
                   });

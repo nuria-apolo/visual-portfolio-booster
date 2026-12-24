@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Moon, Sun, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { Check, Volume2, VolumeX, Moon, Sun, RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import "./view-settings.css";
 
 const tones = [
@@ -11,14 +11,25 @@ const tones = [
   ["Cielo", "#d9edff"],
   ["Menta", "#d5f3e5"],
 ] as const;
+const accessOptions = { contrast: "Aumentar contraste", underline: "Subrayar enlaces", reduce: "Reducir movimiento" };
+const defaults = { contrast: false, underline: false, reduce: false };
 const key = "serifa-view-v1";
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 export function ViewSettings() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [access, setAccess] = useState(defaults);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
+  const [volume, setVolume] = useState(0);
+  const previousVolume = useRef(30);
+  function changeVolume(value: number) {
+    if (value) previousVolume.current = value;
+    setVolume(value);
+    window.dispatchEvent(new CustomEvent("serifa-volume", {detail:value}));
+  }
   const [tone, setTone] = useState(0);
   const [width, setWidth] = useState(0);
   const [bounds, setBounds] = useState({ min: 0, max: 0 });
@@ -30,7 +41,9 @@ export function ViewSettings() {
     measure();
     window.addEventListener("resize", measure);
     try {
+      setVolume(clamp(Number(localStorage.getItem("serifa-volume")) || 0, 0, 100));
       const saved = JSON.parse(localStorage.getItem(key) || "{}");
+      setAccess({ contrast: saved.contrast === true, underline: saved.underline === true, reduce: saved.reduce === true });
       setDark(saved.dark === true);
       if (Number.isInteger(saved.tone) && tones[saved.tone]) setTone(saved.tone);
       if (Number.isFinite(saved.width)) setWidth(saved.width);
@@ -52,7 +65,7 @@ export function ViewSettings() {
       );
     if (adjustable && width) body.style.setProperty("--view-width", current + "px");
     try {
-      if (width || tone || dark) localStorage.setItem(key, JSON.stringify({ tone, width, dark }));
+      if (width || tone || dark || Object.values(access).some(Boolean)) localStorage.setItem(key, JSON.stringify({ tone, width, dark, ...access }));
       else localStorage.removeItem(key);
     } catch {}
     return () => {
@@ -60,7 +73,16 @@ export function ViewSettings() {
       body.style.removeProperty("--view-width");
       body.removeAttribute("data-night");
     };
-  }, [bounds.max, current, adjustable, tone, width, dark]);
+  }, [bounds.max, current, adjustable, tone, width, dark, access]);
+  useEffect(() => {
+    if (!bounds.max) return;
+    for (const [option, enabled] of Object.entries(access)) {
+      document.documentElement.toggleAttribute("data-" + option, enabled);
+    }
+  }, [access, bounds.max]);
+  useEffect(() => {
+    if (bounds.max) window.dispatchEvent(new Event("serifa-motion"));
+  }, [access.reduce, !!bounds.max]);
   useEffect(() => {
     if (!open) return;
     function outside(e: PointerEvent) {
@@ -110,6 +132,8 @@ export function ViewSettings() {
                 setWidth(0);
                 setTone(0);
                 setDark(false);
+                setAccess(defaults);
+                changeVolume(0);
                 window.dispatchEvent(new Event("serifa-reset"));
               }}
             >
@@ -154,8 +178,35 @@ export function ViewSettings() {
               />
             </label>
           )}
+          <div className="sound-control">
+            <button type="button" aria-label="Sonidos de interacción" aria-pressed={volume > 0}
+              onClick={() => changeVolume(volume ? 0 : previousVolume.current)}>
+              {volume ? <Volume2 size={17}/> : <VolumeX size={17}/>}
+            </button>
+            <label htmlFor="serifa-volume">Sonido</label>
+            <input id="serifa-volume" type="range" min="0" max="100" value={volume}
+              onChange={e => changeVolume(+e.target.value)}/>
+            <small>{volume}%</small>
+          </div>
+          <button type="button" className="access-open" aria-haspopup="dialog" onClick={() => {
+            setOpen(false);
+            dialog.current?.showModal();
+          }}>Accesibilidad <span aria-hidden="true">↗</span></button>
         </section>
       )}
+      <dialog ref={dialog} className="access-dialog" aria-labelledby="access-title" onClose={() => trigger.current?.focus()}>
+        <div className="view-row">
+          <strong id="access-title">Accesibilidad</strong>
+          <button type="button" aria-label="Cerrar accesibilidad" onClick={() => dialog.current?.close()}><X size={18}/></button>
+        </div>
+        {(Object.keys(accessOptions) as (keyof typeof defaults)[]).map(option => (
+          <label key={option}>
+            <input type="checkbox" checked={access[option]} onChange={event => setAccess({...access, [option]:event.target.checked})}/>
+            {accessOptions[option]}
+          </label>
+        ))}
+        <a href="/legal#accesibilidad" onClick={() => dialog.current?.close()}>Declaración de accesibilidad ↗</a>
+      </dialog>
       {adjustable &&
         [-1, 1].map((side) => (
           <div

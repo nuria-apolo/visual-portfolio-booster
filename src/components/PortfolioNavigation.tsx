@@ -107,34 +107,20 @@ export function FeaturedProjectCards() {
     if (!carousel) return;
     const node = carousel.rootNode();
     let last = 0;
-    let steps = 0;
-    let direction = 0;
     function wheel(event: WheelEvent) {
-      if (event.ctrlKey || !carousel) return;
-      const vertical = Math.abs(event.deltaY) > Math.abs(event.deltaX);
-      const delta = vertical ? event.deltaY : event.deltaX;
-      if (!delta) return;
-      const now = performance.now();
-      if (direction !== Math.sign(delta)) steps = 0;
-      direction = Math.sign(delta);
-      // Let the page continue after one pass through the cases.
-      if (vertical && steps >= cases.length - 1) return;
+      if (!carousel || event.ctrlKey || !event.cancelable) return;
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
+      const now = performance.now();
       if (now - last < 420) return;
       last = now;
-      steps++;
-      if (delta > 0) carousel.scrollNext();
-      else carousel.scrollPrev();
-    }
-    function reset() {
-      steps = 0;
+      const jump = document.documentElement.hasAttribute("data-reduce") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (event.deltaX > 0) carousel.scrollNext(jump);
+      else carousel.scrollPrev(jump);
     }
     node.addEventListener("wheel", wheel, { passive: false });
-    node.addEventListener("pointerleave", reset);
-    return () => {
-      node.removeEventListener("wheel", wheel);
-      node.removeEventListener("pointerleave", reset);
-    };
+    return () => node.removeEventListener("wheel", wheel);
   }, [carousel]);
 
   return (

@@ -817,7 +817,7 @@ body:has(.portfolio-shell) {
   border-radius: 14px;
 }
 .compact-social {gap:7px}
-.footer-actions {justify-self:center;display:flex;align-items:center;gap:14px}
+.footer-actions {justify-self:start;display:flex;align-items:center;gap:18px}
 @media(max-width:1120px){
   .compact-row:first-child .footer-sections {flex:1;gap:6px}
 }
@@ -833,6 +833,7 @@ body:has(.portfolio-shell) {
 .compact-legal {display:grid;grid-template-columns:1fr auto 1fr;font-size:12px}
 .compact-legal .footer-signoff {justify-self:end}
 @media(max-width:880px){
+ .compact-legal .footer-actions {justify-self:center}
  .compact-legal {grid-template-columns:1fr;justify-items:center;gap:12px}
  .compact-legal .footer-signoff {justify-self:center;justify-content:center;flex-wrap:wrap;text-align:center}
  .compact-legal nav {justify-content:center}
