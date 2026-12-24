@@ -18,18 +18,21 @@ import hands from "@/assets/blind-words-case/blind-08-retouched.webp";
 const galleries = {
   "/proyectos/karma-financiero": {
     images: [[spending, "Balance de la pareja en el móvil"], [identity, "Sistema visual de Karma"], [karma, "Registro de gastos en pareja"], [balance, "Detalle de las aportaciones"]],
+    palette: "karma",
     tags: ["Diseño de producto", "Finanzas en pareja"],
     ai: true,
     story: "Diseñé una app para que las parejas vean cuánto aporta cada persona y qué parte de sus ingresos dedica a los gastos comunes.",
   },
   "/proyectos/aprende-historia-del-arte": {
     images: [[art, "Inicio de Aprende Historia del Arte"], [museum, "Ilustración del museo"], [tablet, "Consulta desde una tableta"], [interfaceArt, "Buscador de obras"]],
+    palette: "arte",
     tags: ["Educación", "Arquitectura de información"],
     ai: true,
     story: "Organicé la historia del arte para que puedas empezar por un cuadro y descubrir qué ocurría a su alrededor cuando se pintó.",
   },
   "/proyectos/blind-words": {
     images: [[hands, "Lectura táctil de Blind Words"], [relief, "Detalle de los puntos en relieve"], [book, "Encuadernación y páginas interiores"], [blind, "Composición tipográfica"]],
+    palette: "blind",
     tags: ["Tipografía", "Accesibilidad"],
     ai: false,
     story: "Probé distintos relieves hasta encontrar una forma de leer la misma página con los ojos y con las manos.",
@@ -57,7 +60,9 @@ export function CasePreview({ project }: { project: { href?: string; title: stri
             <h3>{project.title}</h3>
             {item.ai && <span className="case-ai">✦ Proyecto con IA</span>}
           </div>
-          <div className="case-topics">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+          <ul className="case-topics" data-palette={item.palette} aria-label="Áreas del proyecto">
+            {item.tags.map(tag => <li key={tag}>{tag}</li>)}
+          </ul>
         </div>
         <p>{item.story}</p>
         <span className="case-more">↗ Más</span>
