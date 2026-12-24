@@ -341,9 +341,7 @@ body[data-night]
     .latest-notes,
     .decision-grid > *,
     .decision-photo div,
-    .pick-meta span,
     .view-row button,
-    .posts-signup input,
     .contact-heading .about-hero-button,
     .ks-story figure:not(.karma-artwork),
     .editorial-page main > section:not(.project-decisions, .blog-index-authority)
@@ -383,7 +381,6 @@ body[data-night]
     .article-faq-item summary span:first-child,
     .book-breadcrumbs a,
     .post-pick,
-    .pick-meta span,
     .post-pick :is(h2, h3),
     .blog-tools button,
     .construction-copy h1,
@@ -399,7 +396,6 @@ body[data-night]
     .ks-story figcaption,
     .editorial-hero h1,
     .posts-hero h1,
-    .posts-signup,
     .home-blog h2,
     .recognitions h2
   ) {
@@ -427,8 +423,7 @@ body[data-night]
     .kp-hero p,
     .ks-decision p,
     .ks-question p,
-    .posts-hero p,
-    .posts-signup small
+    .posts-hero p
   ) {
   color: var(--muted);
 }
@@ -460,8 +455,9 @@ body[data-night] .portfolio-shell .kp-receipt .kp-label {
 body[data-night] .portfolio-shell .kp-index a {
   background: var(--surface);
 }
-body[data-night] .portfolio-shell .article-intro .pick-meta span {
-  background: var(--portfolio-canvas);
+body[data-night] .portfolio-shell .pick-meta > span {
+  --pill-wash: rgb(26 26 30 / 79%);
+  color:var(--ink);
 }
 @media (min-width: 681px) {
   body[data-night] .portfolio-shell::after {background:linear-gradient(transparent,var(--portfolio-canvas))}

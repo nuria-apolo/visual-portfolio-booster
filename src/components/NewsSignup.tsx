@@ -77,43 +77,42 @@ export function NewsSignup({ blog = false }: { blog?: boolean }) {
             Privacidad
           </a>
         </p>
-        {!email && (
-          <a className="news-help" href={emailUrl}>
-            {blog ? "Recibir artículos por correo ↗" : "Recibir novedades por correo ↗"}
-          </a>
-        )}
-        {mode === "ios" && (
-          <a className="news-help" href="/tarjeta/#avisos">
-            Prefiero avisos en la pantalla de inicio ↗
-          </a>
-        )}
         {message && (
           <p role="status" className="news-copy">
             {message}
           </p>
         )}
       </div>
-      {active ? (
-        <a className="news-action" href="/tarjeta/#avisos">
-          <Bell size={18} />
-          Mis avisos
-        </a>
-      ) : email ? (
-        <a className="news-action" href={emailUrl}>
-          <Mail size={18} />
-          {blog ? "Suscribirme al blog ↗" : "Recibir novedades ↗"}
-        </a>
-      ) : mode ? (
-        <button className="news-action" type="button" disabled={busy} onClick={enable}>
-          <Bell size={18} />
-          {busy ? "Un momento…" : blog ? "Suscribirme al blog" : "Recibir novedades"}
-        </button>
-      ) : (
-        <a className="news-action" href="/tarjeta/#avisos">
-          <Bell size={18} />
-          {blog ? "Suscribirme al blog" : "Recibir novedades"}
-        </a>
-      )}
+      <div className="news-actions">
+        {active ? (
+          <a className="news-action" href="/tarjeta/#avisos">
+            <Bell size={18} /> Mis avisos
+          </a>
+        ) : email ? (
+          <a className="news-action" href={emailUrl}>
+            <Mail size={18} /> {blog ? "Suscribirme al blog ↗" : "Recibir novedades ↗"}
+          </a>
+        ) : mode ? (
+          <button className="news-action" type="button" disabled={busy} onClick={enable}>
+            <Bell size={18} />
+            {busy ? "Un momento…" : blog ? "Suscribirme al blog" : "Recibir novedades"}
+          </button>
+        ) : (
+          <a className="news-action" href="/tarjeta/#avisos">
+            <Bell size={18} /> {blog ? "Suscribirme al blog" : "Recibir novedades"}
+          </a>
+        )}
+        {!email && (
+          <a className="news-action news-secondary" href={emailUrl} aria-label="Recibir novedades por correo">
+            <Mail size={18} /> Por correo ↗
+          </a>
+        )}
+        {mode === "ios" && (
+          <a className="news-action news-secondary" href="/tarjeta/#avisos">
+            <Bell size={18} /> Pantalla de inicio ↗
+          </a>
+        )}
+      </div>
     </aside>
   );
 }

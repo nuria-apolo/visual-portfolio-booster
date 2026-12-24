@@ -5,20 +5,6 @@ import { expertiseTags } from "@/data/expertise";
 import type { articles } from "@/data/articles";
 const postDate = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeZone: "UTC" });
 
-export function NoteSignup() {
-  return (
-    <aside className="posts-signup" aria-label="Suscripción a Note©">
-      <p>Recibe las próximas notas de Note© por correo.</p>
-      <form action="https://srtaserifa.substack.com/subscribe" method="get" target="_blank" rel="noreferrer">
-        <input type="email" name="email" autoComplete="email" required
-          placeholder="Tu correo electrónico" aria-label="Tu correo electrónico" aria-describedby="note-confirm" />
-        <button type="submit">Suscribirme <span aria-hidden="true">↗</span></button>
-      </form>
-      <small id="note-confirm">Confirma tu suscripción en Substack.</small>
-    </aside>
-  );
-}
-
 const topics = expertiseTags.map(tag => tag.label === "Sistemas" ? { ...tag, color: "bg-[#858589]" } : tag);
 
 export function TopicFilters({ topic, setTopic }: { topic: string; setTopic: (value: string) => void }) {
@@ -54,7 +40,7 @@ export function PostGrid({ selection, topic, heading: Heading = "h3" }: {
             <ArticleArt article={article} color={color} />
             <div className="pick-text">
               <div className="pick-meta">
-                <span><i className={color} />{article.category}</span>
+                <span className={color}><i aria-hidden="true" />{article.category}</span>
                 <time dateTime={article.publishedAt}>{postDate.format(new Date(article.publishedAt))}</time>
               </div>
               <Heading className="pick-title">{article.title}</Heading>

@@ -308,9 +308,9 @@ function ProjectsPage() {
               </nav>
               <h1 className="project-page-title">Diseñar productos y experiencias</h1>
               <p className="projects-hero-description">
-                Una selección de proyectos con los que exploro cómo compartimos gastos, cómo
-                aprendemos y cómo leemos. En cada caso cuento cómo pasé de la pregunta inicial a
-                decisiones de diseño que se pueden ver y probar.
+                Aquí encontrarás una selección de proyectos con los que exploro el branding,
+                la identidad y la tipografía, además de ideas que construyo desde cero.
+                Lo de menos es la herramienta. Lo que prima es la idea.
               </p>
             </div>
             <div className="project-panels" role="group" aria-label="Vistas de proyectos">

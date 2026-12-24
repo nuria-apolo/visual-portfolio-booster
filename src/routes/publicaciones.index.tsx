@@ -1,5 +1,5 @@
 import { NewsSignup } from "@/components/NewsSignup";
-import { NoteSignup, PostGrid, TopicFilters } from "@/components/PostGrid";
+import { PostGrid, TopicFilters } from "@/components/PostGrid";
 import { useState } from "react";
 import { articleFilters } from "@/data/blogFilters";
 import { createFileRoute } from "@tanstack/react-router";
@@ -174,13 +174,9 @@ function PublicationsPage() {
               <div>
                 <h2 id="note-panel-title">Note©</h2>
               </div>
-              <a
-                href="https://srtaserifa.substack.com/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Abrir Note©"
-              >
-                ↗
+              <a className="note-join" href="https://srtaserifa.substack.com/subscribe"
+                target="_blank" rel="noreferrer" aria-label="Suscribirme a Note© en Substack">
+                Suscribirme <span aria-hidden="true">↗</span>
               </a>
             </header>
             <p className="note-panel-intro">
@@ -188,7 +184,6 @@ function PublicationsPage() {
               diseño se escribe y se piensa. Porque escribir también es diseñar: ordenar el
               pensamiento, traducir lo invisible, dar forma a lo que aún no existe.
             </p>
-            <NoteSignup />
             <div className="latest-notes">
               <p className="note-panel-kicker publication-notes-kicker">Últimas notas</p>
               <div className="note-panel-list">

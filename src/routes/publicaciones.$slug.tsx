@@ -182,7 +182,7 @@ function ArticlePage() {
                 <a href={blogUrl}>Blog</a>
               </nav>
               <div className="pick-meta">
-                <span><i className={color} />{article.category}</span>
+                <span className={color}><i aria-hidden="true" />{article.category}</span>
                 <time dateTime={article.publishedAt}>
                   {new Date(article.publishedAt).toLocaleDateString("es-ES", { dateStyle: "long", timeZone: "UTC" })}
                 </time>
