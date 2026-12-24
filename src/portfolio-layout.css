@@ -2064,3 +2064,24 @@ html:has(.gallery-lightbox[open]) {overflow:hidden}
   .activity-days button:nth-child(-n+91) {display:none}
 }
 body[data-night] .project-activity {background:var(--surface);color:var(--ink)}
+
+.case-gallery[data-karma] .case-strip button {scale:1}
+.case-gallery[data-karma] .case-strip img {transform:none}
+.case-gallery[data-karma] .case-strip button:hover img {transform:scale(1.035)}
+.case-gallery[data-karma] .case-strip button:nth-child(2) {background:#f0eee9}
+.karma-panel {display:block;width:100%;height:100%;overflow:hidden}
+.gallery-lightbox .karma-panel {width:min(92vw,83dvh);height:auto;border-radius:22px}
+.case-gallery[data-karma] .karma-mark {
+  box-sizing:border-box;object-fit:contain;background:#c8d9c2;padding:14%;rotate:11.27deg;
+
+}
+.case-gallery[data-karma] .case-strip button:last-child {background:#c8d9c2}
+.gallery-lightbox:has(.karma-mark) {background:#c8d9c2;border-radius:20px}
+.gallery-lightbox .karma-mark {width:min(80vw,65dvh);position:relative;z-index:0}
+.gallery-lightbox:has(.karma-mark) .gallery-controls {position:relative}
+.gallery-lightbox:has(.karma-mark) > button {z-index:1}
+@media(min-width:781px){
+  .case-gallery[data-karma] .case-strip {height:36cqw;--slide-gap:2cqw;align-items:flex-end}
+  .case-gallery[data-karma] .case-strip button {flex-basis:28.6%}
+  .case-gallery[data-karma] .case-strip button:nth-child(even) {height:74%}
+}

@@ -1,14 +1,14 @@
 import useEmblaCarousel from "embla-carousel-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import karma from "@/assets/karma-home.jpg";
 import art from "@/assets/aprende-historia-arte-mockup-home.webp";
 import blind from "@/assets/blind-words-case/blind-01-retouched.webp";
 import tactile from "@/assets/blind-words-case/blind-05-retouched.webp";
 import coffee from "@/assets/treinta-home.jpg";
 
-import balance from "@/assets/karma-detail-balance.jpg";
-import spending from "@/assets/karma-product-in-use-v2.webp";
-import identity from "@/assets/karma-brand-system.jpg";
+import historyPanel from "@/assets/karma-gallery-reference.png";
+import group from "@/assets/karma-gastos-compartidos-grupo.png";
+import identity from "@/assets/karma.svg";
 import museum from "@/assets/aprende-historia-arte-project.png";
 import interfaceArt from "@/assets/aprende-historia-arte-interface.png";
 import tablet from "@/assets/aprende-historia-arte-photo.png";
@@ -19,7 +19,12 @@ import hands from "@/assets/blind-words-case/blind-08-retouched.webp";
 const galleries = {
   "/proyectos/karma-financiero": {
     image: karma,
-    images: [[spending, "Balance de la pareja en el móvil"], [identity, "Sistema visual de Karma"], [karma, "Registro de gastos en pareja"], [balance, "Detalle de las aportaciones"]],
+    images: [
+      [karma, "Registro de gastos en pareja"],
+      [historyPanel, "Historial reciente y desglose de gastos e ingresos"],
+      [group, "Cuatro amigos consultan sus móviles"],
+      [identity, "Símbolo de Karma Financiero"],
+    ],
     palette: "karma",
     tags: ["Diseño de producto", "Finanzas en pareja"],
     ai: true,
@@ -88,10 +93,39 @@ export function CasePreview({ project }: { project: PreviewProject }) {
   );
 }
 
+function GalleryImage({ src, alt }: { src: string; alt: string }) {
+  if (src === historyPanel) {
+    return (
+      <svg className="karma-panel" viewBox="429 185 393 368" role="img" aria-label={alt}>
+        <image href={src} width="1618" height="632" />
+      </svg>
+    );
+  }
+  return <img className={src === identity ? "karma-mark" : undefined} src={src} alt={alt} draggable={false} loading="lazy" />;
+}
+
 function CaseGallery({ images, title }: { images: string[][]; title: string }) {
-  const [viewport, api] = useEmblaCarousel({ loop: true, align: "center", watchFocus: false });
+  const isKarma = images[0][0] === karma;
+  const [viewport, api] = useEmblaCarousel({
+    loop: true,
+    watchFocus: false,
+    breakpoints: isKarma ? {
+      "(min-width: 781px)": {
+        loop: false,
+        containScroll: false,
+        align: (width, slide, index) => (width - slide) * index / (images.length - 1),
+      },
+    } : {},
+  });
   const [active, setActive] = useState(0);
   const viewer = useRef<HTMLDialogElement>(null);
+
+  // Embla disables looping when the other three slides cannot fill the viewport.
+  const move = useCallback((step: number) => {
+    if (!api) return;
+    const target = (api.selectedScrollSnap() + step + images.length) % images.length;
+    api.scrollTo(target, reduced());
+  }, [api, images.length]);
 
   useEffect(() => {
     if (!api) return;
@@ -111,15 +145,15 @@ function CaseGallery({ images, title }: { images: string[][]; title: string }) {
       event.preventDefault();
       if (performance.now() - last < 420) return;
       last = performance.now();
-      if (event.deltaX > 0) api?.scrollNext(reduced());
-      else api?.scrollPrev(reduced());
+      if (event.deltaX > 0) move(1);
+      else move(-1);
     }
     node.addEventListener("wheel", wheel, { passive: false });
     return () => {
       api.off("select", sync).off("reInit", sync);
       node.removeEventListener("wheel", wheel);
     };
-  }, [api]);
+  }, [api, move]);
 
   function reduced() {
     return document.documentElement.hasAttribute("data-reduce") || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -127,20 +161,20 @@ function CaseGallery({ images, title }: { images: string[][]; title: string }) {
 
   const controls = (
     <div className="gallery-controls">
-      <button type="button" aria-label="Imagen anterior" onClick={() => api?.scrollPrev(reduced())}>←</button>
+      <button type="button" aria-label="Imagen anterior" onClick={() => move(-1)}>←</button>
       <span aria-live="polite">{active + 1} / {images.length}</span>
-      <button type="button" aria-label="Imagen siguiente" onClick={() => api?.scrollNext(reduced())}>→</button>
+      <button type="button" aria-label="Imagen siguiente" onClick={() => move(1)}>→</button>
     </div>
   );
 
   return (
-    <div className="case-gallery" role="group" aria-label={`Imágenes de ${title}`}
+    <div className="case-gallery" data-karma={isKarma || undefined} role="group" aria-label={`Imágenes de ${title}`}
       onKeyDown={event => {
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
         event.stopPropagation();
         event.preventDefault();
-        if (event.key === "ArrowRight") api?.scrollNext(reduced());
-        else api?.scrollPrev(reduced());
+        if (event.key === "ArrowRight") move(1);
+        else move(-1);
       }}>
       <div ref={viewport} className="gallery-window">
         <div className="case-strip">
@@ -148,7 +182,7 @@ function CaseGallery({ images, title }: { images: string[][]; title: string }) {
             <button type="button" key={src} tabIndex={active === i ? 0 : -1}
               aria-current={active === i} aria-label={`${active === i ? "Ampliar" : "Ver"} ${alt}`}
               onClick={() => active === i ? viewer.current?.showModal() : api?.scrollTo(i, reduced())}>
-              <img src={src} alt={alt} draggable={false} loading="lazy" />
+              <GalleryImage src={src} alt={alt} />
             </button>
           ))}
         </div>
@@ -156,7 +190,7 @@ function CaseGallery({ images, title }: { images: string[][]; title: string }) {
       {controls}
       <dialog ref={viewer} onClose={() => api?.slideNodes()[api.selectedScrollSnap()]?.focus({ preventScroll: true })} aria-label={title} className="gallery-lightbox">
         <button type="button" aria-label="Cerrar imagen" onClick={() => viewer.current?.close()}>×</button>
-        <img src={images[active][0]} alt={images[active][1]} loading="lazy" />
+        <GalleryImage src={images[active][0]} alt={images[active][1]} />
         {controls}
       </dialog>
     </div>
