@@ -463,7 +463,9 @@ body[data-night] .portfolio-shell .kp-index a {
 body[data-night] .portfolio-shell .article-intro .pick-meta span {
   background: var(--portfolio-canvas);
 }
-body[data-night] .portfolio-shell::after {background:linear-gradient(transparent,var(--portfolio-canvas))}
+@media (min-width: 681px) {
+  body[data-night] .portfolio-shell::after {background:linear-gradient(transparent,var(--portfolio-canvas))}
+}
 body[data-night] .portfolio-shell :is(.projects-hero-copy,.selected-cases,.editorial-columns,.publication-books,.note-panel,.book-note,.bio-story,.service-faq,.about-faq,.work-areas,.legal-section,.services-area-grid article) {
  background:var(--surface);color:var(--ink)
 }

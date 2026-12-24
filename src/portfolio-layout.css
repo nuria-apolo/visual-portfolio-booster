@@ -555,19 +555,33 @@ body:has(.portfolio-shell) {
   }
 }
 @media (max-width: 680px) {
-  .portfolio-shell {
-    padding-bottom: calc(86px + env(safe-area-inset-bottom));
-  }
   html:has(.portfolio-shell) {
-    scroll-padding-bottom: calc(86px + env(safe-area-inset-bottom));
+    --menu-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    --menu-height: 54px;
+    --menu-fade: clamp(42px, 7svh, 62px);
+    --menu-clearance: calc(var(--menu-bottom) + var(--menu-height) + var(--menu-fade));
+    scroll-padding-bottom: var(--menu-clearance);
+  }
+  .portfolio-shell {
+    padding-bottom: var(--menu-clearance);
+  }
+  /* El fondo continúa detrás de la barra translúcida de Safari. */
+  .portfolio-shell::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 -180px;
+    height: calc(var(--menu-clearance) + 180px);
+    background: linear-gradient(to bottom, transparent, var(--portfolio-canvas) var(--menu-fade));
+    z-index: 30;
+    pointer-events: none;
   }
   .portfolio-top {
     position: fixed;
-    inset: auto 0 calc(12px + env(safe-area-inset-bottom));
+    inset: auto 0 var(--menu-bottom);
     margin: 0 auto;
     width: min(390px, calc(100% - 28px));
     padding: 6px 8px;
-    min-height: 54px;
+    min-height: var(--menu-height);
     border: 0;
     border-radius: 999px;
     background: white;
@@ -1379,8 +1393,8 @@ body:has(.book-note[open]) {overflow:hidden}
   }
 }
 
-/* Degradado inferior fijo, por debajo de la navegación flotante. */
-@media screen and (forced-colors: none) {
+/* En escritorio el pie se despeja al terminar el recorrido. */
+@media screen and (min-width: 681px) and (forced-colors: none) {
   .portfolio-shell::after {
     content: "";
     position: fixed;

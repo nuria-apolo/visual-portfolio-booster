@@ -29,3 +29,18 @@ export function Decision({
     </section>
   );
 }
+
+type CasePoint = { label: string; text: string; target: string };
+
+export function CaseOverview({ points }: { points: [CasePoint, CasePoint, CasePoint] }) {
+  return (
+    <nav className="ks-panel case-overview" aria-label="Resumen del proyecto">
+      {points.map(({ label, text, target }) => (
+        <a key={target} href={"#" + target}>
+          <span>{label} <span aria-hidden="true">↓</span></span>
+          {text}
+        </a>
+      ))}
+    </nav>
+  );
+}

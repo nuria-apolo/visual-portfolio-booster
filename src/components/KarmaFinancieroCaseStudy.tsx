@@ -11,7 +11,7 @@ import karmaIdeationDashboard from "@/assets/karma-ideation-dashboard.png";
 import karmaInformationArchitecture from "@/assets/karma-information-architecture.png";
 import karmaPersonalSharedAccounts from "@/assets/karma-personal-shared-accounts.jpg";
 import karmaSpaceArchitecture from "@/assets/karma-space-architecture.jpg";
-import { Shot, Decision } from "./CaseStory";
+import { CaseOverview, Shot, Decision } from "./CaseStory";
 
 import "./karma-product.css";
 
@@ -124,6 +124,11 @@ export function KarmaFinancieroCaseStudy() {
             ))}
           </dl>
         </header>
+        <CaseOverview points={[
+          { label: "El problema", text: "Pagar 60 € cada uno puede parecer justo. Con sueldos de 1.800 € y 1.200 €, esos 60 € pesan un 3,3 % en un sueldo y un 5 % en el otro.", target: "contexto" },
+          { label: "Mi decisión", text: "Separé quién adelanta el dinero de cuánto le corresponde a cada persona. La pareja puede cambiar el reparto sin cambiar quién pagó.", target: "reparto" },
+          { label: "Qué quiero comprobar", text: "¿Pueden los dos mirar el mismo balance y explicar, por separado, cuánto les toca y qué queda por devolver?", target: "aportacion" },
+        ]} />
         <div className="kp-body">
           <nav aria-label="Índice del caso" className="kp-index">
             {chapters.map(([id, name], i) => (
@@ -136,11 +141,11 @@ export function KarmaFinancieroCaseStudy() {
             <Decision
               id="contexto"
               label="01 / El problema"
-              title="¿Pesan igual 60 € en dos sueldos distintos?"
+              title="Si pagué los 120 € de la compra, ¿cuánto gasté yo?"
             >
-              Imagina que cobras 1.800 € al mes y tu pareja, 1.200 €. Si pagáis a medias una
-              compra de 120 €, tú dedicas el 3,3 % de tu sueldo y tu pareja el 5 %. Quise que
-              pudierais elegir el reparto en lugar de dar por hecho que todo se divide entre dos.
+              En mi banco veo un cargo de 120 €. Si Alex y yo hemos acordado un reparto del
+              60/40, mi parte son 72 € y he adelantado otros 48 €. Quería que al abrir Karma
+              pudiéramos distinguir esas tres cifras sin sacar la calculadora.
             </Decision>
             <div className="kp-steps">
               <div>

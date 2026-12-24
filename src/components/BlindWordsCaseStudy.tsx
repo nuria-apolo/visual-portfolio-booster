@@ -23,7 +23,7 @@ import blind3dInstallation from "@/assets/blind-words-case/blind-3d-installation
 import blindOnceKioskConcept from "@/assets/blind-words-case/blind-once-kiosk-concept.jpg";
 import citizenCampaign from "@/assets/blind-citizen-campaign.png";
 import cuerposHero from "@/assets/cuerpos-que-se-miran/cuerpos-hero.gif";
-import { Decision, Shot } from "./CaseStory";
+import { CaseOverview, Decision, Shot } from "./CaseStory";
 import { SiteFooter } from "./SiteFooter";
 const projectCredits = [
   ["Proyecto", "Trabajo Final de Estudios · 2016"],
@@ -134,6 +134,11 @@ export function BlindWordsCaseStudy() {
             <a href="#producto">Ver el libro ↓</a>
           </div>
         </section>
+        <CaseOverview points={[
+          { label: "El problema", text: "¿Cómo compartir una página entre quien reconoce el contorno de una letra y quien lee una secuencia de puntos con los dedos?", target: "contexto" },
+          { label: "Mi decisión", text: "Usé las seis posiciones de la celda braille como retícula para dibujar las letras latinas. Los puntos conservan su lugar.", target: "ideacion" },
+          { label: "El resultado", text: "Llevé el alfabeto Blind Type a un libro en relieve. Su uso en señalización queda pendiente de pruebas con personas que leen braille.", target: "producto" },
+        ]} />
         <BrailleExample />
         <div className="ks-pair">
           <Shot

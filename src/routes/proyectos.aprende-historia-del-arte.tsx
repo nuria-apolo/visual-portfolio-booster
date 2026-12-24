@@ -6,7 +6,7 @@ import {
   AprendeArteSearchResults,
   AprendeArteTools,
 } from "@/components/AprendeArteCaseDetails";
-import { Decision, Shot } from "@/components/CaseStory";
+import { CaseOverview, Decision, Shot } from "@/components/CaseStory";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useState } from "react";
 import mockup from "@/assets/aprende-historia-arte-mockup-home.webp";
@@ -123,6 +123,11 @@ function AprendeHistoriaDelArtePage() {
             <a href="https://aprendehistoriadelarte.es/">Visitar la web ↗</a>
           </div>
         </section>
+        <CaseOverview points={[
+          { label: "El problema", text: "Quien reconoce Las Meninas quizá no sepa buscar «Barroco». Un temario por épocas le exige conocer la respuesta antes de empezar.", target: "contexto" },
+          { label: "Mi decisión", text: "Conecté el índice visual con la cronología y las lecciones. Así se puede empezar por el cuadro y llegar a su época, o hacer el camino inverso.", target: "ideacion" },
+          { label: "Visibilidad en Google", text: "La web pasó de 14 a 363 clics en dos periodos de 28 días. Es una medida de cómo llega la gente, no de cuánto aprende.", target: "visibilidad" },
+        ]} />
         <SearchComparison />
         <div className="ks-pair">
           <Shot src={mockup} caption="La portada invita a empezar con una pregunta propia." />
