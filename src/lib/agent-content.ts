@@ -169,6 +169,7 @@ Para consultas sobre el sitio, privacidad o accesibilidad, escribe a [srtaserifa
 `;
 
 const agentDocuments: Record<string, AgentDocument> = {
+  "/agents": { canonicalPath: "/agents", markdown: homeDocument },
   "/": { canonicalPath: "/", markdown: homeDocument },
   "/sobre-mi": { canonicalPath: "/sobre-mi", markdown: aboutDocument },
   "/servicios": { canonicalPath: "/servicios", markdown: servicesDocument },

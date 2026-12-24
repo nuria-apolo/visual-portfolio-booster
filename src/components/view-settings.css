@@ -275,6 +275,7 @@
   }
   .reading-desk .article-page {
     min-width: 0;
+    padding-bottom: 0;
     container: reader / inline-size;
   }
   .reading-desk .article-page .article-intro {

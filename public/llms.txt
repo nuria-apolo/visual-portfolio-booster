@@ -1,6 +1,8 @@
 # Srtaserifa
 Srtaserifa es el portafolio profesional de Núria López, especialista en sistemas de marca y diseño de productos digitales con enfoque en estrategia y experiencia de usuario. El sitio destaca su rol como Head of Design, sus proyectos personales y sus publicaciones sobre diversos temas de diseño y tecnología.
 
+[Portfolio en Markdown](https://srtaserifa.es/srtaserifa.md)
+
 ## Cuándo usar este sitio
 - Para conocer el perfil, el criterio y la experiencia profesional de Núria López.
 - Para evaluar trabajo en sistemas de marca, identidad, UX/UI, design systems, dirección de diseño y producto digital.
