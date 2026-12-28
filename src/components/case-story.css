@@ -326,10 +326,6 @@ html:has(#blind-media-title:target) {
   .case-overview a + a {border-top:1px solid var(--portfolio-line);padding-top:16px}
 }
 
-.ks-story {
-  max-width:1220px;
-  margin-inline:auto;
-}
 .story-cover,.story-cover dl,.story-reader,.story-content {
   display:grid;
   min-width:0;
@@ -385,4 +381,10 @@ html:has(#blind-media-title:target) {
   .story-reader > nav {position:static;display:flex;flex-wrap:wrap}
   .story-reader > nav a {font-size:14px}
   .story-cover dt svg {margin-bottom:14px}
+}
+
+.ks-art .story-content {container-type:inline-size}
+@container (max-width: 930px) {
+  .ks-art .ks-example {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ks-art .ks-example > div:last-child {grid-column:1/-1;gap:12px}
 }
