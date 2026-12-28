@@ -112,7 +112,7 @@ const chapters = [
     title: "La exposición en papel",
     text: "En la invitación, el título comparte espacio con los créditos. Al desplegar el tríptico, una franja de imágenes recorre los pliegues y los números conectan cada obra con la biografía de su autor.",
     photos: [
-      { src: invitation, alt: "Invitación con fechas, artistas y créditos de la exposición" },
+      { src: invitation, fillFrame: true, alt: "Invitación con fechas, artistas y créditos de la exposición" },
       { src: inside, alt: "Interior del tríptico con las obras numeradas y las biografías" },
     ],
   },
@@ -120,7 +120,7 @@ const chapters = [
     title: "A la entrada de la sala",
     text: "En la pared, el título se lee por encima de los hombros del público. En cada acreditación, las curvas rodean un retrato. La muestra, con curaduría de Paulina León y Karina Marín, se celebró en Arte Actual FLACSO, Quito, del 30 de mayo al 21 de julio de 2017.",
     photos: [
-      { src: room, alt: "Visitantes junto al título de la exposición en la entrada de Arte Actual FLACSO" },
+      { src: room, fillFrame: true, alt: "Visitantes junto al título de la exposición en la entrada de Arte Actual FLACSO" },
       { src: badge, alt: "Acreditación de David Hevey con retrato circular" },
     ],
   },

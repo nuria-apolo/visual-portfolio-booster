@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 
-type Photo = { src: string; alt: string };
+type Photo = { src: string; alt: string; fillFrame?: boolean };
 type Chapter = { title: string; text: string; photos: Photo[] };
 
 export function ArchiveGallery({ chapters }: { chapters: Chapter[] }) {
@@ -24,7 +24,7 @@ export function ArchiveGallery({ chapters }: { chapters: Chapter[] }) {
                 key={photo.src} aria-label={"Ampliar · " + photo.alt}
                 onClick={() => { setIndex(photos.indexOf(photo)); viewer.current?.showModal(); }}>
                 <img src={photo.src} alt={photo.alt} loading="lazy" width="1500" height="1060"
-                  className="w-full motion-safe:transition-transform duration-500 hover:scale-[1.025]" />
+                  className={`w-full motion-safe:transition-transform duration-500 hover:scale-[1.025] ${photo.fillFrame ? "h-full object-cover" : ""}`} />
                 <Maximize2 aria-hidden="true" size={36} className="absolute right-3 bottom-3 rounded-full bg-white text-black p-2" />
               </button>
             ))}
