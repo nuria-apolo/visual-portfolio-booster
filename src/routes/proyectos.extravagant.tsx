@@ -21,7 +21,7 @@ import mobile from "@/assets/extravagant/14.webp";
 import palette from "@/assets/extravagant/15.webp";
 
 const title = "Extravagant · Identidad visual de moda | Srta Serifa";
-const description = "Identidad visual de Extravagant. La X del logotipo recorre las etiquetas, el packaging, el catálogo y la tienda digital de la colección Aura.";
+const description = "Identidad visual para Extravagant, marca de ropa vegana hecha a mano con algodón de Lebrija. Tipografía a medida, campaña de Aura, packaging y tienda digital.";
 const url = absoluteAssetUrl("/proyectos/extravagant");
 const image = absoluteAssetUrl(cover);
 
@@ -48,8 +48,8 @@ export const Route = createFileRoute("/proyectos/extravagant")({
 
 const chapters = [
   {
-    title: "La X de Extravagant",
-    text: "Alargué el centro de la X hasta separar sus dos mitades. Así podía sacar la letra del nombre y usarla como firma en una etiqueta. En las tarjetas, en cambio, dejé el nombre completo.",
+    title: "Tierra, Ligereza y Algodón",
+    text: "Diseñamos una tipografía contundente a medida y la acompañamos con otra de máquina de escribir. Para el color miramos al origen de las prendas. Llamamos a los tres tonos Tierra, Ligereza y Algodón.",
     photos: [
       { src: tags, alt: "Etiquetas en negro y crudo con la X y el nombre" },
       { src: shirt, alt: "Camisa clara con etiqueta colgante" },
@@ -59,8 +59,8 @@ const chapters = [
     ],
   },
   {
-    title: "Aura, en papel y en la calle",
-    text: "En el catálogo, la X ocupa una página entera y se superpone a los retratos. En los carteles la reduje a una esquina para dejar que se viera la caída de la tela.",
+    title: "Las mujeres de Aura",
+    text: "La ropa es unisex. Para la campaña de Aura quisimos dar protagonismo a las mujeres que suelen quedar fuera de los escaparates de moda. En el catálogo, la X del logotipo se amplía hasta ocupar una página y se superpone a los retratos.",
     photos: [
       { src: books, alt: "Catálogos abiertos de la colección Aura" },
       { src: posters, alt: "Carteles de Aura con pantalón terracota" },
@@ -71,7 +71,7 @@ const chapters = [
   },
   {
     title: "El nombre como estampado",
-    text: "Repetí el nombre en varias líneas y lo corté en los bordes de la caja. En la bolsa de tela lo dejé aparecer una sola vez, centrado entre las costuras.",
+    text: "Nos guardamos la extravagancia para la caja. Repetimos el nombre hasta convertirlo en un estampado que se corta en los bordes. En la bolsa de tela basta con una sola línea.",
     photos: [
       { src: boxes, alt: "Cajas con trama tipográfica y talla" },
       { src: pattern, alt: "Trama tipográfica en tonos tierra" },
@@ -79,8 +79,8 @@ const chapters = [
     ],
   },
   {
-    title: "La tienda digital",
-    text: "En la pantalla del móvil alterné retratos a todo el ancho con fotografías más pequeñas. En esos márgenes vuelve a aparecer la X, rodeada por el nombre de la marca.",
+    title: "Clothes for you",
+    text: "Con el lema «Clothes for you» nos dirigimos a un público internacional. En la tienda, los retratos a pantalla completa se alternan con imágenes más pequeñas que dejan sitio a los detalles de cada prenda.",
     photos: [
       { src: mobile, alt: "Tres pantallas de la tienda móvil" },
       { src: tablet, alt: "Catálogo y producto en tableta" },
@@ -94,7 +94,7 @@ function Extravagant() {
       <main className="ks-story extravagant">
         <CaseCover title="Extravagant" image={cover}
           alt="Retrato de cinco mujeres con el logotipo de Extravagant en blanco"
-          summary="¿Cuánto puede estirarse una X sin dejar de leerse? Esa letra fue el punto de partida para diseñar la identidad de Extravagant, desde la etiqueta de una camisa hasta el rótulo de la tienda."
+          summary="¿Y si lo extravagante fuera vestir de un solo color, con ropa ligera y sin logos a la vista? ¿Y si, además, buscas una talla grande? Jugamos con esa ironía para dar identidad a Extravagant, una marca de ropa vegana confeccionada a mano con algodón de Lebrija, en el Bajo Guadalquivir sevillano."
           facts={[["Marca", "Extravagant"], ["Año", "2020"], ["Mi rol", "Identidad visual"]]}
           action={["Ver la colección ↓", "#galeria"]} />
         <ArchiveGallery chapters={chapters} />
