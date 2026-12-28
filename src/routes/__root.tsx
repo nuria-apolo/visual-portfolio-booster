@@ -208,7 +208,7 @@ function RootComponent() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
   const isProject = /^\/proyectos\/[^/]+/.test(pathname) &&
-    !["/proyectos/karma-financiero", "/proyectos/aprende-historia-del-arte", "/proyectos/blind-words"].includes(pathname);
+    !["/proyectos/albarizo", "/proyectos/karma-financiero", "/proyectos/aprende-historia-del-arte", "/proyectos/blind-words"].includes(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>

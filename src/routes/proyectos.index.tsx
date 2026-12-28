@@ -15,7 +15,7 @@ import porvera54 from "@/assets/porvera-54-editorial-2018.png";
 import pasenYPiquen from "@/assets/pasen-y-piquen-identidad-web-2025.png";
 import projecty from "@/assets/projecty-identidad-naming-2018.png";
 import daysOfType from "@/assets/36-days-of-type-ilustracion-2015.png";
-import albarizo from "@/assets/albarizo-packaging-2015.png";
+import albarizo from "@/assets/albarizo/6-albarizo.jpg";
 import bocapalo from "@/assets/bocapalo-identidad-2016.png";
 import yorokobuBlindWords from "@/assets/yorokobu-blind-words-portada-2019.jpg";
 import davidGrabe from "@/assets/david-grabe-portada-2020.png";
@@ -56,6 +56,7 @@ type ArchiveFilter = (typeof archiveFilters)[number]["label"];
 type ArchiveArea = Exclude<ArchiveFilter, "Todas">;
 
 type ArchiveProject = {
+  href?: string;
   title: string;
   type: string;
   year: string;
@@ -155,11 +156,12 @@ const archiveProjects: ArchiveProject[] = [
   },
   {
     title: "Albarizo",
+    href: "/proyectos/albarizo",
     type: "Packaging",
     year: "2015",
     image: albarizo,
     alt: "Etiquetas ilustradas de las botellas de vino Albarizo",
-    areas: ["Packaging"],
+    areas: ["Packaging", "Identidad", "Ilustración"],
   },
   {
     title: "Bocapalo",
@@ -322,7 +324,7 @@ function ProjectsPage() {
               );
             })}
           </section>
-          <section className="projects-archive" aria-labelledby="projects-archive-title">
+          <section id="archivo" className="projects-archive scroll-mt-24" aria-labelledby="projects-archive-title">
             <div className="projects-gallery-heading projects-archive-heading">
               <h2 id="projects-archive-title">ARCHIVO</h2>
               <div
@@ -346,7 +348,7 @@ function ProjectsPage() {
             </div>
             <div className="projects-archive-grid" id="projects-archive-grid" aria-live="polite">
               {visibleArchiveProjects.map((project) => (
-                <article className="projects-archive-card" key={`${project.title}-${project.year}`}>
+                <article className="projects-archive-card relative" key={`${project.title}-${project.year}`}>
                   <div className="projects-archive-media">
                     <img src={project.image} alt={project.alt} loading="lazy" />
                   </div>
@@ -354,7 +356,11 @@ function ProjectsPage() {
                     <p className="project-eyebrow">
                       {project.type} · {project.year}
                     </p>
-                    <h3>{project.title}</h3>
+                    <h3>{project.href ? (
+                      <a href={project.href} className="after:absolute after:inset-0">
+                        {project.title} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : project.title}</h3>
                   </div>
                 </article>
               ))}

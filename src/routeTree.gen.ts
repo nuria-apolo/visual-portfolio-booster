@@ -36,6 +36,7 @@ import { Route as ProyectosCuerposQueSeMiranRouteImport } from './routes/proyect
 import { Route as ProyectosBlindWordsCitizenRouteImport } from './routes/proyectos.blind-words-citizen'
 import { Route as ProyectosBlindWordsRouteImport } from './routes/proyectos.blind-words'
 import { Route as ProyectosAprendeHistoriaDelArteRouteImport } from './routes/proyectos.aprende-historia-del-arte'
+import { Route as ProyectosAlbarizoRouteImport } from './routes/proyectos.albarizo'
 
 const SobreMiRoute = SobreMiRouteImport.update({
   id: '/sobre-mi',
@@ -179,6 +180,11 @@ const ProyectosAprendeHistoriaDelArteRoute =
     path: '/aprende-historia-del-arte',
     getParentRoute: () => ProyectosRoute,
   } as any)
+const ProyectosAlbarizoRoute = ProyectosAlbarizoRouteImport.update({
+  id: '/albarizo',
+  path: '/albarizo',
+  getParentRoute: () => ProyectosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-mi': typeof SobreMiRoute
+  '/proyectos/albarizo': typeof ProyectosAlbarizoRoute
   '/proyectos/aprende-historia-del-arte': typeof ProyectosAprendeHistoriaDelArteRoute
   '/proyectos/blind-words': typeof ProyectosBlindWordsRoute
   '/proyectos/blind-words-citizen': typeof ProyectosBlindWordsCitizenRoute
@@ -226,6 +233,7 @@ export interface FileRoutesByTo {
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-mi': typeof SobreMiRoute
+  '/proyectos/albarizo': typeof ProyectosAlbarizoRoute
   '/proyectos/aprende-historia-del-arte': typeof ProyectosAprendeHistoriaDelArteRoute
   '/proyectos/blind-words': typeof ProyectosBlindWordsRoute
   '/proyectos/blind-words-citizen': typeof ProyectosBlindWordsCitizenRoute
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/servicios': typeof ServiciosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-mi': typeof SobreMiRoute
+  '/proyectos/albarizo': typeof ProyectosAlbarizoRoute
   '/proyectos/aprende-historia-del-arte': typeof ProyectosAprendeHistoriaDelArteRoute
   '/proyectos/blind-words': typeof ProyectosBlindWordsRoute
   '/proyectos/blind-words-citizen': typeof ProyectosBlindWordsCitizenRoute
@@ -287,6 +296,7 @@ export interface FileRouteTypes {
     | '/servicios'
     | '/sitemap.xml'
     | '/sobre-mi'
+    | '/proyectos/albarizo'
     | '/proyectos/aprende-historia-del-arte'
     | '/proyectos/blind-words'
     | '/proyectos/blind-words-citizen'
@@ -314,6 +324,7 @@ export interface FileRouteTypes {
     | '/servicios'
     | '/sitemap.xml'
     | '/sobre-mi'
+    | '/proyectos/albarizo'
     | '/proyectos/aprende-historia-del-arte'
     | '/proyectos/blind-words'
     | '/proyectos/blind-words-citizen'
@@ -343,6 +354,7 @@ export interface FileRouteTypes {
     | '/servicios'
     | '/sitemap.xml'
     | '/sobre-mi'
+    | '/proyectos/albarizo'
     | '/proyectos/aprende-historia-del-arte'
     | '/proyectos/blind-words'
     | '/proyectos/blind-words-citizen'
@@ -566,10 +578,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosAprendeHistoriaDelArteRouteImport
       parentRoute: typeof ProyectosRoute
     }
+    '/proyectos/albarizo': {
+      id: '/proyectos/albarizo'
+      path: '/albarizo'
+      fullPath: '/proyectos/albarizo'
+      preLoaderRoute: typeof ProyectosAlbarizoRouteImport
+      parentRoute: typeof ProyectosRoute
+    }
   }
 }
 
 interface ProyectosRouteChildren {
+  ProyectosAlbarizoRoute: typeof ProyectosAlbarizoRoute
   ProyectosAprendeHistoriaDelArteRoute: typeof ProyectosAprendeHistoriaDelArteRoute
   ProyectosBlindWordsRoute: typeof ProyectosBlindWordsRoute
   ProyectosBlindWordsCitizenRoute: typeof ProyectosBlindWordsCitizenRoute
@@ -579,6 +599,7 @@ interface ProyectosRouteChildren {
 }
 
 const ProyectosRouteChildren: ProyectosRouteChildren = {
+  ProyectosAlbarizoRoute: ProyectosAlbarizoRoute,
   ProyectosAprendeHistoriaDelArteRoute: ProyectosAprendeHistoriaDelArteRoute,
   ProyectosBlindWordsRoute: ProyectosBlindWordsRoute,
   ProyectosBlindWordsCitizenRoute: ProyectosBlindWordsCitizenRoute,
