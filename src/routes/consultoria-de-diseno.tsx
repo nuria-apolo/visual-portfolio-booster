@@ -3,7 +3,10 @@ import affinityBadge from "@/assets/affinity-badge.png";
 import designConsultingHero from "@/assets/consultoria-diseno-equipo-apolo.webp";
 import figmaBadge from "@/assets/figma-badge.png";
 import framerBadge from "@/assets/framer-badge.png";
-import { ServiceRelatedArticles } from "@/components/ServiceRelatedArticles";
+import { PostGrid } from "@/components/PostGrid";
+import { articles } from "@/data/articles";
+import karma from "@/assets/karma-home.jpg";
+import aprende from "@/assets/aprende-historia-arte-mockup-home.webp";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 
@@ -14,6 +17,15 @@ const DESCRIPTION =
   "Consultoría de diseño de producto y marca para empresas y equipos: auditoría, sistemas de diseño y dirección visual. Núria López, Srta Serifa, Head of Design en Apolo.";
 const IMAGE_ALT =
   "Profesionales trabajando frente a un mural de referencias y piezas de identidad visual en un estudio de diseño";
+
+const relatedArticles = articles.filter(({ slug }) =>
+  [
+    "del-brand-system-al-design-system",
+    "una-interfaz-tambien-es-branding",
+    "disenar-sistemas-no-pantallas",
+    "branding-y-producto-deberian-hablar-mas",
+  ].includes(slug),
+);
 
 const INCLUDES = [
   [
@@ -285,7 +297,7 @@ function DesignConsultingLanding() {
         <section className="service-proof" aria-labelledby="design-consulting-proof-title">
           <p className="editorial-kicker">Experiencia relacionada</p>
           <h2 id="design-consulting-proof-title">
-            Dirigir diseño también es construir el contexto para que las decisiones ocurran.
+            Cómo se traduce una decisión de diseño en el producto
           </h2>
           <p>
             Como Head of Design en{" "}
@@ -293,13 +305,25 @@ function DesignConsultingLanding() {
               Apolo, Propulsora de Marcas ↗
             </a>
             , conecto estrategia, identidad, experiencia y tecnología para que los equipos puedan
-            avanzar con una misma dirección. Esa mirada también está presente en proyectos como{" "}
-            <a href="/proyectos/karma-financiero">Karma Financiero</a> y{" "}
-            <a href="/proyectos/aprende-historia-del-arte">Aprende Historia del Arte</a>. Si el reto
+            avanzar con una misma dirección. Si el reto
             parte de la marca o del producto, también puede continuar en{" "}
             <a href="/branding-estrategico">branding estratégico</a> o{" "}
             <a href="/desarrollo-web-empresas">desarrollo web</a>.
           </p>
+          <div className="col-span-full grid gap-5 sm:grid-cols-2">
+            <a href="/proyectos/karma-financiero">
+              <img src={karma} alt="La app de Karma Financiero en un móvil" loading="lazy"
+                className="mb-4 aspect-[5/4] w-full rounded-2xl object-cover" />
+              <h3>Karma Financiero ↗</h3>
+              <p>Cómo mostrar qué parte del sueldo dedica cada persona a los gastos compartidos.</p>
+            </a>
+            <a href="/proyectos/aprende-historia-del-arte">
+              <img src={aprende} alt="Buscador de Aprende Historia del Arte en una tableta" loading="lazy"
+                className="mb-4 aspect-[5/4] w-full rounded-2xl object-cover" />
+              <h3>Aprende Historia del Arte ↗</h3>
+              <p>Cómo organizar obras, artistas y épocas para que la búsqueda empiece con una pregunta.</p>
+            </a>
+          </div>
         </section>
 
         <section className="service-faq" aria-labelledby="design-consulting-faq-title">
@@ -334,15 +358,13 @@ function DesignConsultingLanding() {
           </a>
         </section>
 
-        <ServiceRelatedArticles
-          id="design-consulting-related-articles"
-          heading="Lecturas para convertir decisiones en sistemas."
-          slugs={[
-            "del-brand-system-al-design-system",
-            "una-interfaz-tambien-es-branding",
-            "disenar-sistemas-no-pantallas",
-          ]}
-        />
+        <section className="service-related-articles" aria-labelledby="design-consulting-related-title">
+          <header className="service-related-heading mb-8">
+            <p className="editorial-kicker">Artículos relacionados</p>
+            <h2 id="design-consulting-related-title">Lecturas para convertir decisiones en sistemas.</h2>
+          </header>
+          <PostGrid selection={relatedArticles} topic="" />
+        </section>
       </main>
       <SiteFooter variant="floating" />
     </div>
