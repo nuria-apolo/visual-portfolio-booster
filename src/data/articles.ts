@@ -827,7 +827,7 @@ export const articles: Article[] = [
         heading: "Diseñar para lo que todavía no existe",
         paragraphs: [
           "La prueba de un sistema no es cuánto se parece la primera pantalla al prototipo. Es qué ocurre cuando llega la siguiente funcionalidad. Si el equipo puede ampliarlo sin romperlo, el diseño está haciendo su trabajo.",
-          "Diseñar sistemas es aceptar que el producto seguirá cambiando. El objetivo no es anticiparlo todo, sino crear una base que pueda aprender, adaptarse y seguir siendo reconocible. Cuando el reto afecta a varias áreas, la [consultoría de diseño](/consultoria-de-diseno) ayuda a convertir esas reglas en una forma de trabajo.",
+          "Diseñar sistemas es aceptar que el producto seguirá cambiando. El objetivo no es anticiparlo todo, sino crear una base que pueda aprender, adaptarse y seguir siendo reconocible.",
         ],
       },
     ],

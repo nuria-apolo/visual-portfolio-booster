@@ -9,28 +9,47 @@ import { absoluteAssetUrl } from "@/lib/seo";
 
 const BASE_URL = "https://srtaserifa.es";
 const PATH = "/consultoria-de-diseno";
-const TITLE = "Consultoría de diseño de producto digital | Srta Serifa";
+const TITLE = "Consultoría de diseño para empresas y equipos | Srta Serifa";
 const DESCRIPTION =
-  "Consultoría de diseño para equipos y empresas que necesitan ordenar prioridades, mejorar procesos y convertir estrategia en productos digitales claros y coherentes.";
+  "Consultoría de diseño de producto y marca para empresas y equipos: auditoría, sistemas de diseño y dirección visual. Núria López, Srta Serifa, Head of Design en Apolo.";
 const IMAGE_ALT =
   "Profesionales trabajando frente a un mural de referencias y piezas de identidad visual en un estudio de diseño";
 
+const INCLUDES = [
+  [
+    "Auditoría de producto y marca",
+    "Recorro el producto como lo haría alguien que llega por primera vez. Comparo lo que promete la marca con lo que ocurre al registrarse, comprar o pedir ayuda. Te entrego ejemplos de los problemas que encuentro y una propuesta de prioridades.",
+  ],
+  [
+    "Sistema de diseño",
+    "Reviso qué componentes se repiten y dónde se comportan de forma distinta. Acordamos con diseño y desarrollo qué variantes conservar y documentamos cuándo usar cada una, también en estados de carga y error.",
+  ],
+  [
+    "Dirección visual",
+    "Pruebo la tipografía, el color y la composición en piezas reales de la marca. Así podemos decidir, por ejemplo, qué debe mantenerse al pasar de una campaña a una pantalla de la aplicación.",
+  ],
+  [
+    "Acompañamiento a equipos",
+    "Revisamos juntos propuestas en curso. Acordamos quién toma cada decisión y qué preguntas conviene hacerse antes de publicar. El equipo se queda con una guía de revisión para la siguiente entrega.",
+  ],
+] as const;
+
 const FAQS = [
   [
-    "¿Qué incluye una consultoría de diseño?",
-    "Depende del punto de partida, pero suele combinar una lectura del contexto, una auditoría de producto o de procesos, priorización de decisiones, recomendaciones accionables y una hoja de ruta para que el equipo pueda avanzar con criterio compartido.",
+    "¿Para quién es la consultoría de diseño?",
+    "Para empresas y equipos de producto, diseño o marketing que necesitan decidir qué mejorar primero. Puede ser útil si cada equipo aplica la marca de forma distinta o si una tarea que parecía sencilla genera consultas frecuentes de los usuarios.",
   ],
   [
-    "¿En qué se diferencia de incorporar a una persona in-house?",
-    "Una dirección externa aporta perspectiva, foco en un objetivo concreto y experiencia acumulada en distintos contextos. Puede acompañar a un equipo interno sin sustituirlo: ayuda a ordenar el trabajo, desbloquear decisiones y dejar herramientas que sigan siendo útiles después.",
+    "¿Cómo empieza la consultoría?",
+    "En la primera conversación te pido un ejemplo concreto de lo que os cuesta resolver. Revisamos qué habéis probado y quién participa en la decisión. Con ese contexto preparo una propuesta con el alcance, los entregables y el presupuesto.",
   ],
   [
-    "¿Para qué equipos tiene sentido?",
-    "Para equipos de producto, marketing o marca que están creciendo, tienen demasiadas decisiones abiertas o necesitan conectar la estrategia con lo que se diseña y construye cada día. También funciona como apoyo puntual antes de una etapa de cambio o lanzamiento.",
+    "¿Cuánto dura una consultoría de diseño?",
+    "Depende de lo que queráis resolver. Una auditoría puntual termina con la revisión de los hallazgos y las prioridades. Si queréis probar los cambios en el producto, planificamos también sesiones de seguimiento. Antes de empezar acordamos el calendario y la fecha de entrega.",
   ],
   [
-    "¿Cuál es el coste de una consultoría de diseño?",
-    "El alcance se define según el reto, el número de personas implicadas y el acompañamiento necesario. Una primera conversación permite acotar el problema y proponer una forma de trabajo y presupuesto proporcionados al momento del equipo.",
+    "¿Podemos trabajar en remoto?",
+    "Sí. Podemos hacer las sesiones por videollamada y revisar los diseños en archivos compartidos. Dejo las decisiones por escrito para que quienes no hayan podido asistir también puedan consultarlas y aportar comentarios.",
   ],
 ] as const;
 
@@ -76,7 +95,7 @@ export const Route = createFileRoute("/consultoria-de-diseno")({
           name: "Consultoría de diseño",
           description: DESCRIPTION,
           serviceType:
-            "Consultoría de diseño, dirección de diseño y estrategia de producto digital",
+            "Consultoría de diseño de producto y marca",
           provider: { "@id": BASE_URL + "/sobre-mi#nuria-lopez" },
           areaServed: "España",
           url: BASE_URL + PATH,
@@ -181,6 +200,21 @@ function DesignConsultingLanding() {
             trabajo, conectar las decisiones con la estrategia y convertir la complejidad en una
             forma de avanzar más clara.
           </p>
+        </section>
+
+        <section className="service-section" aria-labelledby="design-consulting-includes">
+          <div className="service-section-heading">
+            <h2 id="design-consulting-includes">Qué incluye</h2>
+          </div>
+          <div className="service-card-grid">
+            {INCLUDES.map(([title, description], index) => (
+              <article className="service-card" key={title}>
+                <span>0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="service-tools" aria-labelledby="design-consulting-tools-title">

@@ -174,6 +174,10 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+      if (url.pathname.replace(/\/$/, "") === "/consultoria-de-diseno-para-empresas-y-profesionales") {
+        url.pathname = "/consultoria-de-diseno";
+        return withSecurityHeaders(request, Response.redirect(url.href, 301));
+      }
       const agentDocument = getAgentDocument(url.pathname);
       const isPageRequest = request.method === "GET" || request.method === "HEAD";
       if (isPageRequest && url.pathname === "/srtaserifa.md") {

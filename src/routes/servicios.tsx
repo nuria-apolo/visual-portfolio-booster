@@ -66,10 +66,10 @@ const serviceAreas = [
     label: "Dirección",
     color: "#f4b5dc",
     title: "Dar contexto y criterio a las decisiones.",
-    description:
-      "Dirección de diseño externa para ordenar prioridades, procesos y conversaciones de equipo.",
+    afterLink: "os ayuda a decidir qué mejorar primero en la marca y el producto.",
+    description: "Si tu equipo necesita ordenar prioridades, la ",
     href: "/consultoria-de-diseno",
-    linkLabel: "Ver consultoría de diseño",
+    linkLabel: "consultoría de diseño",
   },
   {
     label: "Identidad",
@@ -158,16 +158,38 @@ function ServicesPage() {
             </h2>
           </div>
           <div className="services-area-grid">
-            {serviceAreas.map((service) => (
-              <a className="services-area-card" href={service.href} key={service.label}>
-                <span className="services-area-pill" style={{ backgroundColor: service.color }}>
-                  {service.label}
-                </span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <span className="services-area-link">{service.linkLabel} ↗</span>
-              </a>
-            ))}
+            {serviceAreas.map((service) => {
+              const heading = (
+                <>
+                  <span className="services-area-pill" style={{ backgroundColor: service.color }}>
+                    {service.label}
+                  </span>
+                  <h3>{service.title}</h3>
+                </>
+              );
+              if ("afterLink" in service) {
+                return (
+                  <article className="services-area-card relative" key={service.label}>
+                    {heading}
+                    <p>
+                      {service.description}
+                      <a className="font-semibold after:absolute after:inset-0" href={service.href}>
+                        {service.linkLabel}
+                      </a>{" "}
+                      {service.afterLink}
+                    </p>
+                    <span className="services-area-link" aria-hidden="true">Ver servicio ↗</span>
+                  </article>
+                );
+              }
+              return (
+                <a className="services-area-card" href={service.href} key={service.label}>
+                  {heading}
+                  <p>{service.description}</p>
+                  <span className="services-area-link">{service.linkLabel} ↗</span>
+                </a>
+              );
+            })}
           </div>
           <p className="services-index-reading">
             Si antes de definir entregables necesitas ordenar la dirección, puedes empezar por cómo
