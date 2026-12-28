@@ -80,8 +80,9 @@ const archiveProjects: ArchiveProject[] = [
     type: "Branding",
     year: "2020",
     image: extravagantBranding,
+    href: "/proyectos/extravagant",
     alt: "Identidad de Extravagant sobre una fotografía de cinco mujeres",
-    areas: ["Branding"],
+    areas: ["Branding", "Packaging", "Editorial", "Digital"],
   },
   {
     title: "Dioína type",
