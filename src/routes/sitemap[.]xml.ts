@@ -34,7 +34,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           },
           {
             path: "/proyectos/cuerpos-que-se-miran",
-            lastmod: "2026-09-15",
+            lastmod: "2026-12-28",
             changefreq: "monthly",
             priority: "0.7",
           },

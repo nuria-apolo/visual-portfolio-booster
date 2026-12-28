@@ -3,7 +3,6 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
-  useRouter,
   useRouterState,
   HeadContent,
   Scripts,
@@ -32,9 +31,20 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error }: { error: Error; reset: () => void }) {
   console.error(error);
-  const router = useRouter();
+  // An open tab can still request chunks removed by a newer deployment.
+  useEffect(() => {
+    if (!/failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|unable to preload css/i.test(error?.message ?? "")) return;
+    try {
+      const key = "chunk-retry:" + location.pathname;
+      if (Date.now() - Number(sessionStorage.getItem(key)) < 60000) return;
+      sessionStorage.setItem(key, String(Date.now()));
+      location.reload();
+    } catch {
+      // Keep manual retry available if storage is disabled.
+    }
+  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -47,10 +57,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
+            onClick={() => window.location.reload()}
             className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Try again
@@ -208,7 +215,7 @@ function RootComponent() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
   const isProject = /^\/proyectos\/[^/]+/.test(pathname) &&
-    !["/proyectos/albarizo", "/proyectos/karma-financiero", "/proyectos/aprende-historia-del-arte", "/proyectos/blind-words"].includes(pathname);
+    !["/proyectos/cuerpos-que-se-miran", "/proyectos/albarizo", "/proyectos/karma-financiero", "/proyectos/aprende-historia-del-arte", "/proyectos/blind-words"].includes(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>

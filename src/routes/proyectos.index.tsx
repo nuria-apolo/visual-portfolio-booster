@@ -15,10 +15,10 @@ import porvera54 from "@/assets/porvera-54-editorial-2018.png";
 import pasenYPiquen from "@/assets/pasen-y-piquen-identidad-web-2025.png";
 import projecty from "@/assets/projecty-identidad-naming-2018.png";
 import daysOfType from "@/assets/36-days-of-type-ilustracion-2015.png";
+import cuerpos from "@/assets/cuerpos-que-se-miran/archivo.webp";
 import albarizo from "@/assets/albarizo/lunas.png";
 import bocapalo from "@/assets/bocapalo-identidad-2016.png";
 import yorokobuBlindWords from "@/assets/yorokobu-blind-words-portada-2019.jpg";
-import davidGrabe from "@/assets/david-grabe-portada-2020.png";
 import { personalProjects } from "@/data/featured-projects";
 
 import { SiteFooter } from "@/components/SiteFooter";
@@ -182,12 +182,13 @@ const archiveProjects: ArchiveProject[] = [
     areas: ["Editorial", "Tipografía"],
   },
   {
-    title: "David Grabe",
-    type: "Portada",
-    year: "2020",
-    image: davidGrabe,
-    alt: "Diseño de portada y disco de David Grabe sobre fondo negro",
-    areas: ["Editorial"],
+    title: "Cuerpos que [se] miran",
+    href: "/proyectos/cuerpos-que-se-miran",
+    type: "Identidad expositiva",
+    year: "2017",
+    image: cuerpos,
+    alt: "Tríptico de la exposición con el título compuesto en Blind Words",
+    areas: ["Identidad", "Tipografía", "Editorial"],
   },
 ];
 
