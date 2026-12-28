@@ -3,7 +3,8 @@ import { ArchiveGallery } from "@/components/ArchiveGallery";
 import { CaseCover } from "@/components/CaseStory";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
-import cover from "@/assets/divina-comedia/1.webp";
+import cover from "@/assets/divina-comedia/infierno.webp";
+import original from "@/assets/divina-comedia/1.webp";
 import fork from "@/assets/divina-comedia/2.webp";
 import paradise from "@/assets/divina-comedia/3.webp";
 import sky from "@/assets/divina-comedia/4.webp";
@@ -45,6 +46,7 @@ const chapters = [
     title: "Infierno",
     text: "¿Dónde esconder un tridente? En el mango de un paraguas. Al seguir los pliegues de la tela hacia abajo, la mirada acaba en las tres puntas de un tenedor.",
     photos: [
+      { src: original, alt: "Cubierta original de Infierno con el título en rojo y el sello de Alianza Editorial" },
       { src: fork, alt: "Detalle del tenedor junto al título Infierno en rojo" },
       { src: symbols, alt: "Tres símbolos en negro sobre blanco, una nube, un tridente y una hostia con las letras JHS" },
     ],

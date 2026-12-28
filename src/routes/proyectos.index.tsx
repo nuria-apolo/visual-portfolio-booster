@@ -18,7 +18,7 @@ import daysOfType from "@/assets/36-days-of-type-ilustracion-2015.png";
 import cuerpos from "@/assets/cuerpos-que-se-miran/archivo.webp";
 import albarizo from "@/assets/albarizo/lunas.png";
 import bocapalo from "@/assets/bocapalo-identidad-2016.png";
-import infierno from "@/assets/divina-comedia/1.webp";
+import infierno from "@/assets/divina-comedia/infierno.webp";
 import { personalProjects } from "@/data/featured-projects";
 
 import { SiteFooter } from "@/components/SiteFooter";
@@ -178,7 +178,7 @@ const archiveProjects: ArchiveProject[] = [
     href: "/proyectos/divina-comedia",
     type: "Diseño de cubiertas",
     image: infierno,
-    alt: "Cubierta de Infierno con un paraguas cerrado que termina en tridente",
+    alt: "Paraguas cerrado con un tenedor a modo de tridente",
     areas: ["Editorial", "Tipografía"],
   },
   {
