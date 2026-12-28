@@ -352,8 +352,8 @@ function ProjectsPage() {
             <div className="projects-archive-grid" id="projects-archive-grid" aria-live="polite">
               {visibleArchiveProjects.map((project) => (
                 <article className="projects-archive-card relative" key={`${project.title}-${project.year}`}>
-                  <div className="projects-archive-media">
-                    <img src={project.image} alt={project.alt} loading="lazy" style={project.contain ? { objectFit: "contain", background: "white", padding: "6%" } : undefined} />
+                  <div className="projects-archive-media" data-contained={project.contain}>
+                    <img src={project.image} alt={project.alt} loading="lazy" />
                   </div>
                   <div className="projects-archive-copy">
                     <p className="project-eyebrow">

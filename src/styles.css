@@ -4803,7 +4803,23 @@ body:has(.construction-page) {
   transition: transform 700ms var(--ease-out-expo);
 }
 
-.projects-archive-media:hover img {
+.projects-archive-media[data-contained] {
+  background: #f5f4f2;
+  isolation: isolate;
+  transition: box-shadow 300ms ease;
+}
+
+.projects-archive-media[data-contained] img {
+  object-fit: contain;
+  padding: 6%;
+  mix-blend-mode: multiply;
+}
+
+.projects-archive-card:is(:hover, :focus-within) .projects-archive-media[data-contained] {
+  box-shadow: 0 8px 22px rgb(34 29 24 / 9%);
+}
+
+.projects-archive-card:is(:hover, :focus-within) .projects-archive-media img {
   transform: scale(1.035);
 }
 
