@@ -23,7 +23,7 @@ import blind3dInstallation from "@/assets/blind-words-case/blind-3d-installation
 import blindOnceKioskConcept from "@/assets/blind-words-case/blind-once-kiosk-concept.jpg";
 import citizenCampaign from "@/assets/blind-citizen-campaign.png";
 import cuerposHero from "@/assets/cuerpos-que-se-miran/cuerpos-hero.gif";
-import { CaseOverview, Decision, Shot } from "./CaseStory";
+import { CaseReader, CaseCover, CaseOverview, Decision, Shot } from "./CaseStory";
 import { SiteFooter } from "./SiteFooter";
 const projectCredits = [
   ["Proyecto", "Trabajo Final de Estudios · 2016"],
@@ -101,52 +101,26 @@ export function BlindWordsCaseStudy() {
   return (
     <>
       <main className="ks-story ks-blind">
-        <section id="intro" className="ks-panel ks-intro">
-          <h1>Blind Words</h1>
-          <p>
-            ¿Puede una misma pieza leerse <mark>con los ojos y con las manos</mark>? En mi trabajo
-            final en la Escuela de Arte de Jerez exploré cómo hacer convivir las letras del alfabeto
-            latino y los puntos del braille.
-          </p>
-          <div className="ks-facts">
-            <dl>
-              <div>
-                <dt>Mi papel</dt>
-                <dd>Diseño e investigación</dd>
-              </div>
-              <div>
-                <dt>Responsabilidades</dt>
-                <dd>Diseño inclusivo, tipográfico y editorial</dd>
-              </div>
-              <div>
-                <dt>Formato</dt>
-                <dd>Libro y tipos en relieve</dd>
-              </div>
-              <div>
-                <dt>Estado</dt>
-                <dd>Finalizado</dd>
-              </div>
-              <div>
-                <dt>Año</dt>
-                <dd>2016</dd>
-              </div>
-            </dl>
-            <a href="#producto">Ver el libro ↓</a>
-          </div>
-        </section>
+        <CaseCover
+          title="Blind Words"
+          image={blind01}
+          alt="Letras en relieve en la cubierta de Blind Words"
+          summary="¿Puede una misma página leerse con los ojos y con las manos? En mi proyecto final en la Escuela de Arte de Jerez exploré cómo hacer convivir el alfabeto latino y los puntos del braille en un libro en relieve."
+          facts={[
+            ["Año y estado", "2016 · Finalizado"],
+            ["Mi rol", "Diseño e investigación"],
+            ["Alcance", "Tipografía, accesibilidad y diseño editorial"],
+          ]}
+          action={["Ver el libro ↓", "#producto"]}
+        />
+        <CaseReader chapters={[["contexto","Contexto"],["problema","Problema"],["busqueda","Investigación"],["ideacion","Concepto"],["diseno","Tipografía"],["producto","El libro"],["mas-alla","Aplicaciones"],["blind-awards-title","Premios"],["aportacion","Aprendizajes"]]}>
         <CaseOverview points={[
           { label: "El problema", text: "¿Cómo compartir una página entre quien reconoce el contorno de una letra y quien lee una secuencia de puntos con los dedos?", target: "contexto" },
           { label: "Mi decisión", text: "Usé las seis posiciones de la celda braille como retícula para dibujar las letras latinas. Los puntos conservan su lugar.", target: "ideacion" },
           { label: "El resultado", text: "Llevé el alfabeto Blind Type a un libro en relieve. Su uso en señalización queda pendiente de pruebas con personas que leen braille.", target: "producto" },
         ]} />
         <BrailleExample />
-        <div className="ks-pair">
-          <Shot
-            src={blind01}
-            caption="La cubierta de Blind Words convierte el título en un objeto en relieve."
-          />
-          <Shot src={blind15} caption="Lectura táctil de una página del espécimen." />
-        </div>
+        <Shot src={blind15} caption="Lectura táctil de una página del espécimen." />
         <Decision id="contexto" label="Contexto" title="Dos maneras de recorrer el papel">
           Al diseñar una página suelo pensar en cómo la mirada salta entre las palabras. Aquí tuve
           que preguntarme qué ocurre cuando la lectura avanza bajo la yema de un dedo y cada cambio
@@ -372,6 +346,7 @@ export function BlindWordsCaseStudy() {
             dando por supuestas.
           </p>
         </section>
+        </CaseReader>
         <nav className="ks-panel ks-next" aria-label="Más proyectos">
           <a href="/proyectos">← Proyectos</a>
           <a href="/proyectos/karma-financiero">Karma Financiero →</a>

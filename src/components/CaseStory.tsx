@@ -1,3 +1,5 @@
+import { CalendarDays, UserRound, Layers, ArrowUpRight } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import "./case-story.css";
 export function Shot({ src, caption }: { src: string; caption: string }) {
   return (
@@ -42,5 +44,72 @@ export function CaseOverview({ points }: { points: [CasePoint, CasePoint, CasePo
         </a>
       ))}
     </nav>
+  );
+}
+
+type CoverProps = {
+  title: string;
+  image: string;
+  alt: string;
+  summary: string;
+  facts: [string, string][];
+  action: [string, string];
+};
+
+const icons = [CalendarDays, UserRound, Layers, ArrowUpRight];
+
+export function CaseCover({ title, image, alt, summary, facts, action }: CoverProps) {
+  return (
+    <header className="story-cover" id="intro">
+      <img src={image} alt={alt} fetchPriority="high" />
+      <div className="ks-panel story-lead">
+        <a href="/proyectos">← Proyectos</a>
+        <h1>{title}</h1>
+        <p>{summary}</p>
+      </div>
+      <dl>
+        {[...facts, action].map(([label, value], i) => {
+          const Icon = icons[i];
+          return (
+            <div className="ks-panel" key={label}>
+              <dt><Icon size={20} strokeWidth={1.5} aria-hidden="true" />{i === 3 ? "Explorar" : label}</dt>
+              <dd>{i === 3 ? <a href={value}>{label}</a> : value}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </header>
+  );
+}
+
+export function CaseReader({ chapters, children }: { chapters: string[][]; children: ReactNode }) {
+  const [active, setActive] = useState("resumen");
+  const links = [["resumen", "Resumen"], ...chapters];
+  useEffect(() => {
+    const sections = chapters.map(([id]) => document.getElementById(id));
+    const update = () => {
+      let current = "resumen";
+      for (const section of sections) {
+        if (section && section.getBoundingClientRect().top <= Math.max(130, innerHeight * .3)) current = section.id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [chapters]);
+  return (
+    <div className="story-reader">
+      <nav aria-label="Índice del caso">
+        {links.map(([id, label]) => (
+          <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined}>{label}</a>
+        ))}
+      </nav>
+      <div className="story-content" id="resumen">{children}</div>
+    </div>
   );
 }

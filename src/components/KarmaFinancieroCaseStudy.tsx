@@ -4,14 +4,13 @@ import karmaProductInUse from "@/assets/karma-product-in-use-v2.webp";
 import { SiteFooter } from "@/components/SiteFooter";
 import karmaDetailSubscriptions from "@/assets/karma-detail-subscriptions.jpg";
 import karmaDetailBalance from "@/assets/karma-detail-balance.jpg";
-import icon from "@/assets/karma.svg";
 import karmaBusinessBlueprint from "@/assets/karma-business-blueprint.jpg";
 import karmaUserJourney from "@/assets/karma-user-journey.jpg";
 import karmaIdeationDashboard from "@/assets/karma-ideation-dashboard.png";
 import karmaInformationArchitecture from "@/assets/karma-information-architecture.png";
 import karmaPersonalSharedAccounts from "@/assets/karma-personal-shared-accounts.jpg";
 import karmaSpaceArchitecture from "@/assets/karma-space-architecture.jpg";
-import { CaseOverview, Shot, Decision } from "./CaseStory";
+import { CaseReader, CaseCover, CaseOverview, Shot, Decision } from "./CaseStory";
 
 import "./karma-product.css";
 
@@ -86,58 +85,24 @@ export function KarmaFinancieroCaseStudy() {
   return (
     <>
       <main className="ks-story kp">
-        <header id="intro" className="ks-panel kp-hero">
-          <div>
-            <div className="kp-label">
-              <img src={icon} alt="" /> <a href="/proyectos">Proyectos</a> / Karma Financiero
-            </div>
-            <h1>¿Qué parte de los gastos asume cada uno en la pareja?</h1>
-            <p>
-              Diseñé Karma Financiero, una app para parejas que quieren ver cuánto aporta cada
-              persona a la vida en común y decidir juntas cómo repartir los gastos.
-            </p>
-            <a
-              className="kp-link"
-              href="https://app.karmafinanciero.com/demo"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Probar la demo ↗
-            </a>
-          </div>
-          <img
-            className="kp-cover"
-            src={karmaProductInUse}
-            alt="Resumen de gastos de Karma en un móvil. Simulación creada con IA con datos de ejemplo."
-          />
-          <dl>
-            {[
-              ["Mi rol", "Product Designer"],
-              ["Alcance", "Investigación UX, interfaz e identidad visual"],
-              ["Plataforma", "Web"],
-              ["Estado", "En desarrollo · 2026"],
-            ].map(([key, value]) => (
-              <div key={key}>
-                <dt className="kp-label">{key}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </header>
+        <CaseCover
+          title="Karma Financiero"
+          image={karmaProductInUse}
+          alt="Balance de la pareja en el móvil. Simulación con datos de ejemplo."
+          summary="Pagar la mitad de la compra no supone el mismo esfuerzo para dos personas con sueldos distintos. Diseñé una app para que cada pareja pueda ver qué parte de sus ingresos dedica a los gastos comunes y ajustar el reparto."
+          facts={[
+            ["Año y estado", "2026 · En desarrollo"],
+            ["Mi rol", "Product Designer"],
+            ["Alcance", "Investigación UX, interfaz e identidad visual"],
+          ]}
+          action={["Probar la demo ↗", "https://app.karmafinanciero.com/demo"]}
+        />
+        <CaseReader chapters={chapters}>
         <CaseOverview points={[
           { label: "El problema", text: "Pagar 60 € cada uno puede parecer justo. Con sueldos de 1.800 € y 1.200 €, esos 60 € pesan un 3,3 % en un sueldo y un 5 % en el otro.", target: "contexto" },
           { label: "Mi decisión", text: "Separé quién adelanta el dinero de cuánto le corresponde a cada persona. La pareja puede cambiar el reparto sin cambiar quién pagó.", target: "reparto" },
           { label: "Qué quiero comprobar", text: "¿Pueden los dos mirar el mismo balance y explicar, por separado, cuánto les toca y qué queda por devolver?", target: "aportacion" },
         ]} />
-        <div className="kp-body">
-          <nav aria-label="Índice del caso" className="kp-index">
-            {chapters.map(([id, name], i) => (
-              <a key={id} href={"#" + id}>
-                <span>0{i + 1}</span> {name}
-              </a>
-            ))}
-          </nav>
-          <div className="kp-content">
             <Decision
               id="contexto"
               label="01 / El problema"
@@ -275,8 +240,7 @@ export function KarmaFinancieroCaseStudy() {
                 Visitar la web ↗
               </a>
             </section>
-          </div>
-        </div>
+        </CaseReader>
         <nav className="ks-panel ks-next" aria-label="Más proyectos">
           <a href="/proyectos">← Proyectos</a>
           <a href="/proyectos/aprende-historia-del-arte">Aprende Historia del Arte →</a>

@@ -6,7 +6,7 @@ import {
   AprendeArteSearchResults,
   AprendeArteTools,
 } from "@/components/AprendeArteCaseDetails";
-import { CaseOverview, Decision, Shot } from "@/components/CaseStory";
+import { CaseReader, CaseCover, CaseOverview, Decision, Shot } from "@/components/CaseStory";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useState } from "react";
 import mockup from "@/assets/aprende-historia-arte-mockup-home.webp";
@@ -90,54 +90,31 @@ function AprendeHistoriaDelArtePage() {
   return (
     <>
       <main className="ks-story ks-art">
-        <section className="ks-panel ks-intro" id="intro">
-          <h1>Aprende Historia del Arte</h1>
-          <p>
-            Puedes reconocer <mark>Las Meninas</mark> y no saber situarlas en el tiempo.
-            Diseñé una plataforma gratuita para pasar de una imagen conocida a las obras,
-            artistas y acontecimientos de su época.
-          </p>
-          <div className="ks-facts">
-            <dl>
-              <div>
-                <dt>Mi papel</dt>
-                <dd>Diseñadora UX</dd>
-              </div>
-              <div>
-                <dt>Responsabilidades</dt>
-                <dd>Arquitectura de información, interfaz y contenidos</dd>
-              </div>
-              <div>
-                <dt>Plataforma</dt>
-                <dd>Web</dd>
-              </div>
-              <div>
-                <dt>Estado</dt>
-                <dd>Activo</dd>
-              </div>
-              <div>
-                <dt>Año</dt>
-                <dd>2026</dd>
-              </div>
-            </dl>
-            <a href="https://aprendehistoriadelarte.es/">Visitar la web ↗</a>
-          </div>
-        </section>
+        <CaseCover
+          title="Aprende Historia del Arte"
+          image={mockup}
+          alt="La portada de Aprende Historia del Arte en una tableta"
+          summary="Puedes reconocer Las Meninas y no saber situarlas en el tiempo. Diseñé una plataforma gratuita para pasar de una imagen conocida a las obras, artistas y acontecimientos de su época."
+          facts={[
+            ["Año y estado", "2026 · Activo"],
+            ["Mi rol", "Diseñadora UX"],
+            ["Alcance", "Arquitectura de información, interfaz y contenidos"],
+          ]}
+          action={["Visitar la web ↗", "https://aprendehistoriadelarte.es/"]}
+        />
+        <CaseReader chapters={[["contexto","Contexto"],["problema","Problema"],["busqueda","Arquitectura"],["ideacion","Recorrido"],["diseno","Producto"],["codex","Desarrollo"],["visibilidad","Visibilidad"],["aportacion","Aprendizajes"]]}>
         <CaseOverview points={[
           { label: "El problema", text: "Quien reconoce Las Meninas quizá no sepa buscar «Barroco». Un temario por épocas le exige conocer la respuesta antes de empezar.", target: "contexto" },
           { label: "Mi decisión", text: "Conecté el índice visual con la cronología y las lecciones. Así se puede empezar por el cuadro y llegar a su época, o hacer el camino inverso.", target: "ideacion" },
           { label: "Visibilidad en Google", text: "La web pasó de 14 a 363 clics en dos periodos de 28 días. Es una medida de cómo llega la gente, no de cuánto aprende.", target: "visibilidad" },
         ]} />
         <SearchComparison />
-        <div className="ks-pair">
-          <Shot src={mockup} caption="La portada invita a empezar con una pregunta propia." />
-          <AprendeArteCapture
+        <AprendeArteCapture
             name="portada"
             alt="Portada de Aprende Historia del Arte, con un campo de consulta y cuatro preguntas sugeridas"
             caption="Portada · Preguntar o empezar a explorar"
             path="/"
           />
-        </div>
         <Decision id="contexto" label="Contexto" title="¿Por dónde empiezas a estudiar arte?">
           Si mañana tienes un examen de Barroco, sabes qué lección buscar. Si acabas de salir
           del Prado y quieres saber más sobre un cuadro, quizá solo recuerdes la imagen.
@@ -233,6 +210,7 @@ function AprendeHistoriaDelArtePage() {
           </p>
           <a href="https://aprendehistoriadelarte.es/">Visitar Aprende Historia del Arte ↗</a>
         </section>
+        </CaseReader>
         <nav className="ks-panel ks-next" aria-label="Más proyectos">
           <a href="/proyectos">← Proyectos</a>
           <a href="/proyectos/blind-words">Blind Words →</a>
