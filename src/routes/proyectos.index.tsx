@@ -18,7 +18,7 @@ import daysOfType from "@/assets/36-days-of-type-ilustracion-2015.png";
 import cuerpos from "@/assets/cuerpos-que-se-miran/archivo.webp";
 import albarizo from "@/assets/albarizo/lunas.png";
 import bocapalo from "@/assets/bocapalo-identidad-2016.png";
-import yorokobuBlindWords from "@/assets/yorokobu-blind-words-portada-2019.jpg";
+import infierno from "@/assets/divina-comedia/1.webp";
 import { personalProjects } from "@/data/featured-projects";
 
 import { SiteFooter } from "@/components/SiteFooter";
@@ -60,7 +60,7 @@ type ArchiveProject = {
   href?: string;
   title: string;
   type: string;
-  year: string;
+  year?: string;
   image: string;
   alt: string;
   areas: ArchiveArea[];
@@ -174,11 +174,11 @@ const archiveProjects: ArchiveProject[] = [
     areas: ["Identidad"],
   },
   {
-    title: "Yorokobu blind words",
-    type: "Portada",
-    year: "2019",
-    image: yorokobuBlindWords,
-    alt: "Portada amarilla de Yorokobu con letras modulares blancas y negras",
+    title: "Divina comedia",
+    href: "/proyectos/divina-comedia",
+    type: "Diseño de cubiertas",
+    image: infierno,
+    alt: "Cubierta de Infierno con un paraguas cerrado que termina en tridente",
     areas: ["Editorial", "Tipografía"],
   },
   {
@@ -357,7 +357,7 @@ function ProjectsPage() {
                   </div>
                   <div className="projects-archive-copy">
                     <p className="project-eyebrow">
-                      {project.type} · {project.year}
+                      {project.type}{project.year && ` · ${project.year}`}
                     </p>
                     <h3>{project.href ? (
                       <a href={project.href} className="after:absolute after:inset-0">

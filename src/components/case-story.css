@@ -394,3 +394,7 @@ html:has(#blind-media-title:target) {
   object-fit: contain;
   padding: 0 6%;
 }
+
+.divina-comedia .story-cover > img {
+  aspect-ratio: 1500 / 1060;
+}
