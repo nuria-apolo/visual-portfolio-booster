@@ -15,7 +15,7 @@ import porvera54 from "@/assets/porvera-54-editorial-2018.png";
 import pasenYPiquen from "@/assets/pasen-y-piquen-identidad-web-2025.png";
 import projecty from "@/assets/projecty-identidad-naming-2018.png";
 import daysOfType from "@/assets/36-days-of-type-ilustracion-2015.png";
-import albarizo from "@/assets/albarizo/6-albarizo.jpg";
+import albarizo from "@/assets/albarizo/lunas.png";
 import bocapalo from "@/assets/bocapalo-identidad-2016.png";
 import yorokobuBlindWords from "@/assets/yorokobu-blind-words-portada-2019.jpg";
 import davidGrabe from "@/assets/david-grabe-portada-2020.png";
@@ -56,6 +56,7 @@ type ArchiveFilter = (typeof archiveFilters)[number]["label"];
 type ArchiveArea = Exclude<ArchiveFilter, "Todas">;
 
 type ArchiveProject = {
+  contain?: boolean;
   href?: string;
   title: string;
   type: string;
@@ -160,7 +161,8 @@ const archiveProjects: ArchiveProject[] = [
     type: "Packaging",
     year: "2015",
     image: albarizo,
-    alt: "Etiquetas ilustradas de las botellas de vino Albarizo",
+    contain: true,
+    alt: "Las tres lunas de Albarizo en rosa, negro y granate",
     areas: ["Packaging", "Identidad", "Ilustración"],
   },
   {
@@ -350,7 +352,7 @@ function ProjectsPage() {
               {visibleArchiveProjects.map((project) => (
                 <article className="projects-archive-card relative" key={`${project.title}-${project.year}`}>
                   <div className="projects-archive-media">
-                    <img src={project.image} alt={project.alt} loading="lazy" />
+                    <img src={project.image} alt={project.alt} loading="lazy" style={project.contain ? { objectFit: "contain", background: "white", padding: "6%" } : undefined} />
                   </div>
                   <div className="projects-archive-copy">
                     <p className="project-eyebrow">

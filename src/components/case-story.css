@@ -388,3 +388,9 @@ html:has(#blind-media-title:target) {
   .ks-art .ks-example {grid-template-columns:repeat(2,minmax(0,1fr))}
   .ks-art .ks-example > div:last-child {grid-column:1/-1;gap:12px}
 }
+
+.albarizo .story-cover > img {
+  background: white;
+  object-fit: contain;
+  padding: 0 6%;
+}

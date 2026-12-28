@@ -18,7 +18,7 @@ export function ArchiveGallery({ chapters }: { chapters: Chapter[] }) {
             <h2>{title}</h2>
             <p className="max-w-[60ch]">{text}</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 sm:[&>button:first-child:nth-last-child(odd)]:col-span-full">
             {pair.map(photo => (
               <button type="button" className="relative overflow-hidden rounded-2xl cursor-zoom-in"
                 key={photo.src} aria-label={"Ampliar · " + photo.alt}

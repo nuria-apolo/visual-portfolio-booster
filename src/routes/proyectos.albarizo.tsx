@@ -8,7 +8,8 @@ import pattern from "@/assets/albarizo/2-albarizo.jpg";
 import labels from "@/assets/albarizo/3-albarizo.jpg";
 import moon from "@/assets/albarizo/4-albarizo.jpg";
 import detail from "@/assets/albarizo/5-albarizo.jpg";
-import cover from "@/assets/albarizo/6-albarizo.jpg";
+import family from "@/assets/albarizo/6-albarizo.jpg";
+import cover from "@/assets/albarizo/lunas.png";
 import bottles from "@/assets/albarizo/7-albarizo.jpg";
 import back from "@/assets/albarizo/8-albarizo.jpg";
 import bags from "@/assets/albarizo/9-albarizo.jpg";
@@ -44,6 +45,7 @@ const chapters = [
     title: "Una luna para cada vino",
     text: "La luna llena identifica al rosado. En el blanco queda media luna y en el tinto, un arco fino. Al poner las tres botellas juntas, el blanco del papel va ganando espacio de una etiqueta a la siguiente.",
     photos: [
+      { src: family, alt: "Las tres botellas de Albarizo con sus etiquetas de frente" },
       { src: labels, alt: "Detalle de los nombres Llena Rosada, Cuarto Menguante Blanca y Menguante Tinto" },
       { src: moon, alt: "Las tres fases lunares con la luna granate del tinto en primer plano" },
     ],
@@ -77,9 +79,9 @@ const chapters = [
 function Albarizo() {
   return (
     <>
-      <main className="ks-story">
+      <main className="ks-story albarizo">
         <CaseCover title="Albarizo" image={cover}
-          alt="Las botellas de rosado, blanco y tinto de Albarizo alineadas"
+          alt="Luna llena rosa, media luna negra y luna menguante granate con textura de grabado"
           summary="¿Cómo distinguir tres vinos antes de leer sus nombres? Para Albarizo dibujé una luna que cambia de forma y de color de una botella a otra."
           facts={[["Año", "2015"], ["Mi rol", "Diseño gráfico e ilustración"], ["Alcance", "Identidad visual y packaging"]]}
           action={["Ver las etiquetas ↓", "#galeria"]} />
