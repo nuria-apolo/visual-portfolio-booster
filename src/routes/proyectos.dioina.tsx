@@ -10,7 +10,6 @@ import notes from "@/assets/dioina/0.webp";
 import comparison from "@/assets/dioina/1.webp";
 import nameplate from "@/assets/dioina/2.webp";
 import cr from "@/assets/dioina/3.webp";
-import proverb from "@/assets/dioina/4.webp";
 import show from "@/assets/dioina/5.webp";
 import poster from "@/assets/dioina/6.webp";
 import leaflet from "@/assets/dioina/muvim.webp";
@@ -54,7 +53,6 @@ const chapters = [
     title: "Lo que pasa entre dos letras",
     text: "Me interesaba lo que ocurría al juntar una letra con otra. En «crio», por ejemplo, la curva de la c sube, dibuja un bucle y acaba en la r. Es una de las ligaduras que exploré para los titulares.",
     photos: [
-      { src: proverb, size: [800, 500] as const, alt: "Prueba de composición del refrán Quien se va sin ser echado, vuelve sin ser llamado" },
       { src: nameplate, size: [1500, 1060] as const, alt: "El nombre Dioina en blanco sobre fondo pardo" },
       { src: poster, size: [2200, 1238] as const, alt: "Cartel rojo de Dioína con el alfabeto, los números y las ligaduras en blanco" },
     ],
