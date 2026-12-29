@@ -160,7 +160,7 @@ const archiveProjects: ArchiveProject[] = [
     title: "Albarizo",
     href: "/proyectos/albarizo",
     type: "Packaging",
-    year: "2015",
+    year: "2013",
     image: albarizo,
     contain: true,
     alt: "Las tres lunas de Albarizo en rosa, negro y granate",

@@ -15,7 +15,7 @@ import back from "@/assets/albarizo/8-albarizo.jpg";
 import bags from "@/assets/albarizo/9-albarizo.jpg";
 
 const title = "Albarizo · Identidad y packaging de vino | Srta Serifa";
-const description = "Tres vinos, tres fases de la luna. Identidad visual, ilustración y diseño de etiquetas para el rosado, el blanco y el tinto de Albarizo.";
+const description = "Identidad visual y packaging de Albarizo. El suelo del viñedo da nombre al vino y las fases de la luna distinguen las etiquetas del rosado, el blanco y el tinto.";
 const url = absoluteAssetUrl("/proyectos/albarizo");
 const image = absoluteAssetUrl(cover);
 
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/proyectos/albarizo")({
     links: [{ rel: "canonical", href: url }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
       "@context": "https://schema.org", "@type": "VisualArtwork", name: "Albarizo",
-      description, image, url, dateCreated: "2015", artform: "Packaging",
+      description, image, url, dateCreated: "2013", artform: "Packaging",
       creator: { "@id": absoluteAssetUrl("/sobre-mi#nuria-lopez") },
     }) }],
   }),
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/proyectos/albarizo")({
 const chapters = [
   {
     title: "Una luna para cada vino",
-    text: "La luna llena identifica al rosado. En el blanco queda media luna y en el tinto, un arco fino. Al poner las tres botellas juntas, el blanco del papel va ganando espacio de una etiqueta a la siguiente.",
+    text: "Al rosado le di la luna llena. Para el blanco la reduje a la mitad y para el tinto dejé apenas un arco. Al juntar las tres botellas, la luna mengua y el blanco del papel gana terreno.",
     photos: [
       { src: family, alt: "Las tres botellas de Albarizo con sus etiquetas de frente" },
       { src: labels, alt: "Detalle de los nombres Llena Rosada, Cuarto Menguante Blanca y Menguante Tinto" },
@@ -51,8 +51,8 @@ const chapters = [
     ],
   },
   {
-    title: "El nombre entre dos mitades",
-    text: "Abrí una franja en la ilustración para colocar el nombre de Albarizo. El trazo fino de las letras contrasta con la superficie de la luna, llena de pequeños cráteres. Junto a «Cultura biológica» aparecen las tres fases en miniatura.",
+    title: "La tierra en mitad de la luna",
+    text: "El nombre de la tierra atraviesa la luna. Abrí una franja en la ilustración para que las letras finas de Albarizo se leyeran entre tantos cráteres.",
     photos: [
       { src: mark, alt: "Identidad de Albarizo Cultura Biológica en blanco y negro" },
       { src: bottles, alt: "Detalle de la marca en la parte superior de la etiqueta de Menguante Tinto" },
@@ -60,7 +60,7 @@ const chapters = [
   },
   {
     title: "Al girar la botella",
-    text: "En la contraetiqueta, las tres lunas funcionan como un pequeño índice. Solo una lleva el color de la tinta de cada vino. Debajo, dos bloques separan la elaboración de la nota de cata.",
+    text: "En la contraetiqueta aparecen las tres fases juntas, en miniatura. Solo una lleva el color del vino que tienes en la mano. Debajo se leen los detalles de elaboración y la nota de cata.",
     photos: [
       { src: detail, alt: "Luna menguante destacada en la contraetiqueta del tinto" },
       { src: back, alt: "Contraetiquetas de los tres vinos con la información de elaboración y cata" },
@@ -68,7 +68,7 @@ const chapters = [
   },
   {
     title: "Dos caras para una bolsa",
-    text: "En una cara de la bolsa dejé la luna y el logotipo rodeados de blanco. En la otra, repetí el nombre en diagonal hasta que las letras formaron una trama que llega al borde del papel.",
+    text: "En una cara de la bolsa dejé la luna y el logotipo rodeados de blanco. En la otra repetí el nombre en diagonal hasta cubrir el papel de borde a borde.",
     photos: [
       { src: pattern, alt: "Trama diagonal de letras blancas sobre fondo negro" },
       { src: bags, alt: "Bolsas de Albarizo con la trama tipográfica y la luna menguante" },
@@ -82,8 +82,8 @@ function Albarizo() {
       <main className="ks-story albarizo">
         <CaseCover title="Albarizo" image={cover}
           alt="Luna llena rosa, media luna negra y luna menguante granate con textura de grabado"
-          summary="¿Cómo distinguir tres vinos antes de leer sus nombres? Para Albarizo dibujé una luna que cambia de forma y de color de una botella a otra."
-          facts={[["Año", "2015"], ["Mi rol", "Diseño gráfico e ilustración"], ["Alcance", "Identidad visual y packaging"]]}
+          summary="El nombre de Albarizo estaba a ras de suelo, en la tierra donde crece la vid. Para diseñar las etiquetas miré al cielo. El calendario lunar del cultivo biodinámico me dio la idea de dibujar una luna distinta para cada vino."
+          facts={[["Año", "2013"], ["Proyecto académico", "Escuela de Arte Jerez"], ["Tutora", "Marta Villoslada"]]}
           action={["Ver las etiquetas ↓", "#galeria"]} />
         <ArchiveGallery chapters={chapters} />
         <nav className="ks-panel ks-next" aria-label="Más proyectos">
