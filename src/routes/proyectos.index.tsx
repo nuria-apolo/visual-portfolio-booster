@@ -96,8 +96,9 @@ const archiveProjects: ArchiveProject[] = [
   {
     title: "Dulces Conventos",
     type: "Branding + packaging",
-    year: "2018",
+    year: "2019",
     image: dulcesConventos,
+    href: "/proyectos/dulces-conventos",
     alt: "Patrón de etiquetas de Dulces Conventos en varios colores",
     areas: ["Branding", "Packaging"],
   },
