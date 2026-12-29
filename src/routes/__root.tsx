@@ -33,16 +33,11 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error }: { error: Error; reset: () => void }) {
   console.error(error);
-  // An open tab can still request chunks removed by a newer deployment.
   useEffect(() => {
-    if (!/failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|unable to preload css/i.test(error?.message ?? "")) return;
-    try {
-      const key = "chunk-retry:" + location.pathname;
-      if (Date.now() - Number(sessionStorage.getItem(key)) < 60000) return;
-      sessionStorage.setItem(key, String(Date.now()));
-      location.reload();
-    } catch {
-      // Keep manual retry available if storage is disabled.
+    // A project may fail before the router exposes the original import error.
+    if (location.pathname.startsWith("/proyectos/") ||
+        /dynamically imported module|importing a module script failed|unable to preload css|chunkloaderror/i.test(error?.message ?? "")) {
+      window.retryPortfolioLoad?.();
     }
   }, [error]);
 
@@ -183,10 +178,38 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+declare global {
+  interface Window { retryPortfolioLoad?: () => void }
+}
+
+// Run before modulepreload and hydration, even if the entry script never loads.
+const recoveryScript = `(() => {
+  let retrying = false;
+  window.retryPortfolioLoad = () => {
+    if (retrying || !navigator.onLine || performance.getEntriesByType("navigation")[0]?.type === "reload") return;
+    try {
+      const key = "chunk-retry:" + location.pathname;
+      if (Date.now() - Number(sessionStorage.getItem(key)) < 60000) return;
+      sessionStorage.setItem(key, String(Date.now()));
+    } catch { return; }
+    retrying = true;
+    location.reload();
+  };
+  window.addEventListener("vite:preloadError", window.retryPortfolioLoad);
+  window.addEventListener("error", event => {
+    const el = event.target;
+    if (!(el instanceof HTMLScriptElement || (el instanceof HTMLLinkElement &&
+        (el.rel === "modulepreload" || el.rel === "stylesheet")))) return;
+    const url = el.src || el.href;
+    if (url && url.startsWith(location.origin + "/assets/")) window.retryPortfolioLoad();
+  }, true);
+})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="es">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: recoveryScript }} />
         <HeadContent />
       </head>
       <body>
