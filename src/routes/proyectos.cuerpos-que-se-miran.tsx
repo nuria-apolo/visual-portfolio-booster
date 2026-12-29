@@ -95,33 +95,33 @@ const chapters = [
     title: "Dos lecturas del título",
     text: "Los corchetes permiten leer «Cuerpos que miran» y «Cuerpos que se miran». En las letras de Blind Words, los trazos del alfabeto latino dejan a la vista los puntos de la matriz braille.",
     photos: [
-      { src: heroImage, alt: "El título en blanco sobre imágenes de la muestra" },
-      { src: brailleMotion, alt: "Los puntos de la matriz braille se unen para formar las letras del título" },
-      { src: detailImage, alt: "Detalle de los puntos en relieve sobre el papel" },
+      { src: heroImage, size: [1400, 671] as const, alt: "El título en blanco sobre imágenes de la muestra" },
+      { src: brailleMotion, size: [1920, 980] as const, alt: "Los puntos de la matriz braille se unen para formar las letras del título" },
+      { src: detailImage, size: [1800, 1200] as const, alt: "Detalle de los puntos en relieve sobre el papel" },
     ],
   },
   {
     title: "Del punto al cartel",
     text: "Amplié los remates redondos de las letras y los uní con curvas. Al superponerlas, las zonas de encuentro se oscurecen. Un giro de la figura da lugar al segundo cartel.",
     photos: [
-      { src: posterOne, alt: "Cartel con cuatro curvas grises y extremos circulares en diagonal" },
-      { src: posterTwo, alt: "Segunda versión del cartel con los extremos en cruz" },
+      { src: posterOne, size: [1800, 1125] as const, alt: "Cartel con cuatro curvas grises y extremos circulares en diagonal" },
+      { src: posterTwo, size: [1800, 1125] as const, alt: "Segunda versión del cartel con los extremos en cruz" },
     ],
   },
   {
     title: "La exposición en papel",
     text: "En la invitación, el título comparte espacio con los créditos. Al desplegar el tríptico, una franja de imágenes recorre los pliegues y los números conectan cada obra con la biografía de su autor.",
     photos: [
-      { src: invitation, fillFrame: true, alt: "Invitación con fechas, artistas y créditos de la exposición" },
-      { src: inside, alt: "Interior del tríptico con las obras numeradas y las biografías" },
+      { src: invitation, size: [2000, 1250] as const, alt: "Invitación con fechas, artistas y créditos de la exposición" },
+      { src: inside, size: [2000, 1500] as const, alt: "Interior del tríptico con las obras numeradas y las biografías" },
     ],
   },
   {
     title: "A la entrada de la sala",
     text: "En la pared, el título se lee por encima de los hombros del público. En cada acreditación, las curvas rodean un retrato. La muestra, con curaduría de Paulina León y Karina Marín, se celebró en Arte Actual FLACSO, Quito, del 30 de mayo al 21 de julio de 2017.",
     photos: [
-      { src: room, fillFrame: true, alt: "Visitantes junto al título de la exposición en la entrada de Arte Actual FLACSO" },
-      { src: badge, alt: "Acreditación de David Hevey con retrato circular" },
+      { src: room, size: [2000, 1125] as const, alt: "Visitantes junto al título de la exposición en la entrada de Arte Actual FLACSO" },
+      { src: badge, size: [2000, 1250] as const, alt: "Acreditación de David Hevey con retrato circular" },
     ],
   },
 ];

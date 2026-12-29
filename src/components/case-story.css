@@ -401,10 +401,8 @@ html:has(#blind-media-title:target) {
   padding: 0 6%;
 }
 
-.divina-comedia .story-cover > img {
-  aspect-ratio: 1500 / 1060;
-}
-
-@media (max-width: 760px) {
-  .protestad .story-cover > img {height:auto;aspect-ratio:1500/1060}
+.ks-story:has(.archive-chapter):not(.dulces-conventos, .albarizo) .story-cover > img {
+  height: auto;
+  aspect-ratio: auto;
+  align-self: center;
 }

@@ -45,33 +45,33 @@ const chapters = [
     title: "Una luna para cada vino",
     text: "Tres vinos, tres fases lunares. Una misma ilustración que se transforma para dar personalidad al rosado, al blanco y al tinto, manteniendo el vínculo entre ellos y su origen.",
     photos: [
-      { src: family, alt: "Las tres botellas de Albarizo con sus etiquetas de frente" },
-      { src: labels, alt: "Detalle de los nombres Llena Rosada, Cuarto Menguante Blanca y Menguante Tinto" },
-      { src: moon, alt: "Las tres fases lunares con la luna granate del tinto en primer plano" },
+      { src: family, size: [1500, 1060] as const, alt: "Las tres botellas de Albarizo con sus etiquetas de frente" },
+      { src: labels, size: [1500, 1060] as const, alt: "Detalle de los nombres Llena Rosada, Cuarto Menguante Blanca y Menguante Tinto" },
+      { src: moon, size: [1500, 1060] as const, alt: "Las tres fases lunares con la luna granate del tinto en primer plano" },
     ],
   },
   {
     title: "La tierra en mitad de la luna",
     text: "El nombre de la tierra atraviesa la luna. Abrí una franja en la ilustración para que las letras finas de Albarizo se leyeran entre tantos cráteres.",
     photos: [
-      { src: mark, alt: "Identidad de Albarizo Cultura Biológica en blanco y negro" },
-      { src: bottles, alt: "Detalle de la marca en la parte superior de la etiqueta de Menguante Tinto" },
+      { src: mark, size: [1500, 1060] as const, alt: "Identidad de Albarizo Cultura Biológica en blanco y negro" },
+      { src: bottles, size: [1500, 1060] as const, alt: "Detalle de la marca en la parte superior de la etiqueta de Menguante Tinto" },
     ],
   },
   {
     title: "Al girar la botella",
     text: "En la contraetiqueta aparecen las tres fases juntas, en miniatura. Solo una lleva el color del vino que tienes en la mano. Debajo se leen los detalles de elaboración y la nota de cata.",
     photos: [
-      { src: detail, alt: "Luna menguante destacada en la contraetiqueta del tinto" },
-      { src: back, alt: "Contraetiquetas de los tres vinos con la información de elaboración y cata" },
+      { src: detail, size: [1500, 1060] as const, alt: "Luna menguante destacada en la contraetiqueta del tinto" },
+      { src: back, size: [1500, 1060] as const, alt: "Contraetiquetas de los tres vinos con la información de elaboración y cata" },
     ],
   },
   {
     title: "Dos caras para una bolsa",
     text: "En una cara de la bolsa dejé la luna y el logotipo rodeados de blanco. En la otra repetí el nombre en diagonal hasta cubrir el papel de borde a borde.",
     photos: [
-      { src: pattern, alt: "Trama diagonal de letras blancas sobre fondo negro" },
-      { src: bags, alt: "Bolsas de Albarizo con la trama tipográfica y la luna menguante" },
+      { src: pattern, size: [1500, 1060] as const, alt: "Trama diagonal de letras blancas sobre fondo negro" },
+      { src: bags, size: [1500, 1060] as const, alt: "Bolsas de Albarizo con la trama tipográfica y la luna menguante" },
     ],
   },
 ];

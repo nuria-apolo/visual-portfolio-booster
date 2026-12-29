@@ -46,34 +46,34 @@ const chapters = [
     title: "Infierno",
     text: "¿Dónde esconder un tridente? En el mango de un paraguas. Al seguir los pliegues de la tela hacia abajo, la mirada acaba en las tres puntas de un tenedor.",
     photos: [
-      { src: original, alt: "Cubierta original de Infierno con el título en rojo y el sello de Alianza Editorial" },
-      { src: fork, alt: "Detalle del tenedor junto al título Infierno en rojo" },
-      { src: symbols, alt: "Tres símbolos en negro sobre blanco, una nube, un tridente y una hostia con las letras JHS" },
+      { src: original, size: [1500, 1060] as const, alt: "Cubierta original de Infierno con el título en rojo y el sello de Alianza Editorial" },
+      { src: fork, size: [1500, 1060] as const, alt: "Detalle del tenedor junto al título Infierno en rojo" },
+      { src: symbols, size: [1500, 1060] as const, alt: "Tres símbolos en negro sobre blanco, una nube, un tridente y una hostia con las letras JHS" },
     ],
   },
   {
     title: "Purgatorio",
     text: "Para hablar de la espera elegí una etiqueta de viaje. Lleva escrita a mano una sola palabra, «visado». El círculo que asoma por la esquina vuelve a aparecer en el siguiente volumen.",
     photos: [
-      { src: purgatory, alt: "Cubierta de Purgatorio con una etiqueta de visado atada con un cordel" },
-      { src: visa, alt: "Detalle de la textura circular y del subtítulo en ocre" },
+      { src: purgatory, size: [1500, 1060] as const, alt: "Cubierta de Purgatorio con una etiqueta de visado atada con un cordel" },
+      { src: visa, size: [1500, 1060] as const, alt: "Detalle de la textura circular y del subtítulo en ocre" },
     ],
   },
   {
     title: "Paraíso",
     text: "Aquí el círculo ya se ve entero. Dejé que sus bordes se confundieran con las nubes y subí el título a la parte alta de la cubierta, con Paraíso en azul claro.",
     photos: [
-      { src: paradise, alt: "Cubierta de Paraíso con una forma circular entre nubes" },
-      { src: sky, alt: "Detalle del título en negro y azul sobre las nubes" },
+      { src: paradise, size: [1500, 1060] as const, alt: "Cubierta de Paraíso con una forma circular entre nubes" },
+      { src: sky, size: [1500, 1060] as const, alt: "Detalle del título en negro y azul sobre las nubes" },
     ],
   },
   {
     title: "Los tres volúmenes",
     text: "Reservé el color para el nombre de cada parte y una pequeña franja al pie del lomo. Así, incluso de canto, se distingue cada libro de la colección.",
     photos: [
-      { src: collection, alt: "Las tres cubiertas de la Divina comedia juntas" },
-      { src: spines, alt: "Los libros superpuestos con sus lomos en azul, ocre y rojo" },
-      { src: back, alt: "Contracubierta blanca y lomo de Paraíso con el sello en azul" },
+      { src: collection, size: [1500, 1060] as const, alt: "Las tres cubiertas de la Divina comedia juntas" },
+      { src: spines, size: [1500, 1060] as const, alt: "Los libros superpuestos con sus lomos en azul, ocre y rojo" },
+      { src: back, size: [1500, 1060] as const, alt: "Contracubierta blanca y lomo de Paraíso con el sello en azul" },
     ],
   },
 ];

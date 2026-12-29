@@ -45,27 +45,27 @@ const chapters = [
     title: "De potestad a protesta",
     text: "Tachamos «Potestad» y, con una erre y una exclamación, la convertimos en una invitación a protestar. Debajo se lee «Levántate, habla y bebe».",
     photos: [
-      { src: mark, alt: "Potestad tachado sobre Protestad! y el lema Levántate, habla y bebe" },
-      { src: bottle, alt: "Botella de vino con etiqueta negra y tarjeta atada al cuello" },
+      { src: mark, size: [1500, 1060] as const, alt: "Potestad tachado sobre Protestad! y el lema Levántate, habla y bebe" },
+      { src: bottle, size: [1500, 1060] as const, alt: "Botella de vino con etiqueta negra y tarjeta atada al cuello" },
     ],
   },
   {
     title: "Quitar la mordaza",
     text: "Para descubrir el vino hay que quitarle la venda. Debajo aparece una etiqueta negra con una cruz troquelada que deja ver el vidrio. La misma cruz, esta vez en blanco, vuelve a cerrar la boca de la botella.",
     photos: [
-      { src: animation, alt: "Animación de la botella de Protestad! al retirar la venda" },
-      { src: cloth, alt: "Mano que envuelve la botella en tela blanca" },
-      { src: unwrapped, alt: "La venda desenrollada al pie de la botella" },
-      { src: cross, alt: "Cruz troquelada en el papel negro que deja ver el vidrio" },
-      { src: back, alt: "Contraetiqueta y tarjeta de Protestad!" },
+      { src: animation, size: [1500, 1060] as const, alt: "Animación de la botella de Protestad! al retirar la venda" },
+      { src: cloth, size: [1500, 1060] as const, alt: "Mano que envuelve la botella en tela blanca" },
+      { src: unwrapped, size: [1500, 1060] as const, alt: "La venda desenrollada al pie de la botella" },
+      { src: cross, size: [1500, 1060] as const, alt: "Cruz troquelada en el papel negro que deja ver el vidrio" },
+      { src: back, size: [1500, 1060] as const, alt: "Contraetiqueta y tarjeta de Protestad!" },
     ],
   },
   {
     title: "El vino suelta la lengua",
     text: "«El vino suelta la lengua, el vino calla silencios… El vino es la consagración de la libertad». El mensaje que cuelga del cuello de la botella se convierte en cartel.",
     photos: [
-      { src: tag, alt: "Botella tumbada con el manifiesto impreso en la tarjeta" },
-      { src: poster, alt: "Cartel con el manifiesto de Protestad!" },
+      { src: tag, size: [1500, 1060] as const, alt: "Botella tumbada con el manifiesto impreso en la tarjeta" },
+      { src: poster, size: [1500, 1060] as const, alt: "Cartel con el manifiesto de Protestad!" },
     ],
   },
 ];
