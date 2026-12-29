@@ -1,3 +1,4 @@
+import { ProjectImage } from "@/components/ProjectImage";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 
@@ -17,7 +18,7 @@ export function ArchiveGallery({ chapters }: { chapters: Chapter[] }) {
         key={photo.src} aria-label={"Ampliar · " + photo.alt}
         style={{ flex: width / height }}
         onClick={() => { setIndex(photos.indexOf(photo)); viewer.current?.showModal(); }}>
-        <img src={photo.src} alt={photo.alt} loading="lazy" width={width} height={height}
+        <ProjectImage src={photo.src} alt={photo.alt} loading="lazy" width={width} height={height}
           className="block w-full rounded-[inherit] motion-safe:transition-transform duration-500 hover:scale-[1.025]" />
         <Maximize2 aria-hidden="true" size={36} className="absolute right-3 bottom-3 rounded-full bg-white text-black p-2" />
       </button>

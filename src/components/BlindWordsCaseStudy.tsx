@@ -1,3 +1,4 @@
+import { ProjectImage } from "@/components/ProjectImage";
 import {awards,mediaMentions,printPublications} from "@/data/recognitions";
 import { useEffect, useState } from "react";
 import blind01 from "@/assets/blind-words-case/blind-01-retouched.webp";
@@ -185,7 +186,7 @@ export function BlindWordsCaseStudy() {
         />
         <div className="blind-concept-block">
           <figure className="blind-figure blind-concept-kiosk">
-            <img
+            <ProjectImage
               src={blindOnceKioskConcept}
               alt="Visualización conceptual de un quiosco de la ONCE con frases repetidas en Blind Type"
               width={1920}
@@ -200,7 +201,7 @@ export function BlindWordsCaseStudy() {
           </figure>
           <div className="blind-concept-pair">
             <figure className="blind-figure">
-              <img
+              <ProjectImage
                 src={blind3dAcrylic}
                 alt="Exploración tridimensional en acrílico de una forma modular de Blind Type"
                 width={1492}
@@ -213,7 +214,7 @@ export function BlindWordsCaseStudy() {
               </figcaption>
             </figure>
             <figure className="blind-figure">
-              <img
+              <ProjectImage
                 src={blind3dInstallation}
                 alt="Instalación conceptual con el alfabeto modular de Blind Type en relieve"
                 width={1492}
@@ -242,7 +243,7 @@ export function BlindWordsCaseStudy() {
           <div className="blind-related-projects-grid">
             <a className="blind-related-project-card" href="/proyectos/blind-words-citizen">
               <span className="blind-related-project-media">
-                <img
+                <ProjectImage
                   src={citizenCampaign}
                   alt="Campaña Braille Nails de Citizen con Blind Words"
                   loading="lazy"
@@ -258,7 +259,7 @@ export function BlindWordsCaseStudy() {
             </a>
             <a className="blind-related-project-card" href="/proyectos/cuerpos-que-se-miran">
               <span className="blind-related-project-media">
-                <img
+                <ProjectImage
                   src={cuerposHero}
                   alt="Identidad visual de la exposición Cuerpos que se miran"
                   loading="lazy"

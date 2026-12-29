@@ -1,3 +1,4 @@
+import { ProjectImage } from "@/components/ProjectImage";
 import { useState } from "react";
 import { KarmaIdentityBoard, KarmaComponentsBoard } from "./KarmaVisualBoards";
 import karmaProductInUse from "@/assets/karma-product-in-use-v2.webp";
@@ -128,7 +129,7 @@ export function KarmaFinancieroCaseStudy() {
             </div>
             <details className="ks-panel">
               <summary>Ver el recorrido desde el primer gasto hasta el balance</summary>
-              <img
+              <ProjectImage
                 src={karmaUserJourney}
                 alt="Recorrido de uso de Karma Financiero"
                 loading="lazy"
@@ -149,7 +150,7 @@ export function KarmaFinancieroCaseStudy() {
             />
             <details className="ks-panel">
               <summary>Ver la arquitectura de información</summary>
-              <img
+              <ProjectImage
                 src={karmaInformationArchitecture}
                 alt="Mapa de espacios y acciones de Karma"
                 loading="lazy"
@@ -190,7 +191,7 @@ export function KarmaFinancieroCaseStudy() {
             </div>
             <details className="ks-panel">
               <summary>Ver el boceto del panel principal</summary>
-              <img
+              <ProjectImage
                 src={karmaIdeationDashboard}
                 alt="Primera distribución del resumen y los movimientos"
                 loading="lazy"
@@ -210,7 +211,7 @@ export function KarmaFinancieroCaseStudy() {
             <KarmaIdentityBoard />
             <details className="ks-panel" id="mas-alla">
               <summary>Ver el mapa de negocio y posicionamiento</summary>
-              <img
+              <ProjectImage
                 src={karmaBusinessBlueprint}
                 alt="Mapa de estrategia y diferenciación de Karma"
                 loading="lazy"

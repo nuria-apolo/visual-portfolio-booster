@@ -1,3 +1,5 @@
+import citizenPoster from "@/assets/project-sizes/video-posters-citizen-braille-nails.png-800.webp";
+import { ProjectImage } from "@/components/ProjectImage";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import campaignImage from "@/assets/blind-citizen-campaign.png";
@@ -90,8 +92,8 @@ function BlindWordsCitizenPage() {
           </div>
 
           <figure className="citizen-article-hero">
-            <img
-              src={campaignImage}
+            <ProjectImage
+              src={campaignImage} loading="eager" fetchPriority="high"
               alt="Manos sobre una composición de Blind Words con el texto Braille Nails"
             />
           </figure>
@@ -151,13 +153,13 @@ function BlindWordsCitizenPage() {
 
             <div className="citizen-article-video">
               {videoRequested ? (
-                <video controls playsInline preload="metadata" poster="/video-posters/citizen-braille-nails.png">
+                <video controls playsInline preload="metadata" poster={citizenPoster}>
                   <source src="/videos/braille-nails-citizen.mp4" type="video/mp4" />
                   Tu navegador no puede reproducir este vídeo.
                 </video>
               ) : (
                 <div className="citizen-article-video-placeholder">
-                  <img
+                  <ProjectImage
                     src="/video-posters/citizen-braille-nails.png"
                     alt="Póster de la campaña Braille Nails de Citizen con Blind Words"
                     loading="lazy"

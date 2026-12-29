@@ -1,3 +1,4 @@
+import { ProjectImage } from "@/components/ProjectImage";
 import { ChartNoAxesCombined } from "lucide-react";
 import codexIcon from "@/assets/codex-icon.png";
 import "./aprende-arte-case-details.css";
@@ -9,7 +10,7 @@ const tools = [
   {
     name: "Codex",
     role: "Diseño, código e iteración",
-    icon: <img className="about-skill-icon about-skill-image" src={codexIcon} alt="" />,
+    icon: <ProjectImage className="about-skill-icon about-skill-image" src={codexIcon} alt="" />,
   },
   {
     name: "Search Console",
@@ -110,7 +111,7 @@ export function AprendeArteCapture({
   return (
     <figure className="arte-case-capture">
       <a href={src} aria-label={`Ampliar captura: ${caption}`} target="_blank" rel="noreferrer">
-        <img src={src} alt={alt} width={1440} height={930} loading="lazy" decoding="async" />
+        <ProjectImage src={src} alt={alt} width={1440} height={930} loading="lazy" decoding="async" />
       </a>
       <figcaption>
         <span>{caption}</span>

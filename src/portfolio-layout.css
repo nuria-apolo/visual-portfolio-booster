@@ -1978,6 +1978,7 @@ body[data-night] .case-topics li {
 }
 body[data-night] .case-more {background:white;color:#161616}
 .gallery-window {overflow:hidden;cursor:grab}
+.selected-cases .gallery-window {margin-inline:calc(-1 * var(--inset))}
 .case-strip {display:flex;--slide-gap:1.4cqw;height:32cqw;touch-action:pan-y pinch-zoom;user-select:none}
 .case-strip button {
   flex:0 0 39%;margin-right:var(--slide-gap);height:100%;min-width:0;padding:0;cursor:pointer;

@@ -1,3 +1,4 @@
+import { ProjectImage } from "@/components/ProjectImage";
 import aprendeHistoriaArtePhoto from "@/assets/aprende-historia-arte-photo.png";
 import blindWordsImage from "@/assets/blindwords-framer.png";
 import karmaApp from "@/assets/karma-app.png";
@@ -34,7 +35,7 @@ export function OtherProjects({ currentHref }: { currentHref: string }) {
           {otherProjects.map((project) => (
             <a className="case-study-related-card" href={project.href} key={project.href}>
               <span className="case-study-related-media">
-                <img src={project.image} alt={project.alt} loading="lazy" />
+                <ProjectImage sizes="(max-width: 800px) 100vw, 33vw" src={project.image} alt={project.alt} loading="lazy" />
               </span>
               <h3>{project.title}</h3>
             </a>

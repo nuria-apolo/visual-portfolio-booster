@@ -16,6 +16,24 @@ import relief from "@/assets/blind-words-case/blind-04-retouched.webp";
 import book from "@/assets/blind-words-case/blind-06-retouched.webp";
 import hands from "@/assets/blind-words-case/blind-08-retouched.webp";
 
+import karmaPreview from "@/assets/case-previews/karma.webp";
+import historyPanelPreview from "@/assets/case-previews/historyPanel.webp";
+import groupPreview from "@/assets/case-previews/group.webp";
+import artPreview from "@/assets/case-previews/art.webp";
+import museumPreview from "@/assets/case-previews/museum.webp";
+import tabletPreview from "@/assets/case-previews/tablet.webp";
+import interfaceArtPreview from "@/assets/case-previews/interfaceArt.webp";
+
+const previews: Record<string, string> = {
+  [karma]: karmaPreview,
+  [historyPanel]: historyPanelPreview,
+  [group]: groupPreview,
+  [art]: artPreview,
+  [museum]: museumPreview,
+  [tablet]: tabletPreview,
+  [interfaceArt]: interfaceArtPreview,
+};
+
 const galleries = {
   "/proyectos/karma-financiero": {
     image: karma,
@@ -93,15 +111,17 @@ export function CasePreview({ project }: { project: PreviewProject }) {
   );
 }
 
-function GalleryImage({ src, alt }: { src: string; alt: string }) {
+function GalleryImage({ src, alt, enlarged = false }: { src: string; alt: string; enlarged?: boolean }) {
+  const url = enlarged ? src : previews[src] ?? src;
+  const priority = enlarged || src === karma;
   if (src === historyPanel) {
     return (
       <svg className="karma-panel" viewBox="429 185 393 368" role="img" aria-label={alt}>
-        <image href={src} width="1618" height="632" />
+        <image href={url} width="1618" height="632" />
       </svg>
     );
   }
-  return <img className={src === identity ? "karma-mark" : undefined} src={src} alt={alt} draggable={false} loading="lazy" />;
+  return <img className={src === identity ? "karma-mark" : undefined} src={url} alt={alt} draggable={false} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />;
 }
 
 function CaseGallery({ images, title }: { images: string[][]; title: string }) {
@@ -118,6 +138,7 @@ function CaseGallery({ images, title }: { images: string[][]; title: string }) {
     } : {},
   });
   const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const viewer = useRef<HTMLDialogElement>(null);
 
   // Embla disables looping when the other three slides cannot fill the viewport.
@@ -181,16 +202,23 @@ function CaseGallery({ images, title }: { images: string[][]; title: string }) {
           {images.map(([src, alt], i) => (
             <button type="button" key={src} tabIndex={active === i ? 0 : -1}
               aria-current={active === i} aria-label={`${active === i ? "Ampliar" : "Ver"} ${alt}`}
-              onClick={() => active === i ? viewer.current?.showModal() : api?.scrollTo(i, reduced())}>
+              onClick={() => {
+                if (active !== i) return api?.scrollTo(i, reduced());
+                setExpanded(true);
+                viewer.current?.showModal();
+              }}>
               <GalleryImage src={src} alt={alt} />
             </button>
           ))}
         </div>
       </div>
       {controls}
-      <dialog ref={viewer} onClose={() => api?.slideNodes()[api.selectedScrollSnap()]?.focus({ preventScroll: true })} aria-label={title} className="gallery-lightbox">
+      <dialog ref={viewer} onClose={() => {
+        setExpanded(false);
+        api?.slideNodes()[api.selectedScrollSnap()]?.focus({ preventScroll: true });
+      }} aria-label={title} className="gallery-lightbox">
         <button type="button" aria-label="Cerrar imagen" onClick={() => viewer.current?.close()}>×</button>
-        <GalleryImage src={images[active][0]} alt={images[active][1]} />
+        {expanded && <GalleryImage enlarged src={images[active][0]} alt={images[active][1]} />}
         {controls}
       </dialog>
     </div>

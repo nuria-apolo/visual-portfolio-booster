@@ -1,10 +1,11 @@
+import { ProjectImage } from "@/components/ProjectImage";
 import { CalendarDays, UserRound, Layers, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import "./case-story.css";
 export function Shot({ src, caption }: { src: string; caption: string }) {
   return (
     <figure>
-      <img src={src} alt={caption} loading="lazy" />
+      <ProjectImage src={src} alt={caption} loading="lazy" />
       <figcaption>{caption}</figcaption>
     </figure>
   );
@@ -61,7 +62,7 @@ const icons = [CalendarDays, UserRound, Layers, ArrowUpRight];
 export function CaseCover({ title, image, alt, summary, facts, action }: CoverProps) {
   return (
     <header className="story-cover" id="intro">
-      <img src={image} alt={alt} fetchPriority="high" />
+      <ProjectImage src={image} alt={alt} loading="eager" fetchPriority="high" />
       <div className="ks-panel story-lead">
         <a href="/proyectos">← Proyectos</a>
         <h1>{title}</h1>

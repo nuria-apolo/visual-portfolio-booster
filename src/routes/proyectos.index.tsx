@@ -1,3 +1,4 @@
+import { ProjectImage } from "@/components/ProjectImage";
 import { useFallingTags } from "@/components/useFallingTags";
 import { CasePreview } from "@/components/CasePreview";
 import { ProjectActivity } from "@/components/ProjectActivity";
@@ -357,7 +358,7 @@ function ProjectsPage() {
               {visibleArchiveProjects.map((project) => (
                 <article className="projects-archive-card relative" key={`${project.title}-${project.year}`}>
                   <div className="projects-archive-media" data-contained={project.contain}>
-                    <img src={project.image} alt={project.alt} loading="lazy"
+                    <ProjectImage sizes="(max-width: 800px) 100vw, 33vw" src={project.image} alt={project.alt} loading="lazy"
                       style={project.image === dioinaType ? { objectFit: "contain", backgroundColor: "#6c5d57" } : project.image === dulcesConventos ? { objectPosition: "19% center" } : undefined}
                     />
                   </div>
