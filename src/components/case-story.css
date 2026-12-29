@@ -389,6 +389,7 @@ html:has(#blind-media-title:target) {
   .ks-art .ks-example > div:last-child {grid-column:1/-1;gap:12px}
 }
 
+.albarizo .story-lead p {white-space:pre-line}
 .albarizo .story-cover > img {
   background: white;
   object-fit: contain;

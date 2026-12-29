@@ -43,7 +43,7 @@ export const Route = createFileRoute("/proyectos/albarizo")({
 const chapters = [
   {
     title: "Una luna para cada vino",
-    text: "Al rosado le di la luna llena. Para el blanco la reduje a la mitad y para el tinto dejé apenas un arco. Al juntar las tres botellas, la luna mengua y el blanco del papel gana terreno.",
+    text: "Tres vinos, tres fases lunares. Una misma ilustración que se transforma para dar personalidad al rosado, al blanco y al tinto, manteniendo el vínculo entre ellos y su origen.",
     photos: [
       { src: family, alt: "Las tres botellas de Albarizo con sus etiquetas de frente" },
       { src: labels, alt: "Detalle de los nombres Llena Rosada, Cuarto Menguante Blanca y Menguante Tinto" },
@@ -82,7 +82,7 @@ function Albarizo() {
       <main className="ks-story albarizo">
         <CaseCover title="Albarizo" image={cover}
           alt="Luna llena rosa, media luna negra y luna menguante granate con textura de grabado"
-          summary="El nombre de Albarizo estaba a ras de suelo, en la tierra donde crece la vid. Para diseñar las etiquetas miré al cielo. El calendario lunar del cultivo biodinámico me dio la idea de dibujar una luna distinta para cada vino."
+          summary="El concepto nace de la simbiosis entre la tierra y el cielo.&#10;&#10;La tierra da nombre a la marca. Albarizo hace referencia al suelo donde nace este vino. El cielo, por su parte, nos lleva a la luna, protagonista de las etiquetas y vinculada al proceso de cultivo biodinámico de la vid.&#10;&#10;A partir de esta relación decidimos jugar con las fases lunares para construir toda la identidad visual de la marca."
           facts={[["Año", "2013"], ["Proyecto académico", "Escuela de Arte Jerez"], ["Tutora", "Marta Villoslada"]]}
           action={["Ver las etiquetas ↓", "#galeria"]} />
         <ArchiveGallery chapters={chapters} />
