@@ -4,6 +4,7 @@ import { CaseCover } from "@/components/CaseStory";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteAssetUrl } from "@/lib/seo";
 import { useEffect, useState } from "react";
+import { DioinaGlyphs, DioinaSpecimen } from "@/components/DioinaSpecimen";
 import "@/components/dioina.css";
 import notes from "@/assets/dioina/0.webp";
 import comparison from "@/assets/dioina/1.webp";
@@ -81,9 +82,18 @@ function Tester() {
   }, []);
   const size = customSize ?? initialSize;
   const [spacing, setSpacing] = useState(0);
+  const [original, setOriginal] = useState(false);
+  const [loops, setLoops] = useState(false);
   const [red, setRed] = useState(true);
   return (
     <section className="ks-panel dio-test" id="probar" aria-label="Probador de Dioína">
+      <h2>Prueba Dioína</h2>
+      <div className="dio-switch">
+        <button aria-pressed={!original} onClick={() => setOriginal(false)}>Display 1.2</button>
+        <button aria-pressed={original} onClick={() => setOriginal(true)}>Original 2014</button>
+        <button disabled={original} aria-pressed={!original && loops} onClick={() => setLoops(!loops)}>Ligaduras de fantasía</button>
+        <button onClick={() => { setText("crio · chico · claro"); setLoops(true); setOriginal(false); setSpacing(0); }}>Probar «cr»</button>
+      </div>
       <div className="dio-tools">
         <label>Tamaño · {size} px
           <input type="range" min="24" max="180" value={size} onChange={e => setSize(+e.target.value)} />
@@ -92,13 +102,13 @@ function Tester() {
           <input type="range" min="-5" max="20" value={spacing} onChange={e => setSpacing(+e.target.value)} />
         </label>
         <button aria-pressed={red} onClick={() => setRed(!red)}>Invertir color</button>
-        <button onClick={() => { setSize(undefined); setSpacing(0); setText(sample); setRed(true); }}>Restablecer</button>
+        <button onClick={() => { setOriginal(false); setLoops(false); setSize(undefined); setSpacing(0); setText(sample); setRed(true); }}>Restablecer</button>
       </div>
-      <textarea className="dio-sample" aria-label="Escribe aquí con Dioína" data-red={red}
-        style={{ fontSize: size, letterSpacing: spacing / 100 + "em" }}
+      <textarea className="dio-sample" aria-label="Escribe aquí con Dioína" data-red={red} data-display={!original} data-loops={!original && loops}
+        style={{ fontSize: size, letterSpacing: spacing ? spacing / 100 + "em" : "normal" }}
         value={text} onChange={e => setText(e.target.value)} spellCheck={false}
         onFocus={e => { if (text === sample) e.target.select(); }} placeholder="Escribe aquí" />
-      <small>Escribe sobre la muestra para probar Dioína Free. Esta versión no activa las ligaduras del cartel.</small>
+      <small>Escribe tu texto y cambia de versión para comparar el espaciado. Activa las ligaduras de fantasía para enlazar letras como cr, ch y cl.</small>
     </section>
   );
 }
@@ -112,7 +122,9 @@ function Dioina() {
           summary="Una moderna display ideal para títulos y frases con jolgorio. Así presenté Dioína en su cartel. La diseñé pensando en esas pocas palabras que, por su tamaño, te dejan ver hasta el último remate.&#10;&#10;Dioína participó en «Cada letra cuenta una historia», en el MuVIM de València, y en TypoMad, en Madrid."
           facts={[["Diseño", "Nuria López"], ["Estilo", "Serif display"], ["Exposiciones", "MuVIM y TypoMad"]]}
           action={["Probar Dioína ↓", "#probar"]} />
+        <DioinaSpecimen />
         <Tester />
+        <DioinaGlyphs />
         <ArchiveGallery chapters={chapters} />
         <nav className="ks-panel ks-next" aria-label="Más proyectos">
           <a href="/proyectos#archivo">← Volver al archivo</a>
