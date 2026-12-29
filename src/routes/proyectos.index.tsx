@@ -68,11 +68,12 @@ type ArchiveProject = {
 
 const archiveProjects: ArchiveProject[] = [
   {
-    title: "Potestad",
+    title: "Protestad!",
+    href: "/proyectos/protestad",
     type: "Packaging",
-    year: "2018",
+    year: "2015",
     image: potestadPackaging,
-    alt: "Botella de Potestad envuelta en tejido blanco con costuras rojas",
+    alt: "Botella de Protestad! envuelta en tejido blanco con costuras rojas",
     areas: ["Packaging"],
   },
   {

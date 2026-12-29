@@ -389,7 +389,7 @@ html:has(#blind-media-title:target) {
   .ks-art .ks-example > div:last-child {grid-column:1/-1;gap:12px}
 }
 
-.albarizo .story-lead p {white-space:pre-line}
+.protestad .story-lead p,.albarizo .story-lead p {white-space:pre-line}
 .albarizo .story-cover > img {
   background: white;
   object-fit: contain;
@@ -398,4 +398,8 @@ html:has(#blind-media-title:target) {
 
 .divina-comedia .story-cover > img {
   aspect-ratio: 1500 / 1060;
+}
+
+@media (max-width: 760px) {
+  .protestad .story-cover > img {height:auto;aspect-ratio:1500/1060}
 }
