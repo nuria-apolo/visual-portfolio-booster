@@ -36,6 +36,7 @@ import { Route as ProyectosKarmaFinancieroRouteImport } from './routes/proyectos
 import { Route as ProyectosExtravagantRouteImport } from './routes/proyectos.extravagant'
 import { Route as ProyectosDulcesConventosRouteImport } from './routes/proyectos.dulces-conventos'
 import { Route as ProyectosDivinaComediaRouteImport } from './routes/proyectos.divina-comedia'
+import { Route as ProyectosDioinaRouteImport } from './routes/proyectos.dioina'
 import { Route as ProyectosCuerposQueSeMiranRouteImport } from './routes/proyectos.cuerpos-que-se-miran'
 import { Route as ProyectosBlindWordsCitizenRouteImport } from './routes/proyectos.blind-words-citizen'
 import { Route as ProyectosBlindWordsRouteImport } from './routes/proyectos.blind-words'
@@ -182,6 +183,11 @@ const ProyectosDivinaComediaRoute = ProyectosDivinaComediaRouteImport.update({
   path: '/divina-comedia',
   getParentRoute: () => ProyectosRoute,
 } as any)
+const ProyectosDioinaRoute = ProyectosDioinaRouteImport.update({
+  id: '/dioina',
+  path: '/dioina',
+  getParentRoute: () => ProyectosRoute,
+} as any)
 const ProyectosCuerposQueSeMiranRoute =
   ProyectosCuerposQueSeMiranRouteImport.update({
     id: '/cuerpos-que-se-miran',
@@ -235,6 +241,7 @@ export interface FileRoutesByFullPath {
   '/proyectos/blind-words': typeof ProyectosBlindWordsRoute
   '/proyectos/blind-words-citizen': typeof ProyectosBlindWordsCitizenRoute
   '/proyectos/cuerpos-que-se-miran': typeof ProyectosCuerposQueSeMiranRoute
+  '/proyectos/dioina': typeof ProyectosDioinaRoute
   '/proyectos/divina-comedia': typeof ProyectosDivinaComediaRoute
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
@@ -267,6 +274,7 @@ export interface FileRoutesByTo {
   '/proyectos/blind-words': typeof ProyectosBlindWordsRoute
   '/proyectos/blind-words-citizen': typeof ProyectosBlindWordsCitizenRoute
   '/proyectos/cuerpos-que-se-miran': typeof ProyectosCuerposQueSeMiranRoute
+  '/proyectos/dioina': typeof ProyectosDioinaRoute
   '/proyectos/divina-comedia': typeof ProyectosDivinaComediaRoute
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
@@ -302,6 +310,7 @@ export interface FileRoutesById {
   '/proyectos/blind-words': typeof ProyectosBlindWordsRoute
   '/proyectos/blind-words-citizen': typeof ProyectosBlindWordsCitizenRoute
   '/proyectos/cuerpos-que-se-miran': typeof ProyectosCuerposQueSeMiranRoute
+  '/proyectos/dioina': typeof ProyectosDioinaRoute
   '/proyectos/divina-comedia': typeof ProyectosDivinaComediaRoute
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
@@ -338,6 +347,7 @@ export interface FileRouteTypes {
     | '/proyectos/blind-words'
     | '/proyectos/blind-words-citizen'
     | '/proyectos/cuerpos-que-se-miran'
+    | '/proyectos/dioina'
     | '/proyectos/divina-comedia'
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
@@ -370,6 +380,7 @@ export interface FileRouteTypes {
     | '/proyectos/blind-words'
     | '/proyectos/blind-words-citizen'
     | '/proyectos/cuerpos-que-se-miran'
+    | '/proyectos/dioina'
     | '/proyectos/divina-comedia'
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
@@ -404,6 +415,7 @@ export interface FileRouteTypes {
     | '/proyectos/blind-words'
     | '/proyectos/blind-words-citizen'
     | '/proyectos/cuerpos-que-se-miran'
+    | '/proyectos/dioina'
     | '/proyectos/divina-comedia'
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
@@ -627,6 +639,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosDivinaComediaRouteImport
       parentRoute: typeof ProyectosRoute
     }
+    '/proyectos/dioina': {
+      id: '/proyectos/dioina'
+      path: '/dioina'
+      fullPath: '/proyectos/dioina'
+      preLoaderRoute: typeof ProyectosDioinaRouteImport
+      parentRoute: typeof ProyectosRoute
+    }
     '/proyectos/cuerpos-que-se-miran': {
       id: '/proyectos/cuerpos-que-se-miran'
       path: '/cuerpos-que-se-miran'
@@ -671,6 +690,7 @@ interface ProyectosRouteChildren {
   ProyectosBlindWordsRoute: typeof ProyectosBlindWordsRoute
   ProyectosBlindWordsCitizenRoute: typeof ProyectosBlindWordsCitizenRoute
   ProyectosCuerposQueSeMiranRoute: typeof ProyectosCuerposQueSeMiranRoute
+  ProyectosDioinaRoute: typeof ProyectosDioinaRoute
   ProyectosDivinaComediaRoute: typeof ProyectosDivinaComediaRoute
   ProyectosDulcesConventosRoute: typeof ProyectosDulcesConventosRoute
   ProyectosExtravagantRoute: typeof ProyectosExtravagantRoute
@@ -685,6 +705,7 @@ const ProyectosRouteChildren: ProyectosRouteChildren = {
   ProyectosBlindWordsRoute: ProyectosBlindWordsRoute,
   ProyectosBlindWordsCitizenRoute: ProyectosBlindWordsCitizenRoute,
   ProyectosCuerposQueSeMiranRoute: ProyectosCuerposQueSeMiranRoute,
+  ProyectosDioinaRoute: ProyectosDioinaRoute,
   ProyectosDivinaComediaRoute: ProyectosDivinaComediaRoute,
   ProyectosDulcesConventosRoute: ProyectosDulcesConventosRoute,
   ProyectosExtravagantRoute: ProyectosExtravagantRoute,

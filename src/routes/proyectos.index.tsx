@@ -6,7 +6,7 @@ import { useState } from "react";
 import karmaApp from "@/assets/karma-app.png";
 import potestadPackaging from "@/assets/potestad-packaging-2018.png";
 import extravagantBranding from "@/assets/extravagant-branding-2020.png";
-import dioinaType from "@/assets/dioina-type-2015.png";
+import dioinaType from "@/assets/dioina/3.webp";
 import dulcesConventos from "@/assets/dulces-conventos/5.webp";
 import rhmAsesores from "@/assets/rhm-asesores-branding-digital-2020.png";
 import woManCampaign from "@/assets/wo-man-campana-2022.png";
@@ -90,7 +90,8 @@ const archiveProjects: ArchiveProject[] = [
     type: "Tipografía",
     year: "2015",
     image: dioinaType,
-    alt: "Detalle de las curvas blancas de Dioína sobre fondo rojo",
+    href: "/proyectos/dioina",
+    alt: "La palabra crio en Dioína con la ligadura entre la c y la r",
     areas: ["Tipografía"],
   },
   {
@@ -357,7 +358,7 @@ function ProjectsPage() {
                 <article className="projects-archive-card relative" key={`${project.title}-${project.year}`}>
                   <div className="projects-archive-media" data-contained={project.contain}>
                     <img src={project.image} alt={project.alt} loading="lazy"
-                      style={project.image === dulcesConventos ? { objectPosition: "19% center" } : undefined}
+                      style={project.image === dioinaType ? { objectFit: "contain", backgroundColor: "#6c5d57" } : project.image === dulcesConventos ? { objectPosition: "19% center" } : undefined}
                     />
                   </div>
                   <div className="projects-archive-copy">
