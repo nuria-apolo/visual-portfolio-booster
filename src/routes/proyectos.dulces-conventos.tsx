@@ -14,13 +14,13 @@ import letter from "@/assets/dulces-conventos/7.webp";
 import figs from "@/assets/dulces-conventos/8.webp";
 import boxes from "@/assets/dulces-conventos/9.webp";
 import wrap from "@/assets/dulces-conventos/10.webp";
-import cover from "@/assets/dulces-conventos/11.webp";
+import bottle from "@/assets/dulces-conventos/11.webp";
 import shopping from "@/assets/dulces-conventos/12.webp";
 
 const title = "Dulces Conventos · Identidad y packaging | Srta Serifa";
 const description = "De la boca al cielo. Identidad y packaging para seis productos de repostería conventual de Cádiz, en el taller de Pati Núñez.";
 const url = absoluteAssetUrl("/proyectos/dulces-conventos");
-const image = absoluteAssetUrl(cover);
+const image = absoluteAssetUrl(bags);
 
 export const Route = createFileRoute("/proyectos/dulces-conventos")({
   head: () => ({
@@ -59,7 +59,7 @@ const chapters = [
     text: "Reservamos el color para el nombre de cada producto y su precinto. Así, incluso con la bolsa cerrada, el amarillo delata a los roscos de limón y el azul a los huesos de santos. En la etiqueta, bajo la ilustración, se lee qué convento los elabora y dónde está.",
     photos: [
       { src: menu, alt: "Tarjetón con las seis variedades y sus ilustraciones al estilo de un grabado" },
-      { src: bags, alt: "Bolsas de roscos de limón y huesos de santos con sus precintos" },
+      { src: bottle, alt: "Botella de rompope de Dulces Conventos en un estuche de madera abierto" },
       { src: boxes, alt: "Cajas de bolitas de coco y huesos de santos" },
       { src: figs, alt: "Tarros de higos al licor con precinto rosa e higos en la tapa" },
       { src: letter, alt: "Botellas de rompope junto a una tarjeta firmada por sor María Isabel" },
@@ -80,9 +80,9 @@ function DulcesConventos() {
   return (
     <>
       <main className="ks-story dulces-conventos">
-        <CaseCover title="Dulces Conventos" image={cover}
-          alt="Botella de rompope de Dulces Conventos en un estuche de madera abierto"
-          summary="El encargo del taller de Pati Núñez partía de cinco conventos de clausura de Cádiz que se asociaban para vender sus productos bajo una misma marca, Dulces Conventos.&#10;&#10;Ahí todo es gloria bendita. Literalmente, porque los dulces están hechos por «manos santas» para el disfrute del paladar. Delicatessen que rozan lo pecaminoso, pero hasta un límite admitido por toda religión."
+        <CaseCover title="Dulces Conventos" image={bags}
+          alt="Bolsas de roscos de limón y huesos de santos con sus precintos"
+          summary="Dulces Conventos nace de un workshop de Pati Núñez. El reto era diseñar la identidad y el packaging para cinco conventos de clausura de Cádiz que se asociaban para vender sus productos bajo una misma marca.&#10;&#10;Ahí todo es gloria bendita. Literalmente, porque los dulces están hechos por «manos santas» para el disfrute del paladar. Delicatessen que rozan lo pecaminoso, pero hasta un límite admitido por toda religión."
           facts={[["Fecha", "Mayo de 2019"], ["Diseño", "Identidad y packaging"], ["Autoría", "Nuria"]]}
           action={["Ver el packaging ↓", "#galeria"]} />
         <ArchiveGallery chapters={chapters} />

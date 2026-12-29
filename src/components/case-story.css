@@ -389,6 +389,11 @@ html:has(#blind-media-title:target) {
   .ks-art .ks-example > div:last-child {grid-column:1/-1;gap:12px}
 }
 
+.dulces-conventos .story-cover > img {
+  aspect-ratio: 1096 / 865;
+  object-position: left center;
+}
+
 .dulces-conventos .story-lead p,.protestad .story-lead p,.albarizo .story-lead p {white-space:pre-line}
 .albarizo .story-cover > img {
   background: white;
