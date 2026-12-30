@@ -238,51 +238,74 @@ import photo86 from "@/assets/karma-user-journey.jpg";
 import photo87w800 from "@/assets/project-sizes/pasen-y-piquen-identidad-web-2025.png-800.webp";
 import photo87w1132 from "@/assets/project-sizes/pasen-y-piquen-identidad-web-2025.png-1132.webp";
 import photo87 from "@/assets/pasen-y-piquen-identidad-web-2025.png";
-import photo88w800 from "@/assets/project-sizes/porvera-54-editorial-2018.png-800.webp";
-import photo88w1500 from "@/assets/project-sizes/porvera-54-editorial-2018.png-1500.webp";
-import photo88 from "@/assets/porvera-54-editorial-2018.png";
-import photo89w800 from "@/assets/project-sizes/potestad-packaging-2018.png-800.webp";
-import photo89w1000 from "@/assets/project-sizes/potestad-packaging-2018.png-1000.webp";
-import photo89 from "@/assets/potestad-packaging-2018.png";
-import photo90w800 from "@/assets/project-sizes/projecty-identidad-naming-2018.png-800.webp";
-import photo90w1600 from "@/assets/project-sizes/projecty-identidad-naming-2018.png-1600.webp";
-import photo90 from "@/assets/projecty-identidad-naming-2018.png";
-import photo91w800 from "@/assets/project-sizes/protestad-0-protestad.jpg-800.webp";
-import photo91w1500 from "@/assets/project-sizes/protestad-0-protestad.jpg-1500.webp";
-import photo91 from "@/assets/protestad/0-protestad.jpg";
-import photo92w800 from "@/assets/project-sizes/protestad-1-protestad.jpg-800.webp";
-import photo92w1500 from "@/assets/project-sizes/protestad-1-protestad.jpg-1500.webp";
-import photo92 from "@/assets/protestad/1-protestad.jpg";
-import photo93w800 from "@/assets/project-sizes/protestad-2-protestad.jpg-800.webp";
-import photo93w1500 from "@/assets/project-sizes/protestad-2-protestad.jpg-1500.webp";
-import photo93 from "@/assets/protestad/2-protestad.jpg";
-import photo94w800 from "@/assets/project-sizes/protestad-3-protestad.jpg-800.webp";
-import photo94w1500 from "@/assets/project-sizes/protestad-3-protestad.jpg-1500.webp";
-import photo94 from "@/assets/protestad/3-protestad.jpg";
-import photo95w800 from "@/assets/project-sizes/protestad-4-protestad.jpg-800.webp";
-import photo95w1500 from "@/assets/project-sizes/protestad-4-protestad.jpg-1500.webp";
-import photo95 from "@/assets/protestad/4-protestad.jpg";
-import photo96w800 from "@/assets/project-sizes/protestad-5-protestad.jpg-800.webp";
-import photo96w1500 from "@/assets/project-sizes/protestad-5-protestad.jpg-1500.webp";
-import photo96 from "@/assets/protestad/5-protestad.jpg";
-import photo97w800 from "@/assets/project-sizes/protestad-6-protestad.jpg-800.webp";
-import photo97w1500 from "@/assets/project-sizes/protestad-6-protestad.jpg-1500.webp";
-import photo97 from "@/assets/protestad/6-protestad.jpg";
-import photo98w800 from "@/assets/project-sizes/protestad-7-protestad.jpg-800.webp";
-import photo98w1500 from "@/assets/project-sizes/protestad-7-protestad.jpg-1500.webp";
-import photo98 from "@/assets/protestad/7-protestad.jpg";
-import photo99w800 from "@/assets/project-sizes/protestad-8-protestad.jpg-800.webp";
-import photo99w1500 from "@/assets/project-sizes/protestad-8-protestad.jpg-1500.webp";
-import photo99 from "@/assets/protestad/8-protestad.jpg";
-import photo100w800 from "@/assets/project-sizes/protestad-protestad.gif-800.webp";
-import photo100w1500 from "@/assets/project-sizes/protestad-protestad.gif-1500.webp";
-import photo100 from "@/assets/protestad/protestad.gif";
-import photo101w800 from "@/assets/project-sizes/rhm-asesores-branding-digital-2020.png-800.webp";
-import photo101w1280 from "@/assets/project-sizes/rhm-asesores-branding-digital-2020.png-1280.webp";
-import photo101 from "@/assets/rhm-asesores-branding-digital-2020.png";
-import photo102w800 from "@/assets/project-sizes/wo-man-campana-2022.png-800.webp";
-import photo102w1280 from "@/assets/project-sizes/wo-man-campana-2022.png-1280.webp";
-import photo102 from "@/assets/wo-man-campana-2022.png";
+import photo88w800 from "@/assets/project-sizes/porvera-54-01.webp-800.webp";
+import photo88w1600 from "@/assets/project-sizes/porvera-54-01.webp-1600.webp";
+import photo88 from "@/assets/porvera-54/01.webp";
+import photo89w800 from "@/assets/project-sizes/porvera-54-03.webp-800.webp";
+import photo89w1600 from "@/assets/project-sizes/porvera-54-03.webp-1600.webp";
+import photo89 from "@/assets/porvera-54/03.webp";
+import photo90w800 from "@/assets/project-sizes/porvera-54-04.webp-800.webp";
+import photo90w1600 from "@/assets/project-sizes/porvera-54-04.webp-1600.webp";
+import photo90 from "@/assets/porvera-54/04.webp";
+import photo91w800 from "@/assets/project-sizes/porvera-54-05.webp-800.webp";
+import photo91w1600 from "@/assets/project-sizes/porvera-54-05.webp-1600.webp";
+import photo91 from "@/assets/porvera-54/05.webp";
+import photo92w800 from "@/assets/project-sizes/porvera-54-06.webp-800.webp";
+import photo92w1600 from "@/assets/project-sizes/porvera-54-06.webp-1600.webp";
+import photo92 from "@/assets/porvera-54/06.webp";
+import photo93w800 from "@/assets/project-sizes/porvera-54-07.webp-800.webp";
+import photo93w1600 from "@/assets/project-sizes/porvera-54-07.webp-1600.webp";
+import photo93 from "@/assets/porvera-54/07.webp";
+import photo94w800 from "@/assets/project-sizes/porvera-54-08.webp-800.webp";
+import photo94 from "@/assets/porvera-54/08.webp";
+import photo95w800 from "@/assets/project-sizes/porvera-54-09.webp-800.webp";
+import photo95 from "@/assets/porvera-54/09.webp";
+import photo96w800 from "@/assets/project-sizes/porvera-54-10.webp-800.webp";
+import photo96 from "@/assets/porvera-54/10.webp";
+import photo97w800 from "@/assets/project-sizes/porvera-54-11.webp-800.webp";
+import photo97 from "@/assets/porvera-54/11.webp";
+import photo98w800 from "@/assets/project-sizes/potestad-packaging-2018.png-800.webp";
+import photo98w1000 from "@/assets/project-sizes/potestad-packaging-2018.png-1000.webp";
+import photo98 from "@/assets/potestad-packaging-2018.png";
+import photo99w800 from "@/assets/project-sizes/projecty-identidad-naming-2018.png-800.webp";
+import photo99w1600 from "@/assets/project-sizes/projecty-identidad-naming-2018.png-1600.webp";
+import photo99 from "@/assets/projecty-identidad-naming-2018.png";
+import photo100w800 from "@/assets/project-sizes/protestad-0-protestad.jpg-800.webp";
+import photo100w1500 from "@/assets/project-sizes/protestad-0-protestad.jpg-1500.webp";
+import photo100 from "@/assets/protestad/0-protestad.jpg";
+import photo101w800 from "@/assets/project-sizes/protestad-1-protestad.jpg-800.webp";
+import photo101w1500 from "@/assets/project-sizes/protestad-1-protestad.jpg-1500.webp";
+import photo101 from "@/assets/protestad/1-protestad.jpg";
+import photo102w800 from "@/assets/project-sizes/protestad-2-protestad.jpg-800.webp";
+import photo102w1500 from "@/assets/project-sizes/protestad-2-protestad.jpg-1500.webp";
+import photo102 from "@/assets/protestad/2-protestad.jpg";
+import photo103w800 from "@/assets/project-sizes/protestad-3-protestad.jpg-800.webp";
+import photo103w1500 from "@/assets/project-sizes/protestad-3-protestad.jpg-1500.webp";
+import photo103 from "@/assets/protestad/3-protestad.jpg";
+import photo104w800 from "@/assets/project-sizes/protestad-4-protestad.jpg-800.webp";
+import photo104w1500 from "@/assets/project-sizes/protestad-4-protestad.jpg-1500.webp";
+import photo104 from "@/assets/protestad/4-protestad.jpg";
+import photo105w800 from "@/assets/project-sizes/protestad-5-protestad.jpg-800.webp";
+import photo105w1500 from "@/assets/project-sizes/protestad-5-protestad.jpg-1500.webp";
+import photo105 from "@/assets/protestad/5-protestad.jpg";
+import photo106w800 from "@/assets/project-sizes/protestad-6-protestad.jpg-800.webp";
+import photo106w1500 from "@/assets/project-sizes/protestad-6-protestad.jpg-1500.webp";
+import photo106 from "@/assets/protestad/6-protestad.jpg";
+import photo107w800 from "@/assets/project-sizes/protestad-7-protestad.jpg-800.webp";
+import photo107w1500 from "@/assets/project-sizes/protestad-7-protestad.jpg-1500.webp";
+import photo107 from "@/assets/protestad/7-protestad.jpg";
+import photo108w800 from "@/assets/project-sizes/protestad-8-protestad.jpg-800.webp";
+import photo108w1500 from "@/assets/project-sizes/protestad-8-protestad.jpg-1500.webp";
+import photo108 from "@/assets/protestad/8-protestad.jpg";
+import photo109w800 from "@/assets/project-sizes/protestad-protestad.gif-800.webp";
+import photo109w1500 from "@/assets/project-sizes/protestad-protestad.gif-1500.webp";
+import photo109 from "@/assets/protestad/protestad.gif";
+import photo110w800 from "@/assets/project-sizes/rhm-asesores-branding-digital-2020.png-800.webp";
+import photo110w1280 from "@/assets/project-sizes/rhm-asesores-branding-digital-2020.png-1280.webp";
+import photo110 from "@/assets/rhm-asesores-branding-digital-2020.png";
+import photo111w800 from "@/assets/project-sizes/wo-man-campana-2022.png-800.webp";
+import photo111w1280 from "@/assets/project-sizes/wo-man-campana-2022.png-1280.webp";
+import photo111 from "@/assets/wo-man-campana-2022.png";
 
 export const projectSizes: Record<string, string> = {
   [photo0]: `${photo0w800} 800w, ${photo0} 1440w`,
@@ -373,19 +396,28 @@ export const projectSizes: Record<string, string> = {
   [photo85]: `${photo85w800} 800w, ${photo85w1600} 1600w`,
   [photo86]: `${photo86w800} 800w, ${photo86w1600} 1600w`,
   [photo87]: `${photo87w800} 800w, ${photo87w1132} 1132w`,
-  [photo88]: `${photo88w800} 800w, ${photo88w1500} 1500w`,
-  [photo89]: `${photo89w800} 800w, ${photo89w1000} 1000w`,
+  [photo88]: `${photo88w800} 800w, ${photo88w1600} 1600w`,
+  [photo89]: `${photo89w800} 800w, ${photo89w1600} 1600w`,
   [photo90]: `${photo90w800} 800w, ${photo90w1600} 1600w`,
-  [photo91]: `${photo91w800} 800w, ${photo91w1500} 1500w`,
-  [photo92]: `${photo92w800} 800w, ${photo92w1500} 1500w`,
-  [photo93]: `${photo93w800} 800w, ${photo93w1500} 1500w`,
-  [photo94]: `${photo94w800} 800w, ${photo94w1500} 1500w`,
-  [photo95]: `${photo95w800} 800w, ${photo95w1500} 1500w`,
-  [photo96]: `${photo96w800} 800w, ${photo96w1500} 1500w`,
-  [photo97]: `${photo97w800} 800w, ${photo97w1500} 1500w`,
-  [photo98]: `${photo98w800} 800w, ${photo98w1500} 1500w`,
-  [photo99]: `${photo99w800} 800w, ${photo99w1500} 1500w`,
+  [photo91]: `${photo91w800} 800w, ${photo91w1600} 1600w`,
+  [photo92]: `${photo92w800} 800w, ${photo92w1600} 1600w`,
+  [photo93]: `${photo93w800} 800w, ${photo93w1600} 1600w`,
+  [photo94]: `${photo94w800} 800w, ${photo94} 1500w`,
+  [photo95]: `${photo95w800} 800w, ${photo95} 1500w`,
+  [photo96]: `${photo96w800} 800w, ${photo96} 1500w`,
+  [photo97]: `${photo97w800} 800w, ${photo97} 1500w`,
+  [photo98]: `${photo98w800} 800w, ${photo98w1000} 1000w`,
+  [photo99]: `${photo99w800} 800w, ${photo99w1600} 1600w`,
   [photo100]: `${photo100w800} 800w, ${photo100w1500} 1500w`,
-  [photo101]: `${photo101w800} 800w, ${photo101w1280} 1280w`,
-  [photo102]: `${photo102w800} 800w, ${photo102w1280} 1280w`,
+  [photo101]: `${photo101w800} 800w, ${photo101w1500} 1500w`,
+  [photo102]: `${photo102w800} 800w, ${photo102w1500} 1500w`,
+  [photo103]: `${photo103w800} 800w, ${photo103w1500} 1500w`,
+  [photo104]: `${photo104w800} 800w, ${photo104w1500} 1500w`,
+  [photo105]: `${photo105w800} 800w, ${photo105w1500} 1500w`,
+  [photo106]: `${photo106w800} 800w, ${photo106w1500} 1500w`,
+  [photo107]: `${photo107w800} 800w, ${photo107w1500} 1500w`,
+  [photo108]: `${photo108w800} 800w, ${photo108w1500} 1500w`,
+  [photo109]: `${photo109w800} 800w, ${photo109w1500} 1500w`,
+  [photo110]: `${photo110w800} 800w, ${photo110w1280} 1280w`,
+  [photo111]: `${photo111w800} 800w, ${photo111w1280} 1280w`,
 };

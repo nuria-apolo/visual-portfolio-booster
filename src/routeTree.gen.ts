@@ -32,6 +32,7 @@ import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
 import { Route as PublicacionesTreintaMililitrosRouteImport } from './routes/publicaciones.treinta-mililitros'
 import { Route as PublicacionesSlugRouteImport } from './routes/publicaciones.$slug'
 import { Route as ProyectosProtestadRouteImport } from './routes/proyectos.protestad'
+import { Route as ProyectosPorvera54RouteImport } from './routes/proyectos.porvera-54'
 import { Route as ProyectosKarmaFinancieroRouteImport } from './routes/proyectos.karma-financiero'
 import { Route as ProyectosExtravagantRouteImport } from './routes/proyectos.extravagant'
 import { Route as ProyectosDulcesConventosRouteImport } from './routes/proyectos.dulces-conventos'
@@ -161,6 +162,11 @@ const ProyectosProtestadRoute = ProyectosProtestadRouteImport.update({
   path: '/protestad',
   getParentRoute: () => ProyectosRoute,
 } as any)
+const ProyectosPorvera54Route = ProyectosPorvera54RouteImport.update({
+  id: '/porvera-54',
+  path: '/porvera-54',
+  getParentRoute: () => ProyectosRoute,
+} as any)
 const ProyectosKarmaFinancieroRoute =
   ProyectosKarmaFinancieroRouteImport.update({
     id: '/karma-financiero',
@@ -246,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
+  '/proyectos/porvera-54': typeof ProyectosPorvera54Route
   '/proyectos/protestad': typeof ProyectosProtestadRoute
   '/publicaciones/$slug': typeof PublicacionesSlugRoute
   '/publicaciones/treinta-mililitros': typeof PublicacionesTreintaMililitrosRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
+  '/proyectos/porvera-54': typeof ProyectosPorvera54Route
   '/proyectos/protestad': typeof ProyectosProtestadRoute
   '/publicaciones/$slug': typeof PublicacionesSlugRoute
   '/publicaciones/treinta-mililitros': typeof PublicacionesTreintaMililitrosRoute
@@ -315,6 +323,7 @@ export interface FileRoutesById {
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
+  '/proyectos/porvera-54': typeof ProyectosPorvera54Route
   '/proyectos/protestad': typeof ProyectosProtestadRoute
   '/publicaciones/$slug': typeof PublicacionesSlugRoute
   '/publicaciones/treinta-mililitros': typeof PublicacionesTreintaMililitrosRoute
@@ -352,6 +361,7 @@ export interface FileRouteTypes {
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
     | '/proyectos/karma-financiero'
+    | '/proyectos/porvera-54'
     | '/proyectos/protestad'
     | '/publicaciones/$slug'
     | '/publicaciones/treinta-mililitros'
@@ -385,6 +395,7 @@ export interface FileRouteTypes {
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
     | '/proyectos/karma-financiero'
+    | '/proyectos/porvera-54'
     | '/proyectos/protestad'
     | '/publicaciones/$slug'
     | '/publicaciones/treinta-mililitros'
@@ -420,6 +431,7 @@ export interface FileRouteTypes {
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
     | '/proyectos/karma-financiero'
+    | '/proyectos/porvera-54'
     | '/proyectos/protestad'
     | '/publicaciones/$slug'
     | '/publicaciones/treinta-mililitros'
@@ -611,6 +623,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosProtestadRouteImport
       parentRoute: typeof ProyectosRoute
     }
+    '/proyectos/porvera-54': {
+      id: '/proyectos/porvera-54'
+      path: '/porvera-54'
+      fullPath: '/proyectos/porvera-54'
+      preLoaderRoute: typeof ProyectosPorvera54RouteImport
+      parentRoute: typeof ProyectosRoute
+    }
     '/proyectos/karma-financiero': {
       id: '/proyectos/karma-financiero'
       path: '/karma-financiero'
@@ -695,6 +714,7 @@ interface ProyectosRouteChildren {
   ProyectosDulcesConventosRoute: typeof ProyectosDulcesConventosRoute
   ProyectosExtravagantRoute: typeof ProyectosExtravagantRoute
   ProyectosKarmaFinancieroRoute: typeof ProyectosKarmaFinancieroRoute
+  ProyectosPorvera54Route: typeof ProyectosPorvera54Route
   ProyectosProtestadRoute: typeof ProyectosProtestadRoute
   ProyectosIndexRoute: typeof ProyectosIndexRoute
 }
@@ -710,6 +730,7 @@ const ProyectosRouteChildren: ProyectosRouteChildren = {
   ProyectosDulcesConventosRoute: ProyectosDulcesConventosRoute,
   ProyectosExtravagantRoute: ProyectosExtravagantRoute,
   ProyectosKarmaFinancieroRoute: ProyectosKarmaFinancieroRoute,
+  ProyectosPorvera54Route: ProyectosPorvera54Route,
   ProyectosProtestadRoute: ProyectosProtestadRoute,
   ProyectosIndexRoute: ProyectosIndexRoute,
 }

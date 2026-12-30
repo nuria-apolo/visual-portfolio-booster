@@ -12,7 +12,7 @@ import dulcesConventos from "@/assets/dulces-conventos/5.webp";
 import rhmAsesores from "@/assets/rhm-asesores-branding-digital-2020.png";
 import woManCampaign from "@/assets/wo-man-campana-2022.png";
 import casitaMontessoriNubes from "@/assets/casita-montessori-nubes-identidad-web-2025.png";
-import porvera54 from "@/assets/porvera-54-editorial-2018.png";
+import porvera54 from "@/assets/porvera-54/04.webp";
 import pasenYPiquen from "@/assets/pasen-y-piquen-identidad-web-2025.png";
 import projecty from "@/assets/projecty-identidad-naming-2018.png";
 import daysOfType from "@/assets/36-days-of-type-ilustracion-2015.png";
@@ -131,9 +131,10 @@ const archiveProjects: ArchiveProject[] = [
   {
     title: "Porvera 54",
     type: "Editorial",
-    year: "2018",
+    year: "2014",
+    href: "/proyectos/porvera-54",
     image: porvera54,
-    alt: "Portada editorial de Porvera 54 en negro, gris y rojo",
+    alt: "Porvera 54, una a roja sobre una página negra del libro",
     areas: ["Editorial"],
   },
   {
