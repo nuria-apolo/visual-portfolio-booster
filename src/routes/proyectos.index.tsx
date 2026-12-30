@@ -9,7 +9,7 @@ import potestadPackaging from "@/assets/potestad-packaging-2018.png";
 import extravagantBranding from "@/assets/extravagant-branding-2020.png";
 import dioinaType from "@/assets/dioina/3.webp";
 import dulcesConventos from "@/assets/dulces-conventos/5.webp";
-import rhmAsesores from "@/assets/rhm-asesores-branding-digital-2020.png";
+import rhmAsesores from "@/assets/rhm/07.webp";
 import woManCampaign from "@/assets/wo-man-campana-2022.png";
 import casitaMontessoriNubes from "@/assets/casita-montessori-nubes-identidad-web-2025.png";
 import porvera54 from "@/assets/porvera-54/04.webp";
@@ -105,11 +105,12 @@ const archiveProjects: ArchiveProject[] = [
     areas: ["Branding", "Packaging"],
   },
   {
-    title: "RHM Asesores",
+    title: "Grupo RHM",
     type: "Branding + digital",
-    year: "2020",
+    year: "2016",
+    href: "/proyectos/grupo-rhm",
     image: rhmAsesores,
-    alt: "Aplicación de la identidad de RHM Asesores en un soporte publicitario urbano",
+    alt: "Aplicación de la identidad de Grupo RHM en un soporte publicitario urbano",
     areas: ["Branding", "Digital"],
   },
   {

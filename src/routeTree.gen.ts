@@ -35,6 +35,7 @@ import { Route as ProyectosProtestadRouteImport } from './routes/proyectos.prote
 import { Route as ProyectosProjectyRouteImport } from './routes/proyectos.projecty'
 import { Route as ProyectosPorvera54RouteImport } from './routes/proyectos.porvera-54'
 import { Route as ProyectosKarmaFinancieroRouteImport } from './routes/proyectos.karma-financiero'
+import { Route as ProyectosGrupoRhmRouteImport } from './routes/proyectos.grupo-rhm'
 import { Route as ProyectosExtravagantRouteImport } from './routes/proyectos.extravagant'
 import { Route as ProyectosDulcesConventosRouteImport } from './routes/proyectos.dulces-conventos'
 import { Route as ProyectosDivinaComediaRouteImport } from './routes/proyectos.divina-comedia'
@@ -179,6 +180,11 @@ const ProyectosKarmaFinancieroRoute =
     path: '/karma-financiero',
     getParentRoute: () => ProyectosRoute,
   } as any)
+const ProyectosGrupoRhmRoute = ProyectosGrupoRhmRouteImport.update({
+  id: '/grupo-rhm',
+  path: '/grupo-rhm',
+  getParentRoute: () => ProyectosRoute,
+} as any)
 const ProyectosExtravagantRoute = ProyectosExtravagantRouteImport.update({
   id: '/extravagant',
   path: '/extravagant',
@@ -257,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/proyectos/divina-comedia': typeof ProyectosDivinaComediaRoute
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
+  '/proyectos/grupo-rhm': typeof ProyectosGrupoRhmRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
   '/proyectos/porvera-54': typeof ProyectosPorvera54Route
   '/proyectos/projecty': typeof ProyectosProjectyRoute
@@ -292,6 +299,7 @@ export interface FileRoutesByTo {
   '/proyectos/divina-comedia': typeof ProyectosDivinaComediaRoute
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
+  '/proyectos/grupo-rhm': typeof ProyectosGrupoRhmRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
   '/proyectos/porvera-54': typeof ProyectosPorvera54Route
   '/proyectos/projecty': typeof ProyectosProjectyRoute
@@ -330,6 +338,7 @@ export interface FileRoutesById {
   '/proyectos/divina-comedia': typeof ProyectosDivinaComediaRoute
   '/proyectos/dulces-conventos': typeof ProyectosDulcesConventosRoute
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
+  '/proyectos/grupo-rhm': typeof ProyectosGrupoRhmRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
   '/proyectos/porvera-54': typeof ProyectosPorvera54Route
   '/proyectos/projecty': typeof ProyectosProjectyRoute
@@ -369,6 +378,7 @@ export interface FileRouteTypes {
     | '/proyectos/divina-comedia'
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
+    | '/proyectos/grupo-rhm'
     | '/proyectos/karma-financiero'
     | '/proyectos/porvera-54'
     | '/proyectos/projecty'
@@ -404,6 +414,7 @@ export interface FileRouteTypes {
     | '/proyectos/divina-comedia'
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
+    | '/proyectos/grupo-rhm'
     | '/proyectos/karma-financiero'
     | '/proyectos/porvera-54'
     | '/proyectos/projecty'
@@ -441,6 +452,7 @@ export interface FileRouteTypes {
     | '/proyectos/divina-comedia'
     | '/proyectos/dulces-conventos'
     | '/proyectos/extravagant'
+    | '/proyectos/grupo-rhm'
     | '/proyectos/karma-financiero'
     | '/proyectos/porvera-54'
     | '/proyectos/projecty'
@@ -656,6 +668,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosKarmaFinancieroRouteImport
       parentRoute: typeof ProyectosRoute
     }
+    '/proyectos/grupo-rhm': {
+      id: '/proyectos/grupo-rhm'
+      path: '/grupo-rhm'
+      fullPath: '/proyectos/grupo-rhm'
+      preLoaderRoute: typeof ProyectosGrupoRhmRouteImport
+      parentRoute: typeof ProyectosRoute
+    }
     '/proyectos/extravagant': {
       id: '/proyectos/extravagant'
       path: '/extravagant'
@@ -732,6 +751,7 @@ interface ProyectosRouteChildren {
   ProyectosDivinaComediaRoute: typeof ProyectosDivinaComediaRoute
   ProyectosDulcesConventosRoute: typeof ProyectosDulcesConventosRoute
   ProyectosExtravagantRoute: typeof ProyectosExtravagantRoute
+  ProyectosGrupoRhmRoute: typeof ProyectosGrupoRhmRoute
   ProyectosKarmaFinancieroRoute: typeof ProyectosKarmaFinancieroRoute
   ProyectosPorvera54Route: typeof ProyectosPorvera54Route
   ProyectosProjectyRoute: typeof ProyectosProjectyRoute
@@ -749,6 +769,7 @@ const ProyectosRouteChildren: ProyectosRouteChildren = {
   ProyectosDivinaComediaRoute: ProyectosDivinaComediaRoute,
   ProyectosDulcesConventosRoute: ProyectosDulcesConventosRoute,
   ProyectosExtravagantRoute: ProyectosExtravagantRoute,
+  ProyectosGrupoRhmRoute: ProyectosGrupoRhmRoute,
   ProyectosKarmaFinancieroRoute: ProyectosKarmaFinancieroRoute,
   ProyectosPorvera54Route: ProyectosPorvera54Route,
   ProyectosProjectyRoute: ProyectosProjectyRoute,

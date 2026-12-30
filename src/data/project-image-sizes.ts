@@ -324,12 +324,25 @@ import photo116 from "@/assets/protestad/8-protestad.jpg";
 import photo117w800 from "@/assets/project-sizes/protestad-protestad.gif-800.webp";
 import photo117w1500 from "@/assets/project-sizes/protestad-protestad.gif-1500.webp";
 import photo117 from "@/assets/protestad/protestad.gif";
-import photo118w800 from "@/assets/project-sizes/rhm-asesores-branding-digital-2020.png-800.webp";
-import photo118w1280 from "@/assets/project-sizes/rhm-asesores-branding-digital-2020.png-1280.webp";
-import photo118 from "@/assets/rhm-asesores-branding-digital-2020.png";
-import photo119w800 from "@/assets/project-sizes/wo-man-campana-2022.png-800.webp";
-import photo119w1280 from "@/assets/project-sizes/wo-man-campana-2022.png-1280.webp";
-import photo119 from "@/assets/wo-man-campana-2022.png";
+import photo118w800 from "@/assets/project-sizes/rhm-02.webp-800.webp";
+import photo118 from "@/assets/rhm/02.webp";
+import photo119w800 from "@/assets/project-sizes/rhm-03.webp-800.webp";
+import photo119 from "@/assets/rhm/03.webp";
+import photo120w800 from "@/assets/project-sizes/rhm-04.webp-800.webp";
+import photo120 from "@/assets/rhm/04.webp";
+import photo121w800 from "@/assets/project-sizes/rhm-05.webp-800.webp";
+import photo121 from "@/assets/rhm/05.webp";
+import photo122w800 from "@/assets/project-sizes/rhm-06.webp-800.webp";
+import photo122 from "@/assets/rhm/06.webp";
+import photo123w800 from "@/assets/project-sizes/rhm-07.webp-800.webp";
+import photo123 from "@/assets/rhm/07.webp";
+import photo124w800 from "@/assets/project-sizes/rhm-08.webp-800.webp";
+import photo124 from "@/assets/rhm/08.webp";
+import photo125w800 from "@/assets/project-sizes/rhm-10.webp-800.webp";
+import photo125 from "@/assets/rhm/10.webp";
+import photo126w800 from "@/assets/project-sizes/wo-man-campana-2022.png-800.webp";
+import photo126w1280 from "@/assets/project-sizes/wo-man-campana-2022.png-1280.webp";
+import photo126 from "@/assets/wo-man-campana-2022.png";
 
 export const projectSizes: Record<string, string> = {
   [photo0]: `${photo0w800} 800w, ${photo0} 1440w`,
@@ -450,6 +463,13 @@ export const projectSizes: Record<string, string> = {
   [photo115]: `${photo115w800} 800w, ${photo115w1500} 1500w`,
   [photo116]: `${photo116w800} 800w, ${photo116w1500} 1500w`,
   [photo117]: `${photo117w800} 800w, ${photo117w1500} 1500w`,
-  [photo118]: `${photo118w800} 800w, ${photo118w1280} 1280w`,
-  [photo119]: `${photo119w800} 800w, ${photo119w1280} 1280w`,
+  [photo118]: `${photo118w800} 800w, ${photo118} 1500w`,
+  [photo119]: `${photo119w800} 800w, ${photo119} 1500w`,
+  [photo120]: `${photo120w800} 800w, ${photo120} 1500w`,
+  [photo121]: `${photo121w800} 800w, ${photo121} 1500w`,
+  [photo122]: `${photo122w800} 800w, ${photo122} 1413w`,
+  [photo123]: `${photo123w800} 800w, ${photo123} 1500w`,
+  [photo124]: `${photo124w800} 800w, ${photo124} 1500w`,
+  [photo125]: `${photo125w800} 800w, ${photo125} 1500w`,
+  [photo126]: `${photo126w800} 800w, ${photo126w1280} 1280w`,
 };

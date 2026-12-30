@@ -459,9 +459,6 @@ body[data-night] .portfolio-shell .pick-meta > span {
   --pill-wash: rgb(26 26 30 / 79%);
   color:var(--ink);
 }
-@media (min-width: 681px) {
-  body[data-night] .portfolio-shell::after {background:linear-gradient(transparent,var(--portfolio-canvas))}
-}
 body[data-night] .portfolio-shell :is(.projects-hero-copy,.selected-cases,.editorial-columns,.publication-books,.note-panel,.book-note,.bio-story,.service-faq,.about-faq,.work-areas,.legal-section,.services-area-grid article) {
  background:var(--surface);color:var(--ink)
 }
