@@ -85,8 +85,8 @@ export const Route = createFileRoute("/publicaciones/$slug")({
                   "@type": "ImageObject",
                   url: absoluteAssetUrl(article.coverImage),
                   caption: article.coverAlt,
-                  width: 1730,
-                  height: 909,
+                  width: article.slug === "design-tokens-que-son" ? 1254 : 1730,
+                  height: article.slug === "design-tokens-que-son" ? 1254 : 909,
                 },
                 isPartOf: {
                   "@type": "Blog",

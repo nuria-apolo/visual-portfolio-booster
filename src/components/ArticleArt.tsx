@@ -1,4 +1,5 @@
 import ink from "@/assets/inteligencia-artesanal.webp";
+import tokensInk from "@/assets/design-tokens-tinta-v1.png";
 import { articleBySlug, type articles } from "@/data/articles";
 
 // Each position is a square in the two-column ink illustration sheet.
@@ -14,10 +15,10 @@ const drawings: Record<string, [number, string]> = {
 };
 
 export function InkDrawing({ slug }: { slug: string }) {
-  if (slug === "inteligencia-artesanal") {
+  if (slug === "inteligencia-artesanal" || slug === "design-tokens-que-son") {
     const article = articleBySlug.get(slug)!;
     return <span role="img" aria-label={article.coverAlt} style={{
-      backgroundImage: `url(${ink})`, backgroundSize: "contain", filter: "url(#article-ink)",
+      backgroundImage: `url(${slug === "design-tokens-que-son" ? tokensInk : ink})`, backgroundSize: "contain", filter: "url(#article-ink)",
     }} />;
   }
   const drawing = drawings[slug];
@@ -29,6 +30,6 @@ export function InkDrawing({ slug }: { slug: string }) {
 
 export function ArticleArt({ article, color }: { article: typeof articles[number]; color?: string }) {
   const drawing = drawings[article.slug];
-  if (!drawing && article.slug !== "inteligencia-artesanal") return <div className="pick-art"><img src={article.coverImage} alt={article.coverAlt} /></div>;
+  if (!drawing && article.slug !== "inteligencia-artesanal" && article.slug !== "design-tokens-que-son") return <div className="pick-art"><img src={article.coverImage} alt={article.coverAlt} /></div>;
   return <div className={`article-art ${color}`}><InkDrawing slug={article.slug} /></div>;
 }

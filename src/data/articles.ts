@@ -1,3 +1,4 @@
+import coverDesignTokens from "@/assets/design-tokens-tinta-v1.png";
 import coverArtesanal from "@/assets/inteligencia-artesanal-social.png";
 import coverQueEsInteligenciaArtificial from "@/assets/article-cover-que-es-inteligencia-artificial-v2.png";
 import coverBrandSystemDesignSystem from "@/assets/article-cover-brand-system-design-system-v5.png";
@@ -64,8 +65,8 @@ export const articles: Article[] = [
     "sistema de marca",
     "tokens de diseño"
   ],
-  "coverImage": coverDisenarSistemas,
-  "coverAlt": "Los pliegues de una hoja de papel forman una fila de casas",
+  "coverImage": coverDesignTokens,
+  "coverAlt": "Un libro de muestras transforma sus formas en una interfaz digital",
   "sections": [
     {
       "heading": "¿Qué son los design tokens?",
