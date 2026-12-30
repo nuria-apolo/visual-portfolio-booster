@@ -32,6 +32,7 @@ import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
 import { Route as PublicacionesTreintaMililitrosRouteImport } from './routes/publicaciones.treinta-mililitros'
 import { Route as PublicacionesSlugRouteImport } from './routes/publicaciones.$slug'
 import { Route as ProyectosProtestadRouteImport } from './routes/proyectos.protestad'
+import { Route as ProyectosProjectyRouteImport } from './routes/proyectos.projecty'
 import { Route as ProyectosPorvera54RouteImport } from './routes/proyectos.porvera-54'
 import { Route as ProyectosKarmaFinancieroRouteImport } from './routes/proyectos.karma-financiero'
 import { Route as ProyectosExtravagantRouteImport } from './routes/proyectos.extravagant'
@@ -162,6 +163,11 @@ const ProyectosProtestadRoute = ProyectosProtestadRouteImport.update({
   path: '/protestad',
   getParentRoute: () => ProyectosRoute,
 } as any)
+const ProyectosProjectyRoute = ProyectosProjectyRouteImport.update({
+  id: '/projecty',
+  path: '/projecty',
+  getParentRoute: () => ProyectosRoute,
+} as any)
 const ProyectosPorvera54Route = ProyectosPorvera54RouteImport.update({
   id: '/porvera-54',
   path: '/porvera-54',
@@ -253,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
   '/proyectos/porvera-54': typeof ProyectosPorvera54Route
+  '/proyectos/projecty': typeof ProyectosProjectyRoute
   '/proyectos/protestad': typeof ProyectosProtestadRoute
   '/publicaciones/$slug': typeof PublicacionesSlugRoute
   '/publicaciones/treinta-mililitros': typeof PublicacionesTreintaMililitrosRoute
@@ -287,6 +294,7 @@ export interface FileRoutesByTo {
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
   '/proyectos/porvera-54': typeof ProyectosPorvera54Route
+  '/proyectos/projecty': typeof ProyectosProjectyRoute
   '/proyectos/protestad': typeof ProyectosProtestadRoute
   '/publicaciones/$slug': typeof PublicacionesSlugRoute
   '/publicaciones/treinta-mililitros': typeof PublicacionesTreintaMililitrosRoute
@@ -324,6 +332,7 @@ export interface FileRoutesById {
   '/proyectos/extravagant': typeof ProyectosExtravagantRoute
   '/proyectos/karma-financiero': typeof ProyectosKarmaFinancieroRoute
   '/proyectos/porvera-54': typeof ProyectosPorvera54Route
+  '/proyectos/projecty': typeof ProyectosProjectyRoute
   '/proyectos/protestad': typeof ProyectosProtestadRoute
   '/publicaciones/$slug': typeof PublicacionesSlugRoute
   '/publicaciones/treinta-mililitros': typeof PublicacionesTreintaMililitrosRoute
@@ -362,6 +371,7 @@ export interface FileRouteTypes {
     | '/proyectos/extravagant'
     | '/proyectos/karma-financiero'
     | '/proyectos/porvera-54'
+    | '/proyectos/projecty'
     | '/proyectos/protestad'
     | '/publicaciones/$slug'
     | '/publicaciones/treinta-mililitros'
@@ -396,6 +406,7 @@ export interface FileRouteTypes {
     | '/proyectos/extravagant'
     | '/proyectos/karma-financiero'
     | '/proyectos/porvera-54'
+    | '/proyectos/projecty'
     | '/proyectos/protestad'
     | '/publicaciones/$slug'
     | '/publicaciones/treinta-mililitros'
@@ -432,6 +443,7 @@ export interface FileRouteTypes {
     | '/proyectos/extravagant'
     | '/proyectos/karma-financiero'
     | '/proyectos/porvera-54'
+    | '/proyectos/projecty'
     | '/proyectos/protestad'
     | '/publicaciones/$slug'
     | '/publicaciones/treinta-mililitros'
@@ -623,6 +635,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProyectosProtestadRouteImport
       parentRoute: typeof ProyectosRoute
     }
+    '/proyectos/projecty': {
+      id: '/proyectos/projecty'
+      path: '/projecty'
+      fullPath: '/proyectos/projecty'
+      preLoaderRoute: typeof ProyectosProjectyRouteImport
+      parentRoute: typeof ProyectosRoute
+    }
     '/proyectos/porvera-54': {
       id: '/proyectos/porvera-54'
       path: '/porvera-54'
@@ -715,6 +734,7 @@ interface ProyectosRouteChildren {
   ProyectosExtravagantRoute: typeof ProyectosExtravagantRoute
   ProyectosKarmaFinancieroRoute: typeof ProyectosKarmaFinancieroRoute
   ProyectosPorvera54Route: typeof ProyectosPorvera54Route
+  ProyectosProjectyRoute: typeof ProyectosProjectyRoute
   ProyectosProtestadRoute: typeof ProyectosProtestadRoute
   ProyectosIndexRoute: typeof ProyectosIndexRoute
 }
@@ -731,6 +751,7 @@ const ProyectosRouteChildren: ProyectosRouteChildren = {
   ProyectosExtravagantRoute: ProyectosExtravagantRoute,
   ProyectosKarmaFinancieroRoute: ProyectosKarmaFinancieroRoute,
   ProyectosPorvera54Route: ProyectosPorvera54Route,
+  ProyectosProjectyRoute: ProyectosProjectyRoute,
   ProyectosProtestadRoute: ProyectosProtestadRoute,
   ProyectosIndexRoute: ProyectosIndexRoute,
 }

@@ -22,6 +22,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/proyectos/extravagant", lastmod: "2026-12-28", changefreq: "yearly", priority: "0.6" },
           { path: "/proyectos/divina-comedia", lastmod: "2026-12-28", changefreq: "yearly", priority: "0.6" },
           { path: "/proyectos/dioina", lastmod: "2026-12-29", changefreq: "yearly", priority: "0.6" },
+          { path: "/proyectos/projecty", lastmod: "2026-12-30", changefreq: "yearly", priority: "0.6" },
           { path: "/proyectos/porvera-54", lastmod: "2026-12-30", changefreq: "yearly", priority: "0.6" },
           { path: "/proyectos/dulces-conventos", lastmod: "2026-12-29", changefreq: "yearly", priority: "0.6" },
           { path: "/proyectos/protestad", lastmod: "2026-12-29", changefreq: "yearly", priority: "0.6" },

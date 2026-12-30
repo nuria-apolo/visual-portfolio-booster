@@ -14,7 +14,7 @@ import woManCampaign from "@/assets/wo-man-campana-2022.png";
 import casitaMontessoriNubes from "@/assets/casita-montessori-nubes-identidad-web-2025.png";
 import porvera54 from "@/assets/porvera-54/04.webp";
 import pasenYPiquen from "@/assets/pasen-y-piquen-identidad-web-2025.png";
-import projecty from "@/assets/projecty-identidad-naming-2018.png";
+import projecty from "@/assets/projecty/02.webp";
 import daysOfType from "@/assets/36-days-of-type-ilustracion-2015.png";
 import cuerpos from "@/assets/cuerpos-que-se-miran/archivo.webp";
 import albarizo from "@/assets/albarizo/lunas.png";
@@ -149,6 +149,7 @@ const archiveProjects: ArchiveProject[] = [
     title: "Projecty",
     type: "Identidad + naming",
     year: "2018",
+    href: "/proyectos/projecty",
     image: projecty,
     alt: "Aplicaciones de la identidad de Projecty en blanco y violeta",
     areas: ["Identidad"],
