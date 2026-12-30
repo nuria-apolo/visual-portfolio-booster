@@ -1364,35 +1364,38 @@ body:has(.book-note[open]) {overflow:hidden}
   }
 }
 
-@media screen and (forced-colors: none) and (not (prefers-reduced-transparency: reduce)) {
+/* El cristal funciona también si el navegador desconoce la preferencia de transparencia. */
+.portfolio-shell::after,
+.mobile-menu-base {
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-mask-image: linear-gradient(transparent, #0006 30%, #000 80%);
+  mask-image: linear-gradient(transparent, #0006 30%, #000 80%);
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   .portfolio-shell::after, .mobile-menu-base {
-    -webkit-backdrop-filter: blur(14px) saturate(125%);
-    backdrop-filter: blur(14px) saturate(125%);
-    -webkit-mask-image: linear-gradient(transparent, #0003 25%, #000 85%);
-    mask-image: linear-gradient(transparent, #0003 25%, #000 85%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
-/* En escritorio el pie se despeja al terminar el recorrido. */
-@media screen and (min-width: 681px) and (forced-colors: none) {
+/* Despejar el pie solo cuando se admite el intervalo de la animación. */
+@media screen and (min-width: 681px) {
   .portfolio-shell::after {
     content: "";
     position: fixed;
     inset: auto 0 0;
-    height: 10vh;
-    height: 10svh;
+    height: clamp(80px, 13vh, 144px);
     pointer-events: none;
     z-index: 30;
   }
-  @supports (animation-timeline: scroll()) {
+  @supports (animation-timeline: scroll(root block)) and (animation-range: calc(100% - 13vh) 100%) {
     .portfolio-shell::after {
       animation: clear-footer linear both;
       animation-timeline: scroll(root block);
-      animation-range: calc(100% - 10svh) 100%;
+      animation-range: calc(100% - 13vh) 100%;
     }
-  }
-  @supports not (animation-timeline: scroll()) {
-    .portfolio-shell::after { height: min(10vh, 58px); }
   }
 }
 @keyframes clear-footer {

@@ -65,7 +65,7 @@ const chapters = [
   },
   {
     title: "Tú, con punto",
-    text: "En los carteles, una sola palabra comparte espacio con un retrato. La franja de color cambia de una pieza a otra y vuelve a aparecer en la web para identificar a las personas del equipo.",
+    text: "Quería que la asesoría se sintiera cercana desde el primer cartel. Por eso elegí retratos en primer plano y el «tú.» para hablar directamente a quien los mira. En la web, los colores de la campaña identifican a cada persona del equipo.",
     photos: [
       { src: posters, size: [1500, 1052] as const, alt: "Retratos de la campaña «tú.» con franjas verdes y moradas" },
       { src: tablets, size: [1500, 900] as const, alt: "Páginas de la asesoría y fichas del equipo en tabletas" },

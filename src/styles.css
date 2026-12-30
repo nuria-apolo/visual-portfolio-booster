@@ -2109,6 +2109,16 @@ body:has(.construction-page) {
   gap: 1rem;
 }
 
+.about-details .about-skills-grid {
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, 30%)), 1fr));
+}
+
+.about-details .about-skill-card > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .about-skill-tags {
   display: flex;
   flex-wrap: wrap;
