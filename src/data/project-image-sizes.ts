@@ -340,9 +340,11 @@ import photo124w800 from "@/assets/project-sizes/rhm-08.webp-800.webp";
 import photo124 from "@/assets/rhm/08.webp";
 import photo125w800 from "@/assets/project-sizes/rhm-10.webp-800.webp";
 import photo125 from "@/assets/rhm/10.webp";
-import photo126w800 from "@/assets/project-sizes/wo-man-campana-2022.png-800.webp";
-import photo126w1280 from "@/assets/project-sizes/wo-man-campana-2022.png-1280.webp";
-import photo126 from "@/assets/wo-man-campana-2022.png";
+import photo126w800 from "@/assets/project-sizes/rhm-motion.webp-800.webp";
+import photo126 from "@/assets/rhm/motion.webp";
+import photo127w800 from "@/assets/project-sizes/wo-man-campana-2022.png-800.webp";
+import photo127w1280 from "@/assets/project-sizes/wo-man-campana-2022.png-1280.webp";
+import photo127 from "@/assets/wo-man-campana-2022.png";
 
 export const projectSizes: Record<string, string> = {
   [photo0]: `${photo0w800} 800w, ${photo0} 1440w`,
@@ -471,5 +473,6 @@ export const projectSizes: Record<string, string> = {
   [photo123]: `${photo123w800} 800w, ${photo123} 1500w`,
   [photo124]: `${photo124w800} 800w, ${photo124} 1500w`,
   [photo125]: `${photo125w800} 800w, ${photo125} 1500w`,
-  [photo126]: `${photo126w800} 800w, ${photo126w1280} 1280w`,
+  [photo126]: `${photo126w800} 800w, ${photo126} 1600w`,
+  [photo127]: `${photo127w800} 800w, ${photo127w1280} 1280w`,
 };

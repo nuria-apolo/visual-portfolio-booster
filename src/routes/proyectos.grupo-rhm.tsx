@@ -12,7 +12,7 @@ import sign from "@/assets/rhm/05.webp";
 import stamp from "@/assets/rhm/06.webp";
 import cover from "@/assets/rhm/07.webp";
 import posters from "@/assets/rhm/08.webp";
-import motion from "@/assets/rhm/motion.gif";
+import motion from "@/assets/rhm/motion.webp";
 import tablets from "@/assets/rhm/10.webp";
 import desktop from "@/assets/rhm/11.webp";
 
@@ -48,7 +48,7 @@ const chapters = [
     text: "Al girar el apretón de manos, las muñecas quedan en vertical y el dibujo se estrecha. Así cabe junto a las tres letras de rhm y deja sitio para el nombre de cada servicio.",
     photos: [
       { src: handshake, size: [2000, 1250] as const, alt: "Apretón de manos en azul sobre fondo blanco" },
-      { src: motion, size: [3500, 2188] as const, alt: "Animación del apretón de manos de RHM" },
+      { src: motion, size: [1600, 1000] as const, alt: "Animación del apretón de manos de RHM" },
       { src: logo, size: [1500, 1060] as const, alt: "Logotipo de RHM con las manos en vertical junto a las tres letras minúsculas" },
     ],
   },

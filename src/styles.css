@@ -2043,20 +2043,35 @@ body:has(.construction-page) {
 
 .about-inline-link {
   display: inline-flex;
-  vertical-align: -0.22em;
-  text-decoration: none;
-  transition: transform 180ms var(--ease-out-expo);
-}
-
-.about-inline-link:hover,
-.about-inline-link:focus-visible {
-  transform: translateY(-1px) scale(1.04);
-}
-
-.about-inline-link:focus-visible {
+  vertical-align: middle;
+  margin-inline: 0.16em;
   border-radius: 0.4em;
-  outline: 2px solid rgba(23, 23, 23, 0.4);
+  text-decoration: none;
+}
+
+.about-inline-link .about-inline-image {
+  width: max(24px, 1.4em);
+  height: max(24px, 1.4em);
+  margin: 0;
+  font-size: inherit;
+  object-fit: contain;
+}
+
+.about-inline-link:focus-visible {
+  outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-inline-link {
+    transition: transform 200ms ease-out;
+  }
+  .about-inline-link:is(:hover, :focus-visible) {
+    transform: translateY(-0.15em) rotate(-7deg) scale(1.16);
+  }
+  .about-inline-link:active {
+    transform: scale(0.94);
+  }
 }
 
 .about-inline-icon-light {

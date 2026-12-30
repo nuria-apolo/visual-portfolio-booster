@@ -18,14 +18,14 @@ const rows = [];
 for(const path of [...sources].sort()){
   const bytes = statSync(path).size;
   if(bytes<65000) continue;
-  const {width, delay} = await sharp(path).metadata();
+  const {width, delay, pages} = await sharp(path).metadata();
   // WebP encoding replaces zero-duration GIF frames with 100 ms. Keep the original.
   if(path.endsWith(".gif") && delay?.includes(0)) continue;
   const id = "photo"+rows.length;
   const variants = [];
   for(const w of new Set([Math.min(width,800),Math.min(width,1600)])){
     if(w===width && path.endsWith(".webp")) continue;
-    const animated = path.endsWith(".gif");
+    const animated = pages > 1;
     const input = animated ? sharp(path,{animated:true}) : sharp(path).rotate();
     const data = await input.resize(w).webp({quality:87,effort:5}).toBuffer();
     if(data.length>=bytes*0.88) continue;

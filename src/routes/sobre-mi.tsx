@@ -6,13 +6,13 @@ import museIcon from "@/assets/muse-badge.png";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AnimatedBioPortrait } from "@/components/AnimatedBioPortrait";
-import apoloIcon from "@/assets/apolo-badge.png";
-import salvartesIcon from "@/assets/salvartes-badge.png";
-import laBasadIcon from "@/assets/la-basad-badge.png";
-import escuelaArteIcon from "@/assets/escuela-arte-jerez-badge.png";
-import uocIcon from "@/assets/uoc-badge.png";
-import nocodehackersIcon from "@/assets/nocodehackers-badge.png";
-import wkDesignIcon from "@/assets/wk-design-graduate-badge.png";
+import apoloIcon from "@/assets/apolo-badge.webp";
+import salvartesIcon from "@/assets/salvartes-badge.webp";
+import laBasadIcon from "@/assets/la-basad-badge.webp";
+import escuelaArteIcon from "@/assets/escuela-arte-jerez-badge.webp";
+import uocIcon from "@/assets/uoc-badge.webp";
+import nocodehackersIcon from "@/assets/nocodehackers-badge.webp";
+import wkDesignIcon from "@/assets/wk-design-graduate-badge.webp";
 import framerIcon from "@/assets/framer-badge.png";
 import figmaIcon from "@/assets/figma-badge.png";
 import claudeIcon from "@/assets/claude-badge.png";
@@ -184,7 +184,15 @@ function AboutPage() {
             <p>
               En 2013 comencé a colaborar como diseñadora gráfica en el estudio de Identidad &amp;
               Packaging, Salvartes{" "}
-              <img className="about-inline-image" src={salvartesIcon} alt="Salvartes" />. Más
+              <a
+                className="about-inline-link"
+                href="https://es.linkedin.com/company/salvartesdesign"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Visitar Salvartes en LinkedIn"
+              >
+                <img className="about-inline-image" src={salvartesIcon} alt="" />
+              </a>. Más
               adelante, en 2019, comencé mi andadura como docente en el Máster de Diseño gráfico y
               entornos digitales de La Basad, School of Bcn
               <a
@@ -290,8 +298,9 @@ function AboutPage() {
                   alt="Escuela de Arte y Superior de Jerez"
                 />
               </a>
-              . Después de algunos workshops relevantes, decidí formarme en el Instituto Tramontana
-              ampliando mis conocimientos de producto digital con el WK Design Graduate
+              . También hice un workshop de packaging con <strong>Pati Núñez</strong>, la primera
+              mujer en recibir el Premio Nacional de Diseño (2007). Para profundizar en el diseño
+              de producto digital, cursé el WK Design Graduate del Instituto <span className="whitespace-nowrap">Tramontana
               <a
                 className="about-inline-link"
                 href="http://tramontana.net/designgraduate/"
@@ -300,8 +309,8 @@ function AboutPage() {
                 aria-label="Visitar Design Graduate"
               >
                 <img className="about-inline-image" src={wkDesignIcon} alt="WK Design Graduate" />
-              </a>{" "}
-              y con algunos talleres de los chicos de Nocodehackers
+              </a></span>{" "}
+              y participé en varios talleres de Nocodehackers
               <a
                 className="about-inline-link"
                 href="https://www.nocodehackers.es/"
