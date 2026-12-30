@@ -10,6 +10,7 @@ export const blogFilters = [
 ] as const;
 
 export const articleFilters: Record<string, readonly string[]> = {
+  "design-tokens-que-son": ["Sistemas", "Producto", "Identidad"],
   "inteligencia-artesanal": ["IA"],
   "posicionamiento-de-marca": ["Estrategia", "Branding", "Marca"],
   "que-es-inteligencia-artificial": ["IA", "Estrategia", "Producto"],

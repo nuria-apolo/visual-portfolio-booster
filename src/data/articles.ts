@@ -48,6 +48,102 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+  "slug": "design-tokens-que-son",
+  "title": "Design tokens: qué son y cómo conectan una marca con su producto",
+  "breadcrumbTitle": "Qué son los design tokens",
+  "seoTitle": "Design tokens: qué son y cómo usarlos | Srta Serifa",
+  "description": "Qué son los design tokens, cómo se relacionan con un sistema de marca y cómo empezar a utilizarlos con ejemplos sencillos.",
+  "excerpt": "Un color puede aparecer cientos de veces en un producto. Lo interesante no es solo poder cambiarlo de una vez, sino saber qué significa y cuándo debe utilizarse.",
+  "category": "Sistemas de marca y producto",
+  "publishedAt": "2026-12-30",
+  "readingTime": "7 min",
+  "keywords": [
+    "design tokens",
+    "qué son los design tokens",
+    "sistema de diseño",
+    "sistema de marca",
+    "tokens de diseño"
+  ],
+  "coverImage": coverDisenarSistemas,
+  "coverAlt": "Los pliegues de una hoja de papel forman una fila de casas",
+  "sections": [
+    {
+      "heading": "¿Qué son los design tokens?",
+      "paragraphs": [
+        "Los design tokens son decisiones de diseño guardadas como datos con un nombre que el equipo puede compartir y utilizar. Pueden representar colores, tamaños, espacios, tipografías u otras propiedades de una interfaz. Su nombre ayuda a entender qué valor se está usando y, según cómo se organice el sistema, para qué sirve.",
+        "Imagina que una marca utiliza un azul para destacar acciones. Ese azul puede estar en un botón, un enlace y una etiqueta. Si cada equipo lo elige por separado, con el tiempo pueden aparecer tres azules parecidos. Un token permite guardar el valor y referirse a él desde distintos lugares.",
+        "Pero guardar un color con un nombre no resuelve por sí solo cuándo conviene utilizarlo. Ahí es donde el sistema empieza a necesitar criterio."
+      ]
+    },
+    {
+      "heading": "Del valor a la intención: un ejemplo sencillo",
+      "paragraphs": [
+        "Pensemos en una interfaz imaginaria. El equipo define un azul concreto y lo llama «azul-600». Ese nombre describe el valor dentro de una escala. Después crea «acción-principal» y lo vincula a ese azul: ahora el nombre cuenta algo sobre la función que cumple.",
+        "Un botón principal puede utilizar «acción-principal» como fondo. Si más adelante cambia el color elegido para las acciones principales, el equipo puede actualizar esa referencia y revisar los lugares donde se usa. En un modo oscuro, la misma función podría necesitar otro valor.",
+        "Los nombres son solo un ejemplo: no hay una única manera correcta de organizar los tokens. Lo importante es que quienes diseñan y desarrollan entiendan la relación entre el valor, la intención y el contexto."
+      ]
+    },
+    {
+      "heading": "Tipos de tokens: de lo general a lo concreto",
+      "paragraphs": [
+        "Una organización habitual distingue entre valores base, tokens semánticos y tokens de componente. Los primeros guardan decisiones como una escala de azules o de espacios. Los semánticos expresan una función, como «texto-principal» o «superficie-aviso». Los de componente pueden concretar esa función para un elemento, por ejemplo «botón-primario-fondo».",
+        "No todos los proyectos necesitan las tres capas desde el principio. En una web pequeña, una lista clara de valores y usos puede ser suficiente. Cuando hay varios productos, temas o equipos, separar el valor de su función puede ayudar a mantener los cambios bajo control.",
+        "La pregunta que me haría antes de añadir otra capa es sencilla: ¿qué decisión nos ayuda a entender o a cambiar mejor? Si nadie sabe responderla, quizá todavía no la necesitamos."
+      ]
+    },
+    {
+      "heading": "Qué relación tienen con el sistema de marca y el design system",
+      "paragraphs": [
+        "Una marca puede querer transmitir claridad, cercanía o rigor. Para que esas ideas lleguen a una interfaz hacen falta decisiones más concretas: cómo se jerarquiza la información, qué contraste tiene un aviso o cuánto espacio se deja entre elementos. Algunas de esas decisiones pueden expresarse mediante tokens.",
+        "Los tokens no son toda la marca ni todo el sistema de diseño. No sustituyen la voz, los principios, los componentes o las conversaciones sobre cuándo usar cada patrón. Son una pieza que ayuda a trasladar parte de esas decisiones a herramientas y código. En [brand system y design system](/publicaciones/del-brand-system-al-design-system) explico cómo se relacionan esos dos niveles.",
+        "Me interesa especialmente ese punto de encuentro: cuando una decisión deja de vivir solo en una presentación y empieza a ayudar a alguien que está construyendo una pantalla."
+      ]
+    },
+    {
+      "heading": "Cómo empezar sin construir un sistema enorme",
+      "paragraphs": [
+        "Empieza por observar lo que se repite. Revisa unas cuantas pantallas o páginas y anota dónde aparecen los mismos colores, tamaños y espacios. Las diferencias pueden ser un accidente o responder a una necesidad real; conviene averiguarlo antes de unificarlas.",
+        "Después elige un conjunto pequeño y dale nombres comprensibles para las personas que van a usarlo. Documenta el valor, su propósito y algún ejemplo de aplicación. Si hay una excepción importante, también merece quedar escrita.",
+        "Prueba ese primer conjunto en un componente real, junto con diseño y desarrollo. Comprueba qué sucede al cambiar un valor y acuerda dónde se mantienen las decisiones, quién puede modificarlas y cómo se comunica un cambio. Un sistema útil necesita mantenimiento además de una primera versión."
+      ]
+    },
+    {
+      "heading": "Tokens y accesibilidad: una ayuda, no una garantía",
+      "paragraphs": [
+        "Un token puede ayudar a repetir una combinación de colores revisada, pero no garantiza que toda la interfaz sea accesible. El contraste depende de la combinación concreta de texto y fondo, del tamaño y del contexto de uso. Hay que comprobar el resultado allí donde aparece.",
+        "También hay decisiones que no se resuelven con un valor de color o de espacio: el orden del foco, las etiquetas, los mensajes de error y el comportamiento con teclado necesitan su propia revisión. El sistema puede dejar constancia de esas reglas y ayudar a que no se pierdan."
+      ]
+    },
+    {
+      "heading": "Una decisión compartida vale más que una lista perfecta",
+      "paragraphs": [
+        "Es fácil convertir los tokens en un ejercicio de nomenclatura interminable. A mí me parece más útil empezar con una decisión que el equipo necesite compartir y ver si ese nombre le ayuda a trabajar.",
+        "Con el tiempo, el sistema puede crecer, cambiar de herramienta o intercambiar información entre plataformas. Existen formatos comunes para facilitar ese intercambio, aunque utilizarlos no es un requisito para empezar.",
+        "Lo importante es que alguien pueda llegar después, entender por qué existe esa decisión y saber qué revisar antes de cambiarla. Si tu equipo necesita ordenar esa relación entre marca, producto y forma de trabajo, puedes conocer mi [consultoría de diseño](/consultoria-de-diseno)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Qué es un design token?",
+      "answer": "Es una decisión de diseño representada como dato con un nombre, por ejemplo un color, un espacio o un tamaño tipográfico. Puede compartirse entre herramientas y código para usarla de forma coherente."
+    },
+    {
+      "question": "¿Los design tokens son lo mismo que las variables CSS?",
+      "answer": "No exactamente. Una variable CSS puede ser una forma de implementar un token en la web. Un token describe una decisión que también puede utilizarse o representarse en otras herramientas y plataformas."
+    },
+    {
+      "question": "¿Se necesitan design tokens para crear un design system?",
+      "answer": "No son un requisito para todos los proyectos. Son especialmente útiles cuando hay decisiones que se repiten y que varias personas o productos necesitan compartir y mantener."
+    }
+  ],
+  "relatedSlugs": [
+    "del-brand-system-al-design-system",
+    "disenar-sistemas-no-pantallas",
+    "una-interfaz-tambien-es-branding"
+  ]
+},
+  {
     slug: "inteligencia-artesanal",
     title: "Inteligencia artesanal: el valor del criterio en la era de la IA",
     breadcrumbTitle: "Inteligencia artesanal",
@@ -84,7 +180,7 @@ export const articles: Article[] = [
         heading: "De las manos a los algoritmos",
         paragraphs: [
           "Hay algo precioso en la posibilidad de guardar una decisión dentro de una herramienta. Alguien ha estudiado cómo encajan determinados pares de letras y ha incorporado esos ajustes al archivo de una tipografía. Cada vez que escribimos con ella nos beneficiamos de ese trabajo, aunque jamás hayamos oído hablar del kerning.",
-          "En diseño digital hacemos algo parecido cuando construimos un sistema. Decidimos cómo se comporta un botón al recibir el foco del teclado, qué espacio necesita un mensaje de error o qué ocurre cuando un título ocupa tres líneas. Si lo resolvemos bien, otra persona puede aprovechar ese conocimiento la próxima vez que diseñe una pantalla.",
+          "En diseño digital hacemos algo parecido cuando construimos un sistema. Decidimos cómo se comporta un botón al recibir el foco del teclado, qué espacio necesita un mensaje de error o qué ocurre cuando un título ocupa tres líneas. Si lo resolvemos bien, otra persona puede aprovechar ese conocimiento la próxima vez que diseñe una pantalla. En [Diseñar sistemas, no pantallas](/publicaciones/disenar-sistemas-no-pantallas) profundizo en esa forma de trabajar.",
           "Me gusta pensar que una parte del oficio consiste en decidir qué merece la pena dejar resuelto para los demás. Y aquí aparece una pregunta bastante más difícil. ¿Cómo sabrá la siguiente persona en qué circunstancias conviene saltarse la regla?"
         ]
       },
@@ -600,7 +696,7 @@ export const articles: Article[] = [
           "Se conectan traduciendo los principios de marca a decisiones verificables de producto: jerarquía, tono, tipografía, color, movimiento, accesibilidad, componentes, estados y reglas de uso.",
       },
     ],
-    relatedSlugs: ["una-interfaz-tambien-es-branding", "disenar-sistemas-no-pantallas"],
+    relatedSlugs: ["design-tokens-que-son", "una-interfaz-tambien-es-branding", "disenar-sistemas-no-pantallas"],
   },
   {
     slug: "una-marca-digital-necesita-reglas-no-aplicaciones",

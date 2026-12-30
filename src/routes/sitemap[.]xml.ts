@@ -93,6 +93,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           },
           { path: "/publicaciones", lastmod: "2026-09-28", changefreq: "monthly", priority: "0.8" },
           { path: "/blog", changefreq: "weekly", priority: "0.8" },
+          { path: "/publicaciones/design-tokens-que-son", lastmod: "2026-12-30", changefreq: "monthly", priority: "0.7" },
           { path: "/publicaciones/treinta-mililitros", changefreq: "monthly", priority: "0.8" },
           {
             path: "/publicaciones/que-es-inteligencia-artificial",
