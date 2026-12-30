@@ -79,6 +79,8 @@ export function ViewSettings() {
     for (const [option, enabled] of Object.entries(access)) {
       document.documentElement.toggleAttribute("data-" + option, enabled);
     }
+    document.documentElement.setAttribute("data-view-ready", "");
+    return () => document.documentElement.removeAttribute("data-view-ready");
   }, [access, bounds.max]);
   useEffect(() => {
     if (bounds.max) window.dispatchEvent(new Event("serifa-motion"));

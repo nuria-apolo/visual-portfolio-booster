@@ -79,6 +79,45 @@ body:has(.portfolio-shell) {
   color: #111;
   background: rgb(255 255 255 / 60%);
 }
+.portfolio-top nav a {
+  position: relative;
+}
+.portfolio-top nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  margin-inline: auto;
+  width: 1em;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  pointer-events: none;
+}
+@media (forced-colors: active) {
+  .portfolio-top nav a[aria-current]::after { background: LinkText; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-view-ready]:not([data-reduce]) .portfolio-top nav {
+    & a[aria-current] > span {
+      animation: menu-label-arrive 320ms ease-out;
+    }
+    & a[aria-current]::after {
+      animation: menu-mark-arrive 300ms 40ms ease-out backwards;
+    }
+    & a > span { transition: transform 140ms ease-out; }
+    & a:active > span { transform: scale(.94); }
+  }
+}
+@keyframes menu-label-arrive {
+  from { transform: translateY(3px) scale(.96); }
+  55% { transform: translateY(-2px) scale(1.035); }
+  to { transform: none; }
+}
+@keyframes menu-mark-arrive {
+  from { transform: scaleX(0); }
+  70% { transform: scaleX(1.2); }
+  to { transform: scaleX(1); }
+}
 .portfolio-shell #main-content {
   min-width: 0;
 }

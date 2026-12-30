@@ -46,7 +46,7 @@ export function PortfolioNavigation({ pathname }: { pathname: string }) {
               href={href}
               aria-current={selected ? (pathname === href ? "page" : "true") : undefined}
             >
-              {label}
+              <span key={selected ? pathname : href}>{label}</span>
             </a>
           );
         })}
